@@ -125,15 +125,15 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
   return (
     <div className="max-w-[1240px] mx-auto px-4 sm:px-8 py-8 space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-neutral-200 dark:border-[#263042]">
         <div>
-          <p className="text-xs text-[#6B7280]">
+          <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">
             {project.title} <span aria-hidden="true">·</span> {project.universe}
           </p>
-          <h1 className="font-editorial text-3xl font-semibold text-[#111827] mt-1">
+          <h1 className="font-editorial text-3xl font-semibold text-[#111827] dark:text-[#F1F5F9] mt-1">
             Universe Cross-Index
           </h1>
-          <p className="text-sm text-[#4B5563] mt-1.5 max-w-2xl">
+          <p className="text-sm text-[#4B5563] dark:text-[#CBD5E1] mt-1.5 max-w-2xl">
             Every narrative turn is checked against this canonical ledger to prevent plotholes, lost items, timeline errors, or rule contradictions.
           </p>
         </div>
@@ -143,15 +143,15 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
             type="button"
             onClick={onRunAudit}
             disabled={isAuditing}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] bg-white border border-neutral-300 hover:bg-neutral-50 disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap"
           >
-            <ShieldCheck className="w-4 h-4 text-[#1D4ED8]" />
+            <ShieldCheck className="w-4 h-4 text-[#1D4ED8] dark:text-[#60A5FA]" />
             {isAuditing ? 'Auditing...' : 'Audit Continuity'}
           </button>
           <button
             type="button"
             onClick={() => openEditor()}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] rounded-lg transition-colors whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             Add Lore Entry
@@ -163,33 +163,33 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
       {auditReport && (
         <section
           aria-label="Continuity Audit Report"
-          className="bg-white border border-neutral-200 rounded-xl p-6 space-y-4"
+          className="bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl p-6 space-y-4"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-neutral-100">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-neutral-100 dark:border-[#1E293B]">
             <div>
-              <h2 className="text-base font-semibold text-[#111827]">
+              <h2 className="text-base font-semibold text-[#111827] dark:text-[#F1F5F9]">
                 Continuity Audit Report
               </h2>
-              <p className="text-xs text-[#6B7280] font-mono tabular-nums mt-0.5">
+              <p className="text-xs text-[#6B7280] dark:text-[#94A3B8] font-mono tabular-nums mt-0.5">
                 Checked {new Date(auditReport.checkedAt).toLocaleTimeString()} ·{' '}
                 {auditReport.findings.length} checks
               </p>
             </div>
           </div>
 
-          <p className="text-sm text-[#374151] leading-relaxed">{auditReport.summary}</p>
+          <p className="text-sm text-[#374151] dark:text-[#CBD5E1] leading-relaxed">{auditReport.summary}</p>
 
-          <div className="divide-y divide-neutral-100">
+          <div className="divide-y divide-neutral-100 dark:divide-[#1E293B]">
             {auditReport.findings.map((finding, idx) => (
               <div key={idx} className="py-3.5 first:pt-1 last:pb-0 flex items-start gap-3">
                 {finding.severity === 'verified' ? (
-                  <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#16A34A] dark:text-[#4ADE80] shrink-0 mt-0.5" />
                 ) : (
                   <AlertTriangle
                     className={`w-4 h-4 shrink-0 mt-0.5 ${
                       finding.severity === 'contradiction'
-                        ? 'text-[#DC2626]'
-                        : 'text-[#D97706]'
+                        ? 'text-[#DC2626] dark:text-[#F87171]'
+                        : 'text-[#D97706] dark:text-[#FBBF24]'
                     }`}
                   />
                 )}
@@ -198,10 +198,10 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
                     <span
                       className={`font-semibold ${
                         finding.severity === 'verified'
-                          ? 'text-[#15803D]'
+                          ? 'text-[#15803D] dark:text-[#4ADE80]'
                           : finding.severity === 'contradiction'
-                          ? 'text-[#B91C1C]'
-                          : 'text-[#B45309]'
+                          ? 'text-[#B91C1C] dark:text-[#FCA5A5]'
+                          : 'text-[#B45309] dark:text-[#FBBF24]'
                       }`}
                     >
                       {finding.severity === 'verified'
@@ -210,16 +210,16 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
                         ? 'Contradiction'
                         : 'Warning'}
                     </span>
-                    <span aria-hidden="true" className="text-[#9CA3AF]">
+                    <span aria-hidden="true" className="text-[#9CA3AF] dark:text-[#64748B]">
                       ·
                     </span>
-                    <span className="font-semibold text-[#111827]">{finding.title}</span>
+                    <span className="font-semibold text-[#111827] dark:text-[#F1F5F9]">{finding.title}</span>
                   </div>
-                  <p className="text-sm text-[#4B5563] mt-1 leading-relaxed">
+                  <p className="text-sm text-[#4B5563] dark:text-[#CBD5E1] mt-1 leading-relaxed">
                     {finding.explanation}
                   </p>
                   {finding.suggestedFix && (
-                    <p className="text-xs text-[#1D4ED8] mt-1.5">
+                    <p className="text-xs text-[#1D4ED8] dark:text-[#60A5FA] mt-1.5">
                       Suggested resolution: {finding.suggestedFix}
                     </p>
                   )}
@@ -232,7 +232,7 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
 
       {/* Filter & Search Bar */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="inline-flex items-center gap-1 p-1 bg-neutral-100 rounded-lg overflow-x-auto">
+        <div className="inline-flex items-center gap-1 p-1 bg-neutral-100 dark:bg-[#1E293B] rounded-lg overflow-x-auto">
           {CATEGORY_OPTIONS.map((cat) => (
             <button
               key={cat.id}
@@ -240,8 +240,8 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
               onClick={() => setCategoryFilter(cat.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 categoryFilter === cat.id
-                  ? 'bg-white text-[#111827] shadow-sm'
-                  : 'text-[#6B7280] hover:text-[#111827]'
+                  ? 'bg-white dark:bg-[#111827] text-[#111827] dark:text-[#F1F5F9] shadow-sm'
+                  : 'text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC]'
               }`}
             >
               {cat.label}
@@ -250,46 +250,46 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
         </div>
 
         <div className="relative w-full lg:w-72">
-          <Search className="w-4 h-4 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#6B7280] dark:text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Filter lore, rules, locations..."
-            className="w-full pl-9 pr-3.5 py-2 text-sm bg-white border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+            className="w-full pl-9 pr-3.5 py-2 text-sm bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
           />
         </div>
       </div>
 
       {/* Ledger Table / List */}
-      <div className="bg-white border border-neutral-200 rounded-xl overflow-hidden">
+      <div className="bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl overflow-hidden">
         {filteredEntries.length === 0 ? (
           <div className="p-10 text-center">
-            <p className="text-sm font-medium text-[#111827]">No matching Cross-Index entries</p>
-            <p className="text-sm text-[#6B7280] mt-1">
+            <p className="text-sm font-medium text-[#111827] dark:text-[#F1F5F9]">No matching Cross-Index entries</p>
+            <p className="text-sm text-[#6B7280] dark:text-[#94A3B8] mt-1">
               Add a world rule, location, or plot promise to anchor story continuity.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-neutral-200">
+          <div className="divide-y divide-neutral-200 dark:divide-[#263042]">
             {filteredEntries.map((entry) => (
               <div
                 key={entry.id}
-                className="p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-neutral-50/70 transition-colors"
+                className="p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-neutral-50/70 dark:hover:bg-[#1E293B]/70 transition-colors"
               >
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B7280]">
-                    <span className="font-medium text-[#111827]">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B7280] dark:text-[#94A3B8]">
+                    <span className="font-medium text-[#111827] dark:text-[#F1F5F9]">
                       {CATEGORY_LABEL_MAP[entry.category]}
                     </span>
                     <span aria-hidden="true">·</span>
                     <span
                       className={`font-medium ${
                         entry.status === 'conflict'
-                          ? 'text-[#DC2626]'
+                          ? 'text-[#DC2626] dark:text-[#F87171]'
                           : entry.status === 'resolved'
-                          ? 'text-[#16A34A]'
-                          : 'text-[#1D4ED8]'
+                          ? 'text-[#16A34A] dark:text-[#4ADE80]'
+                          : 'text-[#1D4ED8] dark:text-[#60A5FA]'
                       }`}
                     >
                       {STATUS_LABEL_MAP[entry.status]}
@@ -302,20 +302,20 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
                     {entry.pinned && (
                       <>
                         <span aria-hidden="true">·</span>
-                        <span className="text-[#111827] font-medium">Pinned invariant</span>
+                        <span className="text-[#111827] dark:text-[#F1F5F9] font-medium">Pinned invariant</span>
                       </>
                     )}
                   </div>
 
-                  <h3 className="text-base font-semibold text-[#111827] mt-1">
+                  <h3 className="text-base font-semibold text-[#111827] dark:text-[#F1F5F9] mt-1">
                     {entry.title}
                   </h3>
-                  <p className="text-sm text-[#4B5563] mt-1 leading-relaxed max-w-3xl">
+                  <p className="text-sm text-[#4B5563] dark:text-[#CBD5E1] mt-1 leading-relaxed max-w-3xl">
                     {entry.detail}
                   </p>
 
                   {entry.tags.length > 0 && (
-                    <p className="text-xs text-[#6B7280] mt-2">
+                    <p className="text-xs text-[#6B7280] dark:text-[#94A3B8] mt-2">
                       Keywords: {entry.tags.join(' · ')}
                     </p>
                   )}
@@ -329,8 +329,8 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
                     title={entry.pinned ? 'Unpin invariant' : 'Pin as invariant'}
                     className={`p-2 rounded-lg transition-colors ${
                       entry.pinned
-                        ? 'text-[#1D4ED8] bg-[#1D4ED8]/10'
-                        : 'text-[#6B7280] hover:text-[#111827] hover:bg-neutral-100'
+                        ? 'text-[#1D4ED8] dark:text-[#60A5FA] bg-[#1D4ED8]/10 dark:bg-[#60A5FA]/15'
+                        : 'text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] hover:bg-neutral-100 dark:hover:bg-[#263042]'
                     }`}
                   >
                     <Pin className="w-4 h-4" />
@@ -339,7 +339,7 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
                     type="button"
                     onClick={() => openEditor(entry)}
                     aria-label={`Edit ${entry.title}`}
-                    className="p-2 text-[#6B7280] hover:text-[#111827] hover:bg-neutral-100 rounded-lg transition-colors"
+                    className="p-2 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] hover:bg-neutral-100 dark:hover:bg-[#263042] rounded-lg transition-colors"
                   >
                     <Pencil className="w-4 h-4" />
                   </button>
@@ -347,7 +347,7 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
                     type="button"
                     onClick={() => onDeleteEntry(entry.id)}
                     aria-label={`Delete ${entry.title}`}
-                    className="p-2 text-[#6B7280] hover:text-[#DC2626] hover:bg-neutral-100 rounded-lg transition-colors"
+                    className="p-2 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#DC2626] dark:hover:text-[#FCA5A5] hover:bg-neutral-100 dark:hover:bg-[#263042] rounded-lg transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -361,16 +361,16 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
       {/* Add/Edit Lore Entry Modal */}
       {editingEntry && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 overflow-hidden overscroll-contain"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 dark:bg-black/70 p-4 overflow-hidden overscroll-contain"
           role="dialog"
           aria-modal="true"
           aria-labelledby="lore-modal-title"
         >
-          <div className="w-full max-w-lg bg-white border border-neutral-200 rounded-xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="px-6 py-4 border-b border-neutral-200 flex items-center justify-between shrink-0">
+          <div className="w-full max-w-lg bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="px-6 py-4 border-b border-neutral-200 dark:border-[#263042] flex items-center justify-between shrink-0">
               <h2
                 id="lore-modal-title"
-                className="font-editorial text-xl font-semibold text-[#111827]"
+                className="font-editorial text-xl font-semibold text-[#111827] dark:text-[#F1F5F9]"
               >
                 {project.crossIndex.some((e) => e.id === editingEntry.id)
                   ? 'Edit Cross-Index Entry'
@@ -379,7 +379,7 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
               <button
                 type="button"
                 onClick={() => setEditingEntry(null)}
-                className="p-1.5 text-[#6B7280] hover:text-[#111827] rounded-lg"
+                className="p-1.5 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] rounded-lg"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -388,7 +388,7 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
             <form onSubmit={handleSaveEntry} className="p-6 space-y-4 overflow-y-auto overscroll-contain flex-1 min-h-0">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#111827] mb-1">
+                  <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1">
                     Category
                   </label>
                   <select
@@ -399,7 +399,7 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
                         category: e.target.value as CrossIndexCategory,
                       })
                     }
-                    className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                    className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg bg-white dark:bg-[#111827] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                   >
                     <option value="world_rule">World Rule</option>
                     <option value="location">Location</option>
@@ -410,7 +410,7 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#111827] mb-1">
+                  <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1">
                     Status
                   </label>
                   <select
@@ -421,7 +421,7 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
                         status: e.target.value as CrossIndexStatus,
                       })
                     }
-                    className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                    className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg bg-white dark:bg-[#111827] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                   >
                     <option value="active">Active</option>
                     <option value="resolved">Resolved</option>
@@ -431,7 +431,7 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#111827] mb-1">
+                <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1">
                   Title
                 </label>
                 <input
@@ -442,12 +442,12 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
                     setEditingEntry({ ...editingEntry, title: e.target.value })
                   }
                   placeholder="e.g., Fidelius Charm Secret-Keeper Law"
-                  className="w-full px-3.5 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                  className="w-full px-3.5 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#111827] mb-1">
+                <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1">
                   Canonical Detail / Constraint
                 </label>
                 <textarea
@@ -458,12 +458,12 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
                     setEditingEntry({ ...editingEntry, detail: e.target.value })
                   }
                   placeholder="State the concrete world rule, physical fact, or continuity constraint..."
-                  className="w-full px-3.5 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                  className="w-full px-3.5 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#111827] mb-1">
+                <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1">
                   Keywords (comma-separated)
                 </label>
                 <input
@@ -471,33 +471,33 @@ export const CrossIndexView: React.FC<CrossIndexViewProps> = ({
                   value={tagsText}
                   onChange={(e) => setTagsText(e.target.value)}
                   placeholder="magic, hogwarts, restriction"
-                  className="w-full px-3.5 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                  className="w-full px-3.5 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                 />
               </div>
 
-              <label className="flex items-center gap-2 text-sm text-[#111827] cursor-pointer">
+              <label className="flex items-center gap-2 text-sm text-[#111827] dark:text-[#F1F5F9] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={editingEntry.pinned}
                   onChange={(e) =>
                     setEditingEntry({ ...editingEntry, pinned: e.target.checked })
                   }
-                  className="rounded border-neutral-300 text-[#1D4ED8] focus:ring-[#1D4ED8]"
+                  className="rounded border-neutral-300 dark:border-[#334155] text-[#1D4ED8] dark:text-[#60A5FA] focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                 />
                 Pin as high-priority universe invariant
               </label>
 
-              <div className="pt-4 border-t border-neutral-200 flex items-center justify-end gap-3">
+              <div className="pt-4 border-t border-neutral-200 dark:border-[#263042] flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setEditingEntry(null)}
-                  className="px-4 py-2 text-sm font-medium text-[#4B5563] hover:text-[#111827]"
+                  className="px-4 py-2 text-sm font-medium text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors"
+                  className="px-5 py-2 text-sm font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] rounded-lg transition-colors"
                 >
                   Save Entry
                 </button>

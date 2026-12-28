@@ -1,6 +1,7 @@
 import React from 'react';
-import { LogIn, Settings, User as UserIcon } from 'lucide-react';
+import { LogIn, Monitor, Moon, Settings, Sun, User as UserIcon } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import type { ResolvedTheme, ThemeMode } from '../hooks/useTheme';
 
 export type WorkspaceTab =
   | 'discover'
@@ -17,6 +18,9 @@ interface TopNavProps {
   onOpenStudioSettings: () => void;
   onOpenAccountSettings: () => void;
   accountUsername?: string;
+  themeMode?: ThemeMode;
+  resolvedTheme?: ResolvedTheme;
+  onCycleThemeMode?: () => void;
 }
 
 const NAV_ITEMS: Array<{ id: WorkspaceTab; label: string }> = [
@@ -35,6 +39,9 @@ export const TopNav: React.FC<TopNavProps> = ({
   onOpenStudioSettings,
   onOpenAccountSettings,
   accountUsername,
+  themeMode = 'system',
+  resolvedTheme = 'light',
+  onCycleThemeMode,
 }) => {
   const { user } = useAuth();
 
@@ -44,14 +51,21 @@ export const TopNav: React.FC<TopNavProps> = ({
       ? `Account (${accountUsername})`
       : 'Account & Sign In';
 
+  const nextThemeLabel =
+    themeMode === 'system' ? 'Light' : themeMode === 'light' ? 'Dark' : 'System';
+  const themeTooltip =
+    themeMode === 'system'
+      ? `Theme: System (${resolvedTheme === 'dark' ? 'Dark' : 'Light'}) — switch to ${nextThemeLabel}`
+      : `Theme: ${themeMode === 'dark' ? 'Dark' : 'Light'} — switch to ${nextThemeLabel}`;
+
   return (
-    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-neutral-200">
+    <header className="sticky top-0 z-30 bg-white dark:bg-[#111827] border-b border-neutral-200 dark:border-[#263042]">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-6">
         {/* Zone 1: Single text element wordmark */}
         <button
           type="button"
           onClick={() => onSelectTab('discover')}
-          className="font-editorial text-xl font-semibold tracking-tight text-[#111827] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] rounded-sm"
+          className="font-editorial text-xl font-semibold tracking-tight text-[#111827] dark:text-[#F1F5F9] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] dark:focus-visible:ring-[#60A5FA] rounded-sm"
         >
           Folio &amp; Canon
         </button>
@@ -68,17 +82,17 @@ export const TopNav: React.FC<TopNavProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectTab(item.id)}
-                className={`relative py-5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                className={`relative py-5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] dark:focus-visible:ring-[#60A5FA] ${
                   isActive
-                    ? 'text-[#111827]'
-                    : 'text-[#6B7280] hover:text-[#111827]'
+                    ? 'text-[#111827] dark:text-[#F1F5F9]'
+                    : 'text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F1F5F9]'
                 }`}
               >
                 {item.label}
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-0.5 bg-[#1D4ED8]"
+                    className="absolute inset-x-0 bottom-0 h-0.5 bg-[#1D4ED8] dark:bg-[#60A5FA]"
                   />
                 )}
               </button>
@@ -86,14 +100,32 @@ export const TopNav: React.FC<TopNavProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: Studio Settings Gear, Icon-only Account Button & New Story */}
+        {/* Zone 3: Theme Toggle, Studio Settings Gear, Icon-only Account Button & New Story */}
         <div className="flex items-center gap-2.5 shrink-0">
+          {onCycleThemeMode && (
+            <button
+              type="button"
+              onClick={onCycleThemeMode}
+              aria-label={themeTooltip}
+              title={themeTooltip}
+              data-testid="theme-toggle-btn"
+              className="p-2 text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F1F5F9] bg-white dark:bg-[#161E2E] hover:bg-neutral-50 dark:hover:bg-[#1F2937] border border-neutral-300 dark:border-[#334155] rounded-lg transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] dark:focus-visible:ring-[#60A5FA] cursor-pointer"
+            >
+              {themeMode === 'system' ? (
+                <Monitor className="w-4 h-4" />
+              ) : themeMode === 'dark' ? (
+                <Moon className="w-4 h-4 text-[#60A5FA]" />
+              ) : (
+                <Sun className="w-4 h-4" />
+              )}
+            </button>
+          )}
           <button
             type="button"
             onClick={onOpenStudioSettings}
             aria-label="Studio settings"
             title="Studio settings"
-            className="p-2 text-[#4B5563] hover:text-[#111827] bg-white hover:bg-neutral-50 border border-neutral-300 rounded-lg transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+            className="p-2 text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F1F5F9] bg-white dark:bg-[#161E2E] hover:bg-neutral-50 dark:hover:bg-[#1F2937] border border-neutral-300 dark:border-[#334155] rounded-lg transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] dark:focus-visible:ring-[#60A5FA] cursor-pointer"
           >
             <Settings className="w-4 h-4" />
           </button>
@@ -103,18 +135,18 @@ export const TopNav: React.FC<TopNavProps> = ({
             aria-label={accountTooltip}
             title={accountTooltip}
             data-testid="account-icon-btn"
-            className="p-2 text-[#4B5563] hover:text-[#111827] bg-white hover:bg-neutral-50 border border-neutral-300 rounded-lg transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] cursor-pointer"
+            className="p-2 text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F1F5F9] bg-white dark:bg-[#161E2E] hover:bg-neutral-50 dark:hover:bg-[#1F2937] border border-neutral-300 dark:border-[#334155] rounded-lg transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] dark:focus-visible:ring-[#60A5FA] cursor-pointer"
           >
             {user ? (
-              <UserIcon className="w-4 h-4 text-[#1D4ED8]" />
+              <UserIcon className="w-4 h-4 text-[#1D4ED8] dark:text-[#60A5FA]" />
             ) : (
-              <LogIn className="w-4 h-4 text-[#1D4ED8]" />
+              <LogIn className="w-4 h-4 text-[#1D4ED8] dark:text-[#60A5FA]" />
             )}
           </button>
           <button
             type="button"
             onClick={onOpenNewStory}
-            className="px-4 py-2 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
+            className="px-4 py-2 text-sm font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] dark:focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#111827]"
           >
             New Story
           </button>

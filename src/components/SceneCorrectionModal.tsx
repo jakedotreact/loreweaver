@@ -185,24 +185,24 @@ export const SceneCorrectionModal: React.FC<SceneCorrectionModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 sm:p-6 overflow-hidden overscroll-contain"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 dark:bg-black/70 p-4 sm:p-6 overflow-hidden overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby="scene-correction-heading"
     >
-      <div className="w-full max-w-2xl bg-white border border-neutral-200 rounded-xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div className="w-full max-w-2xl bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-neutral-200 flex items-center justify-between gap-4 shrink-0">
+        <div className="px-6 py-4 border-b border-neutral-200 dark:border-[#263042] flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-2.5">
-            <Flag className="w-4 h-4 text-[#D97706]" />
+            <Flag className="w-4 h-4 text-[#D97706] dark:text-[#FBBF24]" />
             <div>
               <h2
                 id="scene-correction-heading"
-                className="font-editorial text-xl font-semibold text-[#111827]"
+                className="font-editorial text-xl font-semibold text-[#111827] dark:text-[#F1F5F9]"
               >
                 Correct &amp; Rewrite Scene {String(turn.turnNumber).padStart(2, '0')}
               </h2>
-              <p className="text-xs text-[#6B7280]">
+              <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">
                 Flag missed inconsistencies or author errors and have the model rewrite this scene retroactively.
               </p>
             </div>
@@ -212,7 +212,7 @@ export const SceneCorrectionModal: React.FC<SceneCorrectionModalProps> = ({
             disabled={isRewriting}
             onClick={onClose}
             aria-label="Close correction dialog"
-            className="p-2 text-[#6B7280] hover:text-[#111827] hover:bg-neutral-100 disabled:opacity-40 rounded-lg"
+            className="p-2 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] hover:bg-neutral-100 dark:hover:bg-[#263042] disabled:opacity-40 rounded-lg"
           >
             <X className="w-5 h-5" />
           </button>
@@ -221,7 +221,7 @@ export const SceneCorrectionModal: React.FC<SceneCorrectionModalProps> = ({
         {/* Form Body */}
         <form onSubmit={handleRewriteSubmit} className="p-6 space-y-4 overflow-y-auto overscroll-contain flex-1 min-h-0">
           {displayError && (
-            <div className="px-4 py-3 bg-[#FEF2F2] border border-[#FECACA] rounded-lg flex items-start gap-2.5 text-sm text-[#B91C1C]">
+            <div className="px-4 py-3 bg-[#FEF2F2] dark:bg-[#450A0A]/45 border border-[#FECACA] dark:border-[#7F1D1D]/70 rounded-lg flex items-start gap-2.5 text-sm text-[#B91C1C] dark:text-[#FCA5A5]">
               <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{displayError}</span>
             </div>
@@ -229,7 +229,7 @@ export const SceneCorrectionModal: React.FC<SceneCorrectionModalProps> = ({
 
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-              <label className="block text-xs font-medium text-[#111827]">
+              <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9]">
                 Correction / Rewrite Instructions for the Model
               </label>
               <DictaquillButton
@@ -248,13 +248,13 @@ export const SceneCorrectionModal: React.FC<SceneCorrectionModalProps> = ({
               disabled={isRewriting}
               onChange={(e) => setCorrectionInstruction(e.target.value)}
               placeholder="e.g., Hermione wasn't carrying the Marauder's Map here—Harry kept it in his cloak, and Snape should arrive two minutes later after hearing the alarm."
-              className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] disabled:bg-neutral-50"
+              className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA] disabled:bg-neutral-50 dark:disabled:bg-[#161E2E]"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#111827] mb-1">
+              <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1">
                 Scene Title
               </label>
               <input
@@ -263,11 +263,11 @@ export const SceneCorrectionModal: React.FC<SceneCorrectionModalProps> = ({
                 disabled={isRewriting}
                 value={sceneTitle}
                 onChange={(e) => setSceneTitle(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] disabled:bg-neutral-50"
+                className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA] disabled:bg-neutral-50 dark:disabled:bg-[#161E2E]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#111827] mb-1">
+              <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1">
                 Location
               </label>
               <input
@@ -276,11 +276,11 @@ export const SceneCorrectionModal: React.FC<SceneCorrectionModalProps> = ({
                 disabled={isRewriting}
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] disabled:bg-neutral-50"
+                className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA] disabled:bg-neutral-50 dark:disabled:bg-[#161E2E]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#111827] mb-1">
+              <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1">
                 In-Story Time
               </label>
               <input
@@ -289,14 +289,14 @@ export const SceneCorrectionModal: React.FC<SceneCorrectionModalProps> = ({
                 disabled={isRewriting}
                 value={inStoryTime}
                 onChange={(e) => setInStoryTime(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] disabled:bg-neutral-50"
+                className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA] disabled:bg-neutral-50 dark:disabled:bg-[#161E2E]"
               />
             </div>
           </div>
 
           {turn.turnNumber > 1 && (
             <div>
-              <label className="block text-xs font-medium text-[#111827] mb-1">
+              <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1">
                 Prompt / Action Taken
               </label>
               <textarea
@@ -305,14 +305,14 @@ export const SceneCorrectionModal: React.FC<SceneCorrectionModalProps> = ({
                 value={userAction}
                 onChange={(e) => setUserAction(e.target.value)}
                 placeholder="Edit the prompt or action recorded for this scene..."
-                className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] disabled:bg-neutral-50"
+                className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA] disabled:bg-neutral-50 dark:disabled:bg-[#161E2E]"
               />
             </div>
           )}
 
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-              <label className="block text-xs font-medium text-[#111827]">
+              <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9]">
                 Scene Prose (edit directly or leave as reference for the model rewrite)
               </label>
               <DictaquillButton
@@ -331,13 +331,13 @@ export const SceneCorrectionModal: React.FC<SceneCorrectionModalProps> = ({
               disabled={isRewriting}
               value={proseText}
               onChange={(e) => setProseText(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm leading-relaxed border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] disabled:bg-neutral-50"
+              className="w-full px-3.5 py-2.5 text-sm leading-relaxed border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA] disabled:bg-neutral-50 dark:disabled:bg-[#161E2E]"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#111827] mb-1">
+              <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1">
                 Present Characters (comma-separated)
               </label>
               <input
@@ -345,11 +345,11 @@ export const SceneCorrectionModal: React.FC<SceneCorrectionModalProps> = ({
                 disabled={isRewriting}
                 value={activeCharsText}
                 onChange={(e) => setActiveCharsText(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] disabled:bg-neutral-50"
+                className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA] disabled:bg-neutral-50 dark:disabled:bg-[#161E2E]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#111827] mb-1">
+              <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1">
                 Continuity Notice (clear to dismiss)
               </label>
               <input
@@ -358,29 +358,29 @@ export const SceneCorrectionModal: React.FC<SceneCorrectionModalProps> = ({
                 value={continuityWarning}
                 onChange={(e) => setContinuityWarning(e.target.value)}
                 placeholder="No active notice"
-                className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] disabled:bg-neutral-50"
+                className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA] disabled:bg-neutral-50 dark:disabled:bg-[#161E2E]"
               />
             </div>
           </div>
 
           {/* Optional Cross-Index Invariant */}
-          <div className="pt-3 border-t border-neutral-200 space-y-3">
-            <label className="flex items-center gap-2 text-sm font-medium text-[#111827] cursor-pointer">
+          <div className="pt-3 border-t border-neutral-200 dark:border-[#263042] space-y-3">
+            <label className="flex items-center gap-2 text-sm font-medium text-[#111827] dark:text-[#F1F5F9] cursor-pointer">
               <input
                 type="checkbox"
                 disabled={isRewriting}
                 checked={addLoreRule}
                 onChange={(e) => setAddLoreRule(e.target.checked)}
-                className="rounded border-neutral-300 text-[#1D4ED8] focus:ring-[#1D4ED8]"
+                className="rounded border-neutral-300 dark:border-[#334155] text-[#1D4ED8] dark:text-[#60A5FA] focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
               />
               Also pin a Cross-Index rule so this rewrite and future scenes obey it
             </label>
 
             {addLoreRule && (
-              <div className="p-4 bg-neutral-50 border border-neutral-200 rounded-xl space-y-3">
+              <div className="p-4 bg-neutral-50 dark:bg-[#161E2E] border border-neutral-200 dark:border-[#263042] rounded-xl space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-[#111827] mb-1">
+                    <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1">
                       Category
                     </label>
                     <select
@@ -389,7 +389,7 @@ export const SceneCorrectionModal: React.FC<SceneCorrectionModalProps> = ({
                       onChange={(e) =>
                         setLoreCategory(e.target.value as CrossIndexCategory)
                       }
-                      className="w-full px-2.5 py-2 text-xs bg-white border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                      className="w-full px-2.5 py-2 text-xs bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                     >
                       <option value="world_rule">World Rule</option>
                       <option value="character_state">Character Fact</option>
@@ -400,7 +400,7 @@ export const SceneCorrectionModal: React.FC<SceneCorrectionModalProps> = ({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#111827] mb-1">
+                    <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1">
                       Correction Title
                     </label>
                     <input
@@ -410,12 +410,12 @@ export const SceneCorrectionModal: React.FC<SceneCorrectionModalProps> = ({
                       value={loreTitle}
                       onChange={(e) => setLoreTitle(e.target.value)}
                       placeholder="e.g., Snape was in the dungeons during curfew"
-                      className="w-full px-3 py-2 text-xs bg-white border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                      className="w-full px-3 py-2 text-xs bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#111827] mb-1">
+                  <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1">
                     Canonical Detail
                   </label>
                   <textarea
@@ -425,19 +425,19 @@ export const SceneCorrectionModal: React.FC<SceneCorrectionModalProps> = ({
                     value={loreDetail}
                     onChange={(e) => setLoreDetail(e.target.value)}
                     placeholder="State the corrected canon fact or constraint..."
-                    className="w-full px-3 py-2 text-xs bg-white border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                    className="w-full px-3 py-2 text-xs bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                   />
                 </div>
               </div>
             )}
           </div>
 
-          <div className="pt-4 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-4 border-t border-neutral-200 dark:border-[#263042] flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               disabled={isRewriting}
               onClick={handleSaveManualOnly}
-              className="px-3.5 py-2 text-xs font-medium text-[#374151] bg-white border border-neutral-300 hover:bg-neutral-50 disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
+              className="px-3.5 py-2 text-xs font-medium text-[#374151] dark:text-[#CBD5E1] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
             >
               Save Manual Edits Only
             </button>
@@ -447,14 +447,14 @@ export const SceneCorrectionModal: React.FC<SceneCorrectionModalProps> = ({
                 type="button"
                 disabled={isRewriting}
                 onClick={onClose}
-                className="px-4 py-2 text-sm font-medium text-[#4B5563] hover:text-[#111827] disabled:opacity-50 whitespace-nowrap"
+                className="px-4 py-2 text-sm font-medium text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC] disabled:opacity-50 whitespace-nowrap"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isRewriting}
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap"
               >
                 {isRewriting ? (
                   <>

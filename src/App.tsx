@@ -15,6 +15,7 @@ import { CharactersView } from './components/CharactersView';
 import { CollaborationModal } from './components/CollaborationModal';
 import { CrossIndexView } from './components/CrossIndexView';
 import { HtmlExportModal } from './components/HtmlExportModal';
+import { ImpressumModal } from './components/ImpressumModal';
 import { CommentAddPayload } from './components/CommentsSection';
 import { LandingPage } from './components/LandingPage';
 import { NewStoryModal, NewStoryModalMode } from './components/NewStoryModal';
@@ -31,6 +32,7 @@ import { formatReadableFirestoreError, useAuth } from './contexts/AuthContext';
 import { UNIVERSE_TEMPLATES } from './data/presets';
 import { useCollabRoom } from './hooks/useCollabRoom';
 import { TtsSpeechItem, useNarrativeSpeech } from './hooks/useNarrativeSpeech';
+import { useTheme } from './hooks/useTheme';
 import { normalizeStoryTags } from './utils/ao3Tags';
 import { postJson } from './utils/api';
 import {
@@ -329,6 +331,9 @@ export default function App() {
     useState<NewStoryModalMode>('presets');
   const [isStudioSettingsOpen, setIsStudioSettingsOpen] = useState(false);
   const [isAccountModalOpen, setIsAccountModalOpen] = useState(false);
+  const [isImpressumOpen, setIsImpressumOpen] = useState(
+    () => typeof window !== 'undefined' && window.location.hash === '#impressum',
+  );
   const [tagsModalStory, setTagsModalStory] = useState<StoryProject | null>(null);
 
   const [communityState, setCommunityState] = useState<LocalCommunityState>(
@@ -365,6 +370,21 @@ export default function App() {
   );
   const isRemoteCollabUpdateRef = useRef(false);
   const collabPushTimerRef = useRef<number | null>(null);
+  const advanceAbortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    return () => {
+      advanceAbortRef.current?.abort();
+    };
+  }, []);
+
+  useEffect(() => {
+    const syncImpressumHash = () => {
+      setIsImpressumOpen(window.location.hash === '#impressum');
+    };
+    window.addEventListener('hashchange', syncImpressumHash);
+    return () => window.removeEventListener('hashchange', syncImpressumHash);
+  }, []);
 
   useEffect(() => {
     saveLocalCommunityState(communityState);
@@ -494,6 +514,14 @@ export default function App() {
     onVoicePersist: handleVoicePersist,
     onAutoPlayPersist: handleAutoPlayPersist,
   });
+
+  const {
+    themeMode,
+    resolvedTheme,
+    systemTheme,
+    setThemeMode,
+    cycleThemeMode,
+  } = useTheme();
 
   const [htmlExportOpen, setHtmlExportOpen] = useState(false);
   const [htmlExportChapterId, setHtmlExportChapterId] = useState<string | undefined>(undefined);
@@ -1007,7 +1035,23 @@ export default function App() {
     }));
   };
 
+  const handleCancelAdvance = useCallback(() => {
+    const controller = advanceAbortRef.current;
+    advanceAbortRef.current = null;
+    if (controller) {
+      controller.abort();
+    }
+    setIsAdvancing(false);
+    setPendingPrompt(null);
+    setAdvanceError(null);
+    setLastFailedAction(null);
+  }, []);
+
   const handleAdvanceStory = async (userAction: string, selectedChoiceId: string | null) => {
+    advanceAbortRef.current?.abort();
+    const controller = new AbortController();
+    advanceAbortRef.current = controller;
+
     const targetProjectId = project.id;
     setAdvanceError(null);
     setLastFailedAction(null);
@@ -1020,12 +1064,18 @@ export default function App() {
         nextTurn: StoryTurn;
         updatedCharacters: CharacterProfile[];
         updatedCrossIndex: CrossIndexEntry[];
-      }>('/api/story/advance', {
-        snapshot,
-        userAction,
-        selectedChoiceId,
-        modelConfig,
-      });
+      }>(
+        '/api/story/advance',
+        {
+          snapshot,
+          userAction,
+          selectedChoiceId,
+          modelConfig,
+        },
+        controller.signal,
+      );
+
+      if (controller.signal.aborted) return;
 
       updateProjectById(targetProjectId, (prev) => {
         const updatedTurns = prev.turns.map((t, idx) =>
@@ -1047,13 +1097,22 @@ export default function App() {
         buildTurnSpeechItem(data.nextTurn, project.tone),
       );
     } catch (err) {
+      if (
+        controller.signal.aborted ||
+        (err instanceof DOMException && err.name === 'AbortError')
+      ) {
+        return;
+      }
       setLastFailedAction({ userAction, selectedChoiceId });
       setAdvanceError(
         err instanceof Error ? err.message : 'Unable to generate next scene.',
       );
     } finally {
-      setIsAdvancing(false);
-      setPendingPrompt(null);
+      if (advanceAbortRef.current === controller) {
+        advanceAbortRef.current = null;
+        setIsAdvancing(false);
+        setPendingPrompt(null);
+      }
     }
   };
 
@@ -1121,6 +1180,86 @@ export default function App() {
       chapters,
       updatedAt: Date.now(),
     }));
+  };
+
+  const handleDeleteChapter = (chapterId: string) => {
+    if (speech.activeKey === `chapter:${chapterId}`) {
+      speech.stop();
+    }
+    updateProjectById(project.id, (prev) => {
+      const remaining = (prev.chapters ?? [])
+        .filter((ch) => ch.id !== chapterId)
+        .map((ch, idx) => ({ ...ch, chapterNumber: idx + 1 }));
+      return {
+        ...prev,
+        chapters: remaining,
+        updatedAt: Date.now(),
+      };
+    });
+  };
+
+  const handleDeleteScene = (turnId: string) => {
+    if (speech.activeKey === `scene:${turnId}`) {
+      speech.stop();
+    }
+    let deleted = false;
+    updateProjectById(project.id, (prev) => {
+      if (prev.turns.length <= 1) return prev;
+      const targetIdx = prev.turns.findIndex((t) => t.id === turnId);
+      if (targetIdx < 0) return prev;
+      deleted = true;
+      const deletedLastTurn = targetIdx === prev.turns.length - 1;
+      const filteredTurns = prev.turns.filter((t) => t.id !== turnId);
+      const turnNumberMap = new Map<number, number>();
+      const renumberedTurns = filteredTurns.map((t, idx, arr) => {
+        const nextNum = idx + 1;
+        turnNumberMap.set(t.turnNumber, nextNum);
+        return {
+          ...t,
+          turnNumber: nextNum,
+          selectedChoiceId:
+            deletedLastTurn && idx === arr.length - 1
+              ? null
+              : t.selectedChoiceId,
+        };
+      });
+
+      const nextChapters = (prev.chapters ?? [])
+        .map((ch) => ({
+          ...ch,
+          turnIds: ch.turnIds.filter((id) => id !== turnId),
+        }))
+        .filter((ch) => ch.turnIds.length > 0)
+        .map((ch, idx) => ({ ...ch, chapterNumber: idx + 1 }));
+
+      const nextCrossIndex = prev.crossIndex.map((entry) => {
+        const mapped = turnNumberMap.get(entry.introducedAtTurn);
+        if (mapped !== undefined) {
+          return { ...entry, introducedAtTurn: mapped };
+        }
+        return {
+          ...entry,
+          introducedAtTurn: Math.max(
+            1,
+            Math.min(renumberedTurns.length, entry.introducedAtTurn),
+          ),
+        };
+      });
+
+      return {
+        ...prev,
+        turns: renumberedTurns,
+        chapters: nextChapters,
+        crossIndex: nextCrossIndex,
+        updatedAt: Date.now(),
+      };
+    });
+    if (deleted) {
+      setAuditReport(null);
+      setAdvanceError(null);
+      setLastFailedAction(null);
+      setRewriteError(null);
+    }
   };
 
   const handleSaveTurnIllustration = (
@@ -1678,6 +1817,37 @@ export default function App() {
     }
   };
 
+  const handleRenameStory = useCallback(
+    (storyId: string, nextTitle: string) => {
+      const cleanTitle = nextTitle.trim().slice(0, 200);
+      if (!cleanTitle) return;
+      const targetStory = library.stories.find((s) => s.id === storyId);
+      if (!targetStory || targetStory.title === cleanTitle) return;
+      const updatedStory: StoryProject = {
+        ...targetStory,
+        title: cleanTitle,
+        updatedAt: Date.now(),
+      };
+      updateProjectById(storyId, (prev) => ({
+        ...prev,
+        title: cleanTitle,
+        updatedAt: updatedStory.updatedAt,
+      }));
+      if (firebaseConfigured && user && !updatedStory.isPrivate) {
+        void syncPublicStoryListing(updatedStory)
+          .then((listing) => {
+            if (!listing) return;
+            setCloudPublicStories((prev) => {
+              const without = prev.filter((w) => w.id !== listing.id);
+              return listing.isPrivate ? without : [listing, ...without];
+            });
+          })
+          .catch(() => {});
+      }
+    },
+    [library.stories, updateProjectById, firebaseConfigured, user],
+  );
+
   const handleUpdateStoryNotes = (notes: {
     prefixNote?: string;
     suffixNote?: string;
@@ -1871,16 +2041,16 @@ export default function App() {
     (!firebaseConfigured || !user || collabLoading || collabError || !collabSession)
   ) {
     return (
-      <div className="min-h-screen bg-[#F8F9FA] text-[#111827] flex items-center justify-center p-6">
-        <div className="w-full max-w-md bg-white border border-[#E5E7EB] rounded-lg p-7 shadow-sm space-y-5">
+      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#0B0F17] text-[#111827] dark:text-[#F1F5F9] flex items-center justify-center p-6">
+        <div className="w-full max-w-md bg-white dark:bg-[#111827] border border-[#E5E7EB] dark:border-[#263042] rounded-lg p-7 shadow-sm space-y-5">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <Users className="w-5 h-5 text-[#1D4ED8] shrink-0" />
+              <Users className="w-5 h-5 text-[#1D4ED8] dark:text-[#60A5FA] shrink-0" />
               <div>
-                <h1 className="font-serif text-xl font-semibold text-[#111827]">
+                <h1 className="font-serif text-xl font-semibold text-[#111827] dark:text-[#F1F5F9]">
                   Collaborative Story Room
                 </h1>
-                <p className="text-xs text-[#6B7280] mt-0.5">
+                <p className="text-xs text-[#6B7280] dark:text-[#94A3B8] mt-0.5">
                   Co-authoring invite · {activeCollabId}
                 </p>
               </div>
@@ -1888,7 +2058,7 @@ export default function App() {
             <button
               type="button"
               onClick={exitCollabRoom}
-              className="p-1.5 rounded-md text-[#6B7280] hover:text-[#111827] hover:bg-[#F3F4F6] cursor-pointer"
+              className="p-1.5 rounded-md text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] hover:bg-[#F3F4F6] dark:hover:bg-[#1E293B] cursor-pointer"
               aria-label="Leave collaboration room"
             >
               <X className="w-4 h-4" />
@@ -1897,7 +2067,7 @@ export default function App() {
 
           {!firebaseConfigured ? (
             <div className="space-y-3">
-              <div className="flex items-start gap-2.5 p-3.5 rounded-md bg-[#FFFBEB] border border-[#FDE68A] text-xs text-[#92400E] leading-relaxed">
+              <div className="flex items-start gap-2.5 p-3.5 rounded-md bg-[#FFFBEB] dark:bg-[#451A03]/45 border border-[#FDE68A] dark:border-[#78350F]/70 text-xs text-[#92400E] dark:text-[#FCD34D] leading-relaxed">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>
                   Firebase configuration is inactive while rotating keys. Configure{' '}
@@ -1909,19 +2079,19 @@ export default function App() {
               <button
                 type="button"
                 onClick={exitCollabRoom}
-                className="w-full px-4 py-2 rounded-md border border-[#E5E7EB] bg-white hover:bg-[#F9FAFB] text-sm font-medium text-[#374151] cursor-pointer"
+                className="w-full px-4 py-2 rounded-md border border-[#E5E7EB] dark:border-[#263042] bg-white dark:bg-[#111827] hover:bg-[#F9FAFB] dark:hover:bg-[#1E293B] text-sm font-medium text-[#374151] dark:text-[#CBD5E1] cursor-pointer"
               >
                 Return to Local Studio
               </button>
             </div>
           ) : !user ? (
             <div className="space-y-3">
-              <p className="text-sm text-[#4B5563] leading-relaxed">
+              <p className="text-sm text-[#4B5563] dark:text-[#CBD5E1] leading-relaxed">
                 Sign in with your Google account to join this collaborative manuscript, sync
                 edits live with co-authors, and preserve your changes.
               </p>
               {authError && (
-                <div className="flex items-start gap-2 p-3 rounded-md bg-[#FEF2F2] border border-[#FECACA] text-xs text-[#B91C1C]">
+                <div className="flex items-start gap-2 p-3 rounded-md bg-[#FEF2F2] dark:bg-[#450A0A]/45 border border-[#FECACA] dark:border-[#7F1D1D]/70 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">
                   <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{authError}</span>
                 </div>
@@ -1931,7 +2101,7 @@ export default function App() {
                   type="button"
                   onClick={() => void signInWithGoogle()}
                   disabled={isSigningIn}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#111827] hover:bg-[#1F2937] text-white text-sm font-medium cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#111827] hover:bg-[#1F2937] dark:bg-[#F1F5F9] dark:hover:bg-[#E2E8F0] text-white dark:text-[#0F172A] text-sm font-medium cursor-pointer disabled:opacity-50"
                 >
                   {isSigningIn ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -1943,27 +2113,27 @@ export default function App() {
                 <button
                   type="button"
                   onClick={exitCollabRoom}
-                  className="px-3.5 py-2 rounded-md border border-[#E5E7EB] bg-white hover:bg-[#F9FAFB] text-sm font-medium text-[#374151] cursor-pointer"
+                  className="px-3.5 py-2 rounded-md border border-[#E5E7EB] dark:border-[#263042] bg-white dark:bg-[#111827] hover:bg-[#F9FAFB] dark:hover:bg-[#1E293B] text-sm font-medium text-[#374151] dark:text-[#CBD5E1] cursor-pointer"
                 >
                   Back to Studio
                 </button>
               </div>
             </div>
           ) : collabLoading ? (
-            <div className="py-6 flex items-center justify-center gap-2.5 text-sm text-[#4B5563]">
-              <Loader2 className="w-4 h-4 animate-spin text-[#1D4ED8]" />
+            <div className="py-6 flex items-center justify-center gap-2.5 text-sm text-[#4B5563] dark:text-[#CBD5E1]">
+              <Loader2 className="w-4 h-4 animate-spin text-[#1D4ED8] dark:text-[#60A5FA]" />
               Joining collaborative manuscript…
             </div>
           ) : (
             <div className="space-y-3">
-              <div className="flex items-start gap-2.5 p-3.5 rounded-md bg-[#FEF2F2] border border-[#FECACA] text-xs text-[#B91C1C] leading-relaxed">
+              <div className="flex items-start gap-2.5 p-3.5 rounded-md bg-[#FEF2F2] dark:bg-[#450A0A]/45 border border-[#FECACA] dark:border-[#7F1D1D]/70 text-xs text-[#B91C1C] dark:text-[#FCA5A5] leading-relaxed">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{collabError || 'Unable to load collaboration room.'}</span>
               </div>
               <button
                 type="button"
                 onClick={exitCollabRoom}
-                className="w-full px-4 py-2 rounded-md border border-[#E5E7EB] bg-white hover:bg-[#F9FAFB] text-sm font-medium text-[#374151] cursor-pointer"
+                className="w-full px-4 py-2 rounded-md border border-[#E5E7EB] dark:border-[#263042] bg-white dark:bg-[#111827] hover:bg-[#F9FAFB] dark:hover:bg-[#1E293B] text-sm font-medium text-[#374151] dark:text-[#CBD5E1] cursor-pointer"
               >
                 Return to My Stories
               </button>
@@ -1975,7 +2145,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FA] text-[#111827]">
+    <div className="min-h-screen flex flex-col bg-[#F8F9FA] dark:bg-[#0B0F17] text-[#111827] dark:text-[#F1F5F9]">
       <TopNav
         activeTab={activeTab}
         onSelectTab={(tab) => {
@@ -1988,22 +2158,25 @@ export default function App() {
         onOpenStudioSettings={() => setIsStudioSettingsOpen(true)}
         onOpenAccountSettings={() => setIsAccountModalOpen(true)}
         accountUsername={customUsernameValue || user?.displayName || undefined}
+        themeMode={themeMode}
+        resolvedTheme={resolvedTheme}
+        onCycleThemeMode={cycleThemeMode}
       />
 
       {activeCollabId && collabSession && (
-        <div className="bg-[#EFF6FF] border-b border-[#BFDBFE] px-4 sm:px-6 py-2">
+        <div className="bg-[#EFF6FF] dark:bg-[#172554]/55 border-b border-[#BFDBFE] dark:border-[#1E40AF]/70 px-4 sm:px-6 py-2">
           <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <div className="min-w-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#1E3A8A]">
+            <div className="min-w-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#1E3A8A] dark:text-[#93C5FD]">
               <span className="inline-flex items-center gap-1.5 font-semibold whitespace-nowrap">
-                <Users className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                <Users className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
                 Live Collaboration Room
               </span>
-              <span className="text-[#93C5FD]">·</span>
+              <span className="text-[#93C5FD] dark:text-[#60A5FA]/70">·</span>
               <span className="font-medium truncate max-w-[260px]">
                 {collabSession.project.title}
               </span>
-              <span className="text-[#93C5FD]">·</span>
-              <span className="text-[#1D4ED8]">
+              <span className="text-[#93C5FD] dark:text-[#60A5FA]/70">·</span>
+              <span className="text-[#1D4ED8] dark:text-[#60A5FA]">
                 {collabRoom.participants.length > 0
                   ? `${collabRoom.participants.length} online (${collabRoom.participants
                       .map((p) => p.displayName)
@@ -2013,15 +2186,15 @@ export default function App() {
               </span>
               {(collabRoom.lastActivity || collabSession.lastEditedByName) && (
                 <>
-                  <span className="text-[#93C5FD]">·</span>
-                  <span className="text-[#475569] truncate max-w-[280px]">
+                  <span className="text-[#93C5FD] dark:text-[#60A5FA]/70">·</span>
+                  <span className="text-[#475569] dark:text-[#CBD5E1] truncate max-w-[280px]">
                     {collabRoom.lastActivity ||
                       `Last edit by ${collabSession.lastEditedByName}`}
                   </span>
                 </>
               )}
               {collabSyncError && (
-                <span className="text-[#B91C1C] font-medium">{collabSyncError}</span>
+                <span className="text-[#B91C1C] dark:text-[#FCA5A5] font-medium">{collabSyncError}</span>
               )}
             </div>
 
@@ -2034,11 +2207,11 @@ export default function App() {
                     buildCollabUrl(window.location.origin, activeCollabId),
                   )
                 }
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#BFDBFE] bg-white hover:bg-[#DBEAFE]/40 text-xs font-medium text-[#1D4ED8] whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#BFDBFE] dark:border-[#1E40AF]/70 bg-white dark:bg-[#111827] hover:bg-[#DBEAFE]/40 dark:hover:bg-[#1E3A8A]/45 text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {copiedBannerLink === 'collab' ? (
                   <>
-                    <Check className="w-3 h-3 text-[#047857]" />
+                    <Check className="w-3 h-3 text-[#047857] dark:text-[#34D399]" />
                     Collab Copied
                   </>
                 ) : (
@@ -2058,16 +2231,16 @@ export default function App() {
                       buildShareUrl(window.location.origin, project.shareId!),
                     )
                   }
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#E5E7EB] bg-white hover:bg-[#F9FAFB] text-xs font-medium text-[#374151] whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#E5E7EB] dark:border-[#263042] bg-white dark:bg-[#111827] hover:bg-[#F9FAFB] dark:hover:bg-[#1E293B] text-xs font-medium text-[#374151] dark:text-[#CBD5E1] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {copiedBannerLink === 'share' ? (
                     <>
-                      <Check className="w-3 h-3 text-[#047857]" />
+                      <Check className="w-3 h-3 text-[#047857] dark:text-[#34D399]" />
                       Share Copied
                     </>
                   ) : (
                     <>
-                      <Share2 className="w-3 h-3 text-[#6B7280]" />
+                      <Share2 className="w-3 h-3 text-[#6B7280] dark:text-[#94A3B8]" />
                       Copy Share Link
                     </>
                   )}
@@ -2076,9 +2249,9 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setShareTarget({ scope: 'story', story: project })}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#E5E7EB] bg-white hover:bg-[#F9FAFB] text-xs font-medium text-[#374151] whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#E5E7EB] dark:border-[#263042] bg-white dark:bg-[#111827] hover:bg-[#F9FAFB] dark:hover:bg-[#1E293B] text-xs font-medium text-[#374151] dark:text-[#CBD5E1] whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <Share2 className="w-3 h-3 text-[#6B7280]" />
+                  <Share2 className="w-3 h-3 text-[#6B7280] dark:text-[#94A3B8]" />
                   Share Link
                 </button>
               )}
@@ -2086,7 +2259,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={exitCollabRoom}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#E5E7EB] bg-white hover:bg-[#F3F4F6] text-xs font-medium text-[#374151] whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#E5E7EB] dark:border-[#263042] bg-white dark:bg-[#111827] hover:bg-[#F3F4F6] dark:hover:bg-[#1E293B] text-xs font-medium text-[#374151] dark:text-[#CBD5E1] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Leave Room
               </button>
@@ -2181,6 +2354,7 @@ export default function App() {
             advanceError={advanceError}
             lastFailedAction={lastFailedAction}
             onAdvanceStory={handleAdvanceStory}
+            onCancelAdvance={handleCancelAdvance}
             onRetryAdvance={handleRetryAdvance}
             onDismissAdvanceError={handleDismissAdvanceError}
             onBranchFromTurn={handleBranchFromTurn}
@@ -2205,7 +2379,11 @@ export default function App() {
             }
             onEditTagsAndVisibility={() => setTagsModalStory(project)}
             onUpdateStoryNotes={handleUpdateStoryNotes}
+            onRenameStory={(nextTitle) => handleRenameStory(project.id, nextTitle)}
             onUpdateChapters={handleUpdateChapters}
+            onDeleteStory={handleDeleteStory}
+            onDeleteChapter={handleDeleteChapter}
+            onDeleteScene={handleDeleteScene}
             displayMode={storyDisplayMode}
             onChangeDisplayMode={setStoryDisplayMode}
             publicStoryId={activeStudioPublicId}
@@ -2235,6 +2413,8 @@ export default function App() {
             project={project}
             modelConfig={modelConfig}
             onUpdateChapters={handleUpdateChapters}
+            onDeleteChapter={handleDeleteChapter}
+            onDeleteScene={handleDeleteScene}
             onUpdateChapterIllustration={handleSaveChapterIllustration}
             onUpdateTurnIllustration={handleSaveTurnIllustration}
             onOpenHtmlExport={handleOpenHtmlExport}
@@ -2284,6 +2464,30 @@ export default function App() {
         )}
       </div>
 
+      <footer
+        aria-label="Legal and Site Information"
+        className={`border-t border-neutral-200 dark:border-[#263042] bg-white dark:bg-[#0F172A] px-4 sm:px-8 pt-4 ${
+          activeTab === 'story' ? 'pb-28' : 'pb-5'
+        }`}
+      >
+        <div className="max-w-[1320px] mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-[#6B7280] dark:text-[#94A3B8]">
+          <span>Folio &amp; Canon · Jakob Mayer, BSc</span>
+          <a
+            href="#impressum"
+            onClick={(e) => {
+              e.preventDefault();
+              setIsImpressumOpen(true);
+              if (window.location.hash !== '#impressum') {
+                window.history.replaceState(null, '', '#impressum');
+              }
+            }}
+            className="font-medium text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] hover:underline underline-offset-4 transition-colors cursor-pointer"
+          >
+            Impressum
+          </a>
+        </div>
+      </footer>
+
       <NewStoryModal
         isOpen={isNewStoryOpen}
         initialMode={newStoryInitialMode}
@@ -2293,6 +2497,7 @@ export default function App() {
         activeStoryId={project.id}
         onSelectStory={handleSelectStory}
         onDeleteStory={handleDeleteStory}
+        onRenameStory={handleRenameStory}
         onEditStoryTags={(story) => {
           setIsNewStoryOpen(false);
           setTagsModalStory(story);
@@ -2335,6 +2540,9 @@ export default function App() {
         autoPlayNarration={speech.autoPlayOnReady}
         onChangeAutoPlayNarration={speech.setAutoPlayOnReady}
         onOpenAccountSettings={() => setIsAccountModalOpen(true)}
+        themeMode={themeMode}
+        systemTheme={systemTheme}
+        onChangeThemeMode={setThemeMode}
       />
 
       <AccountSettingsModal
@@ -2370,6 +2578,20 @@ export default function App() {
         onOpenShareStory={(story) => {
           setCollabTargetStory(null);
           setShareTarget({ scope: 'story', story });
+        }}
+      />
+
+      <ImpressumModal
+        isOpen={isImpressumOpen}
+        onClose={() => {
+          setIsImpressumOpen(false);
+          if (window.location.hash === '#impressum') {
+            window.history.replaceState(
+              null,
+              '',
+              `${window.location.pathname}${window.location.search}`,
+            );
+          }
         }}
       />
     </div>

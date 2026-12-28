@@ -48,6 +48,8 @@ interface ChaptersViewProps {
   project: StoryProject;
   modelConfig: ModelConfig;
   onUpdateChapters: (chapters: StoryChapter[]) => void;
+  onDeleteChapter?: (chapterId: string) => void;
+  onDeleteScene?: (turnId: string) => void;
   onUpdateChapterIllustration: (
     chapterId: string,
     illustration: StoryIllustration | null,
@@ -72,6 +74,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   project,
   modelConfig,
   onUpdateChapters,
+  onDeleteChapter,
+  onDeleteScene,
   onUpdateChapterIllustration,
   onUpdateTurnIllustration,
   onOpenHtmlExport,
@@ -121,6 +125,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   // Chapter metadata editing modal
   const [editingChapter, setEditingChapter] = useState<StoryChapter | null>(null);
   const [editingTurnId, setEditingTurnId] = useState<string | null>(null);
+  const [confirmDeleteChapterId, setConfirmDeleteChapterId] = useState<string | null>(null);
+  const [confirmDeleteSceneId, setConfirmDeleteSceneId] = useState<string | null>(null);
   const [saveToast, setSaveToast] = useState<string | null>(null);
   const [persistError, setPersistError] = useState<string | null>(null);
   const [isPersisting, setIsPersisting] = useState(false);
@@ -307,20 +313,20 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   return (
     <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-8 space-y-8">
       {/* Header */}
-      <div className="pb-6 border-b border-neutral-200">
-        <p className="text-xs text-[#6B7280]">
+      <div className="pb-6 border-b border-neutral-200 dark:border-[#263042]">
+        <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">
           {project.title} <span aria-hidden="true">·</span> {project.universe}
         </p>
-        <h1 className="font-editorial text-3xl font-semibold text-[#111827] mt-1">
+        <h1 className="font-editorial text-3xl font-semibold text-[#111827] dark:text-[#F1F5F9] mt-1">
           Chapter Organization
         </h1>
-        <p className="text-sm text-[#4B5563] mt-1.5 max-w-2xl">
+        <p className="text-sm text-[#4B5563] dark:text-[#CBD5E1] mt-1.5 max-w-2xl">
           Select and merge multiple story blurbs into cohesive chapters, reorder scenes, and download your manuscript as PDF or HTML with prompts preserved.
         </p>
       </div>
 
       {saveToast && (
-        <div className="px-4 py-2.5 text-sm text-[#15803D] bg-[#F0FDF4] border border-[#BBF7D0] rounded-lg flex items-center gap-2">
+        <div className="px-4 py-2.5 text-sm text-[#15803D] dark:text-[#4ADE80] bg-[#F0FDF4] dark:bg-[#052E16]/45 border border-[#BBF7D0] dark:border-[#14532D]/70 rounded-lg flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{saveToast}</span>
         </div>
@@ -329,10 +335,10 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
       {persistError && (
         <div
           role="alert"
-          className="px-4 py-2.5 text-sm text-[#991B1B] bg-[#FEF2F2] border border-[#FECACA] rounded-lg flex items-center justify-between gap-3"
+          className="px-4 py-2.5 text-sm text-[#991B1B] dark:text-[#FCA5A5] bg-[#FEF2F2] dark:bg-[#450A0A]/45 border border-[#FECACA] dark:border-[#7F1D1D]/70 rounded-lg flex items-center justify-between gap-3"
         >
           <div className="flex items-center gap-2 min-w-0">
-            <AlertTriangle className="w-4 h-4 shrink-0 text-[#DC2626]" />
+            <AlertTriangle className="w-4 h-4 shrink-0 text-[#DC2626] dark:text-[#F87171]" />
             <span className="break-words">{persistError}</span>
           </div>
           <button
@@ -349,14 +355,14 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
         {/* Left Rail: Unassigned Story Blurbs & Merge Builder */}
         <section
           aria-label="Unassigned Story Blurbs"
-          className="bg-white border border-neutral-200 rounded-xl p-5 space-y-5"
+          className="bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl p-5 space-y-5"
         >
-          <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
+          <div className="flex items-center justify-between pb-3 border-b border-neutral-100 dark:border-[#1E293B]">
             <div>
-              <h2 className="text-base font-semibold text-[#111827]">
+              <h2 className="text-base font-semibold text-[#111827] dark:text-[#F1F5F9]">
                 Unassigned Story Blurbs
               </h2>
-              <p className="text-xs text-[#6B7280] font-mono tabular-nums mt-0.5">
+              <p className="text-xs text-[#6B7280] dark:text-[#94A3B8] font-mono tabular-nums mt-0.5">
                 {unassignedTurns.length} available to merge
               </p>
             </div>
@@ -364,7 +370,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               <button
                 type="button"
                 onClick={handleSelectAllUnassigned}
-                className="text-xs font-medium text-[#1D4ED8] hover:underline whitespace-nowrap"
+                className="text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:underline whitespace-nowrap"
               >
                 {selectedTurnIds.length === unassignedTurns.length
                   ? 'Clear Selection'
@@ -374,44 +380,107 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
           </div>
 
           {unassignedTurns.length === 0 ? (
-            <p className="text-sm text-[#6B7280] py-4 text-center">
+            <p className="text-sm text-[#6B7280] dark:text-[#94A3B8] py-4 text-center">
               All generated story blurbs are currently organized into chapters. Continue the story to generate new blurbs.
             </p>
           ) : (
             <>
-              <div className="divide-y divide-neutral-100 max-h-[420px] overflow-y-auto pr-1">
+              <div className="divide-y divide-neutral-100 dark:divide-[#1E293B] max-h-[420px] overflow-y-auto pr-1">
                 {unassignedTurns.map((turn) => {
                   const checked = selectedTurnIds.includes(turn.id);
+                  const isConfirmingSceneDelete = confirmDeleteSceneId === turn.id;
                   return (
-                    <label
+                    <div
                       key={turn.id}
-                      className={`py-3.5 first:pt-1 flex items-start gap-3 cursor-pointer rounded-lg transition-colors ${
-                        checked ? 'bg-[#F8FAFC]' : ''
+                      className={`py-3.5 first:pt-1 rounded-lg transition-colors ${
+                        checked ? 'bg-[#F8FAFC] dark:bg-[#161E2E]' : ''
                       }`}
                     >
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => toggleSelectTurn(turn.id)}
-                        className="mt-1 rounded border-neutral-300 text-[#1D4ED8] focus:ring-[#1D4ED8]"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-mono tabular-nums text-[#6B7280]">
-                          Scene {String(turn.turnNumber).padStart(2, '0')} · {turn.inStoryTime}
-                        </p>
-                        <p className="text-sm font-semibold text-[#111827] mt-0.5">
-                          {turn.sceneTitle}
-                        </p>
-                        {turn.userAction && (
-                          <p className="text-xs text-[#1D4ED8] mt-1 line-clamp-1">
-                            Prompt: {turn.userAction}
-                          </p>
+                      <div className="flex items-start gap-2">
+                        <label className="flex items-start gap-3 cursor-pointer min-w-0 flex-1">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleSelectTurn(turn.id)}
+                            className="mt-1 rounded border-neutral-300 dark:border-[#334155] text-[#1D4ED8] dark:text-[#60A5FA] focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <p className="text-xs font-mono tabular-nums text-[#6B7280] dark:text-[#94A3B8]">
+                              Scene {String(turn.turnNumber).padStart(2, '0')} · {turn.inStoryTime}
+                            </p>
+                            <p className="text-sm font-semibold text-[#111827] dark:text-[#F1F5F9] mt-0.5">
+                              {turn.sceneTitle}
+                            </p>
+                            {turn.userAction && (
+                              <p className="text-xs text-[#1D4ED8] dark:text-[#60A5FA] mt-1 line-clamp-1">
+                                Prompt: {turn.userAction}
+                              </p>
+                            )}
+                            <p className="text-xs text-[#4B5563] dark:text-[#CBD5E1] mt-1 line-clamp-2 leading-relaxed">
+                              {turn.prose[0]}
+                            </p>
+                          </div>
+                        </label>
+                        {onDeleteScene && (
+                          <button
+                            type="button"
+                            disabled={project.turns.length <= 1}
+                            onClick={() =>
+                              setConfirmDeleteSceneId((prev) =>
+                                prev === turn.id ? null : turn.id,
+                              )
+                            }
+                            aria-label={`Delete scene ${turn.turnNumber}`}
+                            title={
+                              project.turns.length <= 1
+                                ? 'A story must keep at least one scene'
+                                : `Delete Scene ${String(turn.turnNumber).padStart(2, '0')}`
+                            }
+                            className="p-1.5 mt-0.5 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#DC2626] dark:hover:text-[#FCA5A5] hover:bg-[#FEF2F2] dark:hover:bg-[#450A0A]/45 rounded-md disabled:opacity-35 shrink-0 cursor-pointer disabled:cursor-not-allowed"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
                         )}
-                        <p className="text-xs text-[#4B5563] mt-1 line-clamp-2 leading-relaxed">
-                          {turn.prose[0]}
-                        </p>
                       </div>
-                    </label>
+                      {onDeleteScene &&
+                        isConfirmingSceneDelete &&
+                        project.turns.length > 1 && (
+                          <div
+                            role="alertdialog"
+                            aria-label={`Confirm delete scene ${turn.turnNumber}`}
+                            className="mt-2 ml-7 px-3 py-2 bg-[#FEF2F2] dark:bg-[#450A0A]/45 border border-[#FECACA] dark:border-[#7F1D1D]/70 rounded-lg flex flex-wrap items-center justify-between gap-2"
+                          >
+                            <span className="text-xs text-[#991B1B] dark:text-[#FCA5A5]">
+                              Delete Scene {String(turn.turnNumber).padStart(2, '0')}?
+                            </span>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteSceneId(null)}
+                                className="px-2 py-1 text-xs font-medium text-[#4B5563] dark:text-[#CBD5E1] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-md whitespace-nowrap cursor-pointer"
+                              >
+                                Cancel
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const num = String(turn.turnNumber).padStart(2, '0');
+                                  setConfirmDeleteSceneId(null);
+                                  setSelectedTurnIds((prev) =>
+                                    prev.filter((id) => id !== turn.id),
+                                  );
+                                  onDeleteScene(turn.id);
+                                  setSaveToast(`Deleted Scene ${num}`);
+                                  setTimeout(() => setSaveToast(null), 2600);
+                                }}
+                                className="px-2 py-1 text-xs font-medium text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-md whitespace-nowrap cursor-pointer"
+                              >
+                                Confirm Delete
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                    </div>
                   );
                 })}
               </div>
@@ -419,9 +488,9 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               {/* Merge Selected Controls */}
               <form
                 onSubmit={handleCreateChapterFromSelected}
-                className="pt-4 border-t border-neutral-200 space-y-3"
+                className="pt-4 border-t border-neutral-200 dark:border-[#263042] space-y-3"
               >
-                <p className="text-xs font-semibold text-[#111827]">
+                <p className="text-xs font-semibold text-[#111827] dark:text-[#F1F5F9]">
                   Merge {selectedTurnIds.length} Selected{' '}
                   {selectedTurnIds.length === 1 ? 'Blurb' : 'Blurbs'} into New Chapter
                 </p>
@@ -430,14 +499,14 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                   value={newChapterTitle}
                   onChange={(e) => setNewChapterTitle(e.target.value)}
                   placeholder="Chapter title (e.g., The Seventh-Floor Secret)"
-                  className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                  className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                 />
                 <input
                   type="text"
                   value={newChapterSummary}
                   onChange={(e) => setNewChapterSummary(e.target.value)}
                   placeholder="Optional chapter summary or epigraph"
-                  className="w-full px-3 py-2 text-xs border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                  className="w-full px-3 py-2 text-xs border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                 />
                 <textarea
                   rows={2}
@@ -445,7 +514,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                   value={newChapterPrefixNote}
                   onChange={(e) => setNewChapterPrefixNote(e.target.value)}
                   placeholder="Optional beginning author's note (prefix)"
-                  className="w-full px-3 py-2 text-xs border border-neutral-300 rounded-lg resize-y focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                  className="w-full px-3 py-2 text-xs border border-neutral-300 dark:border-[#334155] rounded-lg resize-y focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                 />
                 <textarea
                   rows={2}
@@ -453,23 +522,23 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                   value={newChapterSuffixNote}
                   onChange={(e) => setNewChapterSuffixNote(e.target.value)}
                   placeholder="Optional ending author's note (suffix)"
-                  className="w-full px-3 py-2 text-xs border border-neutral-300 rounded-lg resize-y focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                  className="w-full px-3 py-2 text-xs border border-neutral-300 dark:border-[#334155] rounded-lg resize-y focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                 />
                 <button
                   type="submit"
                   disabled={selectedTurnIds.length === 0}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
                 >
                   <Plus className="w-4 h-4" />
                   Create Merged Chapter
                 </button>
 
                 {chapters.length > 0 && (
-                  <div className="pt-3 border-t border-neutral-100 flex items-center gap-2">
+                  <div className="pt-3 border-t border-neutral-100 dark:border-[#1E293B] flex items-center gap-2">
                     <select
                       value={targetExistingChapterId}
                       onChange={(e) => setTargetExistingChapterId(e.target.value)}
-                      className="flex-1 min-w-0 px-2.5 py-1.5 text-xs bg-white border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                      className="flex-1 min-w-0 px-2.5 py-1.5 text-xs bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                     >
                       <option value="">Append to existing chapter...</option>
                       {chapters.map((ch) => (
@@ -482,7 +551,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                       type="button"
                       disabled={selectedTurnIds.length === 0 || !targetExistingChapterId}
                       onClick={handleAddSelectedToExisting}
-                      className="px-3 py-1.5 text-xs font-medium text-[#111827] border border-neutral-300 hover:bg-neutral-50 disabled:opacity-50 rounded-lg whitespace-nowrap shrink-0"
+                      className="px-3 py-1.5 text-xs font-medium text-[#111827] dark:text-[#F1F5F9] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] disabled:opacity-50 rounded-lg whitespace-nowrap shrink-0"
                     >
                       Append
                     </button>
@@ -496,12 +565,12 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
         {/* Right Main Area: Organized Chapters */}
         <section aria-label="Organized Chapters" className="space-y-6 min-w-0">
           {chapters.length === 0 ? (
-            <div className="bg-white border border-neutral-200 rounded-xl p-10 text-center">
-              <BookOpen className="w-6 h-6 text-[#6B7280] mx-auto mb-2" />
-              <h2 className="text-base font-semibold text-[#111827]">
+            <div className="bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl p-10 text-center">
+              <BookOpen className="w-6 h-6 text-[#6B7280] dark:text-[#94A3B8] mx-auto mb-2" />
+              <h2 className="text-base font-semibold text-[#111827] dark:text-[#F1F5F9]">
                 No chapters assembled yet
               </h2>
-              <p className="text-sm text-[#4B5563] mt-1 max-w-md mx-auto">
+              <p className="text-sm text-[#4B5563] dark:text-[#CBD5E1] mt-1 max-w-md mx-auto">
                 Select one or more story blurbs on the left and click Create Merged Chapter to stitch them into continuous chapters.
               </p>
             </div>
@@ -536,21 +605,21 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               return (
                 <article
                   key={chapter.id}
-                  className="bg-white border border-neutral-200 rounded-xl p-6 space-y-5"
+                  className="bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl p-6 space-y-5"
                 >
                   {/* Chapter Header */}
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-neutral-100">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-neutral-100 dark:border-[#1E293B]">
                     <div className="min-w-0">
-                      <p className="text-xs font-mono tabular-nums text-[#6B7280]">
+                      <p className="text-xs font-mono tabular-nums text-[#6B7280] dark:text-[#94A3B8]">
                         Chapter {String(chapter.chapterNumber).padStart(2, '0')}{' '}
                         <span aria-hidden="true">·</span> {chTurns.length}{' '}
                         {chTurns.length === 1 ? 'merged blurb' : 'merged blurbs'}
                       </p>
-                      <h2 className="font-editorial text-2xl font-semibold text-[#111827] mt-1">
+                      <h2 className="font-editorial text-2xl font-semibold text-[#111827] dark:text-[#F1F5F9] mt-1">
                         {chapter.title}
                       </h2>
                       {chapter.summary && (
-                        <p className="text-sm text-[#4B5563] mt-1 italic">
+                        <p className="text-sm text-[#4B5563] dark:text-[#CBD5E1] mt-1 italic">
                           {chapter.summary}
                         </p>
                       )}
@@ -562,7 +631,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         onClick={() => handleMoveChapter(chapter.id, -1)}
                         disabled={chIdx === 0}
                         aria-label="Move chapter up"
-                        className="p-1.5 text-[#6B7280] hover:text-[#111827] disabled:opacity-30 hover:bg-neutral-100 rounded-md"
+                        className="p-1.5 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] disabled:opacity-30 hover:bg-neutral-100 dark:hover:bg-[#263042] rounded-md"
                       >
                         <ArrowUp className="w-4 h-4" />
                       </button>
@@ -571,7 +640,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         onClick={() => handleMoveChapter(chapter.id, 1)}
                         disabled={chIdx === chapters.length - 1}
                         aria-label="Move chapter down"
-                        className="p-1.5 text-[#6B7280] hover:text-[#111827] disabled:opacity-30 hover:bg-neutral-100 rounded-md"
+                        className="p-1.5 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] disabled:opacity-30 hover:bg-neutral-100 dark:hover:bg-[#263042] rounded-md"
                       >
                         <ArrowDown className="w-4 h-4" />
                       </button>
@@ -579,7 +648,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         type="button"
                         onClick={() => setEditingChapter({ ...chapter })}
                         aria-label="Edit chapter title"
-                        className="p-1.5 text-[#6B7280] hover:text-[#111827] hover:bg-neutral-100 rounded-md"
+                        className="p-1.5 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] hover:bg-neutral-100 dark:hover:bg-[#263042] rounded-md"
                       >
                         <Pencil className="w-4 h-4" />
                       </button>
@@ -588,7 +657,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                           type="button"
                           onClick={() => handleMergeWithNext(chapter.id)}
                           title="Merge with next chapter"
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#111827] border border-neutral-200 hover:bg-neutral-50 rounded-md whitespace-nowrap"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#111827] dark:text-[#F1F5F9] border border-neutral-200 dark:border-[#263042] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-md whitespace-nowrap"
                         >
                           <Combine className="w-3.5 h-3.5" />
                           Merge Next
@@ -598,10 +667,24 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         type="button"
                         onClick={() => handleUngroupChapter(chapter.id)}
                         title="Ungroup chapter back to blurbs"
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#4B5563] hover:text-[#DC2626] border border-neutral-200 hover:bg-neutral-50 rounded-md whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC] border border-neutral-200 dark:border-[#263042] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-md whitespace-nowrap"
                       >
                         <Unlink className="w-3.5 h-3.5" />
                         Ungroup
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setConfirmDeleteChapterId((prev) =>
+                            prev === chapter.id ? null : chapter.id,
+                          )
+                        }
+                        aria-label={`Delete chapter ${chapter.title}`}
+                        title="Delete chapter wrapper (keeps all underlying scenes)"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#6B7280] dark:text-[#94A3B8] hover:text-[#DC2626] dark:hover:text-[#FCA5A5] hover:bg-[#FEF2F2] dark:hover:bg-[#450A0A]/45 border border-neutral-200 dark:border-[#263042] hover:border-[#FECACA] dark:hover:border-[#991B1B] rounded-md whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        Delete Chapter
                       </button>
                       <button
                         type="button"
@@ -630,8 +713,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         }
                         className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium border rounded-md transition-colors whitespace-nowrap shrink-0 disabled:opacity-40 ${
                           isTtsActive || isTtsLoading
-                            ? 'text-[#1D4ED8] bg-[#EFF6FF] border-[#BFDBFE]'
-                            : 'text-[#4B5563] hover:text-[#1D4ED8] border-neutral-200 hover:bg-[#F8FAFC] hover:border-[#BFDBFE]'
+                            ? 'text-[#1D4ED8] dark:text-[#60A5FA] bg-[#EFF6FF] dark:bg-[#172554]/55 border-[#BFDBFE] dark:border-[#1E40AF]/70'
+                            : 'text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] border-neutral-200 dark:border-[#263042] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B] hover:border-[#BFDBFE] dark:hover:border-[#3B82F6]/70'
                         }`}
                       >
                         {isTtsLoading ? (
@@ -662,7 +745,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         }
                         aria-label={`View lore for chapter ${chapter.chapterNumber}`}
                         title="View chapter lore and continuity facts"
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#4B5563] hover:text-[#1D4ED8] border border-neutral-200 hover:bg-[#F8FAFC] hover:border-[#BFDBFE] rounded-md transition-colors whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] border border-neutral-200 dark:border-[#263042] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B] hover:border-[#BFDBFE] dark:hover:border-[#3B82F6]/70 rounded-md transition-colors whitespace-nowrap shrink-0"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
                         Lore
@@ -680,8 +763,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         title="Generate illustration prompt or upload chapter artwork"
                         className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium border rounded-md transition-colors whitespace-nowrap shrink-0 ${
                           chapter.illustration
-                            ? 'text-[#1D4ED8] bg-[#EFF6FF] border-[#BFDBFE]'
-                            : 'text-[#4B5563] hover:text-[#1D4ED8] border-neutral-200 hover:bg-[#F8FAFC] hover:border-[#BFDBFE]'
+                            ? 'text-[#1D4ED8] dark:text-[#60A5FA] bg-[#EFF6FF] dark:bg-[#172554]/55 border-[#BFDBFE] dark:border-[#1E40AF]/70'
+                            : 'text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] border-neutral-200 dark:border-[#263042] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B] hover:border-[#BFDBFE] dark:hover:border-[#3B82F6]/70'
                         }`}
                       >
                         <ImagePlus className="w-3.5 h-3.5" />
@@ -697,7 +780,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         }
                         aria-label={`Save chapter ${chapter.chapterNumber} to Firestore`}
                         title="Save chapter to Firestore & browser storage"
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#4B5563] hover:text-[#1D4ED8] border border-neutral-200 hover:bg-[#F8FAFC] hover:border-[#BFDBFE] disabled:opacity-50 rounded-md transition-colors whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] border border-neutral-200 dark:border-[#263042] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B] hover:border-[#BFDBFE] dark:hover:border-[#3B82F6]/70 disabled:opacity-50 rounded-md transition-colors whitespace-nowrap shrink-0"
                       >
                         <Save className="w-3.5 h-3.5" />
                         Save
@@ -708,7 +791,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         onClick={() => onShareChapter(chapter, chTurns)}
                         aria-label={`Share chapter ${chapter.chapterNumber}`}
                         title="Share chapter via Firestore link"
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#4B5563] hover:text-[#1D4ED8] border border-neutral-200 hover:bg-[#F8FAFC] hover:border-[#BFDBFE] disabled:opacity-40 rounded-md transition-colors whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] border border-neutral-200 dark:border-[#263042] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B] hover:border-[#BFDBFE] dark:hover:border-[#3B82F6]/70 disabled:opacity-40 rounded-md transition-colors whitespace-nowrap shrink-0"
                       >
                         <Share2 className="w-3.5 h-3.5" />
                         Share
@@ -722,7 +805,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         }}
                         aria-label={`Download chapter ${chapter.chapterNumber} HTML`}
                         title="Download chapter as HTML"
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#1D4ED8] border border-neutral-200 hover:bg-[#F8FAFC] rounded-md whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] border border-neutral-200 dark:border-[#263042] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B] rounded-md whitespace-nowrap"
                       >
                         <Download className="w-3.5 h-3.5" />
                         HTML
@@ -736,7 +819,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         }}
                         aria-label={`Download chapter ${chapter.chapterNumber} PDF`}
                         title="Download chapter as PDF"
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#1D4ED8] border border-neutral-200 hover:bg-[#F8FAFC] rounded-md whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] border border-neutral-200 dark:border-[#263042] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B] rounded-md whitespace-nowrap"
                       >
                         <FileText className="w-3.5 h-3.5" />
                         PDF
@@ -745,13 +828,51 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         type="button"
                         onClick={() => onOpenHtmlExport(chapter.id)}
                         title="Customize chapter export options"
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#4B5563] border border-neutral-200 hover:bg-[#F8FAFC] rounded-md whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#4B5563] dark:text-[#CBD5E1] border border-neutral-200 dark:border-[#263042] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B] rounded-md whitespace-nowrap"
                       >
                         <SlidersHorizontal className="w-3.5 h-3.5" />
                         Export
                       </button>
                     </div>
                   </div>
+
+                  {confirmDeleteChapterId === chapter.id && (
+                    <div
+                      role="alertdialog"
+                      aria-label={`Confirm delete chapter ${chapter.title}`}
+                      className="px-4 py-3 bg-[#FEF2F2] dark:bg-[#450A0A]/45 border border-[#FECACA] dark:border-[#7F1D1D]/70 rounded-lg flex flex-wrap items-center justify-between gap-3"
+                    >
+                      <p className="text-sm text-[#991B1B] dark:text-[#FCA5A5]">
+                        Delete <span className="font-semibold">Chapter {String(chapter.chapterNumber).padStart(2, '0')}: {chapter.title}</span>? All underlying scenes will be preserved as ungrouped scenes.
+                      </p>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteChapterId(null)}
+                          className="px-3 py-1.5 text-xs font-medium text-[#4B5563] dark:text-[#CBD5E1] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-lg whitespace-nowrap cursor-pointer"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const title = chapter.title;
+                            setConfirmDeleteChapterId(null);
+                            if (onDeleteChapter) {
+                              onDeleteChapter(chapter.id);
+                            } else {
+                              handleUngroupChapter(chapter.id);
+                            }
+                            setSaveToast(`Deleted ${title}. Scenes preserved as ungrouped scenes.`);
+                            setTimeout(() => setSaveToast(null), 2800);
+                          }}
+                          className="px-3 py-1.5 text-xs font-medium text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-lg whitespace-nowrap cursor-pointer"
+                        >
+                          Confirm Delete
+                        </button>
+                      </div>
+                    </div>
+                  )}
 
                   <TtsPlayerBar
                     itemKey={ttsKey}
@@ -783,7 +904,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
 
                   {/* Mode Switcher */}
                   <div className="flex items-center justify-between gap-4">
-                    <div className="inline-flex items-center gap-1 p-1 bg-neutral-100 rounded-lg">
+                    <div className="inline-flex items-center gap-1 p-1 bg-neutral-100 dark:bg-[#1E293B] rounded-lg">
                       <button
                         type="button"
                         onClick={() =>
@@ -791,8 +912,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         }
                         className={`px-3 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                           viewMode === 'merged'
-                            ? 'bg-white text-[#111827] shadow-sm'
-                            : 'text-[#6B7280] hover:text-[#111827]'
+                            ? 'bg-white dark:bg-[#111827] text-[#111827] dark:text-[#F1F5F9] shadow-sm'
+                            : 'text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC]'
                         }`}
                       >
                         Merged Prose
@@ -804,8 +925,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         }
                         className={`px-3 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                           viewMode === 'blurbs'
-                            ? 'bg-white text-[#111827] shadow-sm'
-                            : 'text-[#6B7280] hover:text-[#111827]'
+                            ? 'bg-white dark:bg-[#111827] text-[#111827] dark:text-[#F1F5F9] shadow-sm'
+                            : 'text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC]'
                         }`}
                       >
                         Blurbs &amp; Prompts ({chTurns.length})
@@ -826,11 +947,11 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
 
                   {/* Chapter Content */}
                   {viewMode === 'merged' ? (
-                    <div className="space-y-4 max-w-[68ch] text-[15.5px] leading-[1.75] text-[#111827]">
+                    <div className="space-y-4 max-w-[68ch] text-[15.5px] leading-[1.75] text-[#111827] dark:text-[#F1F5F9]">
                       {chTurns.map((turn, tIdx) => (
                         <React.Fragment key={turn.id}>
                           {tIdx > 0 && (
-                            <p className="text-xs font-mono tabular-nums text-[#6B7280] pt-2">
+                            <p className="text-xs font-mono tabular-nums text-[#6B7280] dark:text-[#94A3B8] pt-2">
                               * * *
                             </p>
                           )}
@@ -866,7 +987,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                       ))}
                     </div>
                   ) : (
-                    <div className="divide-y divide-neutral-100">
+                    <div className="divide-y divide-neutral-100 dark:divide-[#1E293B]">
                       {chTurns.map((turn, tIdx) => (
                         <div key={turn.id} className="py-4 first:pt-1 last:pb-0 space-y-2">
                           {editingTurnId === turn.id && onCorrectTurn ? (
@@ -887,7 +1008,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                           ) : (
                             <>
                               <div className="flex items-center justify-between gap-2">
-                                <p className="text-xs font-mono tabular-nums text-[#6B7280]">
+                                <p className="text-xs font-mono tabular-nums text-[#6B7280] dark:text-[#94A3B8]">
                                   Scene {String(turn.turnNumber).padStart(2, '0')} · {turn.sceneTitle} ·{' '}
                                   {turn.location}
                                 </p>
@@ -902,8 +1023,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                                       title="Illustrate scene"
                                       className={`p-1 ${
                                         turn.illustration
-                                          ? 'text-[#1D4ED8]'
-                                          : 'text-[#6B7280] hover:text-[#1D4ED8]'
+                                          ? 'text-[#1D4ED8] dark:text-[#60A5FA]'
+                                          : 'text-[#6B7280] dark:text-[#94A3B8] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD]'
                                       }`}
                                     >
                                       <ImagePlus className="w-3.5 h-3.5" />
@@ -915,7 +1036,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                                       onClick={() => setEditingTurnId(turn.id)}
                                       aria-label={`Edit scene ${turn.turnNumber} prompt or output`}
                                       title="Edit scene prompt or output"
-                                      className="p-1 text-[#6B7280] hover:text-[#1D4ED8]"
+                                      className="p-1 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD]"
                                     >
                                       <Pencil className="w-3.5 h-3.5" />
                                     </button>
@@ -927,7 +1048,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                                       handleReorderTurnInChapter(chapter.id, turn.id, -1)
                                     }
                                     aria-label="Move blurb up"
-                                    className="p-1 text-[#6B7280] hover:text-[#111827] disabled:opacity-30"
+                                    className="p-1 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] disabled:opacity-30"
                                   >
                                     <ArrowUp className="w-3.5 h-3.5" />
                                   </button>
@@ -938,7 +1059,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                                       handleReorderTurnInChapter(chapter.id, turn.id, 1)
                                     }
                                     aria-label="Move blurb down"
-                                    className="p-1 text-[#6B7280] hover:text-[#111827] disabled:opacity-30"
+                                    className="p-1 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] disabled:opacity-30"
                                   >
                                     <ArrowDown className="w-3.5 h-3.5" />
                                   </button>
@@ -948,13 +1069,69 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                                       handleRemoveTurnFromChapter(chapter.id, turn.id)
                                     }
                                     aria-label="Remove blurb from chapter"
-                                    className="p-1 text-[#6B7280] hover:text-[#DC2626]"
+                                    title="Remove from chapter (keeps scene in story)"
+                                    className="p-1 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC]"
                                   >
-                                    <Trash2 className="w-3.5 h-3.5" />
+                                    <Unlink className="w-3.5 h-3.5" />
                                   </button>
+                                  {onDeleteScene && (
+                                    <button
+                                      type="button"
+                                      disabled={project.turns.length <= 1}
+                                      onClick={() =>
+                                        setConfirmDeleteSceneId((prev) =>
+                                          prev === turn.id ? null : turn.id,
+                                        )
+                                      }
+                                      aria-label={`Delete scene ${turn.turnNumber}`}
+                                      title={
+                                        project.turns.length <= 1
+                                          ? 'A story must keep at least one scene'
+                                          : `Delete Scene ${String(turn.turnNumber).padStart(2, '0')} permanently`
+                                      }
+                                      className="p-1 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#DC2626] dark:hover:text-[#FCA5A5] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
+                                    >
+                                      <Trash2 className="w-3.5 h-3.5" />
+                                    </button>
+                                  )}
                                 </div>
                               </div>
-                              <p className="text-xs text-[#1D4ED8] whitespace-pre-wrap">
+                              {onDeleteScene &&
+                                confirmDeleteSceneId === turn.id &&
+                                project.turns.length > 1 && (
+                                  <div
+                                    role="alertdialog"
+                                    aria-label={`Confirm delete scene ${turn.turnNumber}`}
+                                    className="px-3 py-2 bg-[#FEF2F2] dark:bg-[#450A0A]/45 border border-[#FECACA] dark:border-[#7F1D1D]/70 rounded-lg flex flex-wrap items-center justify-between gap-2"
+                                  >
+                                    <span className="text-xs text-[#991B1B] dark:text-[#FCA5A5]">
+                                      Delete Scene {String(turn.turnNumber).padStart(2, '0')} permanently?
+                                    </span>
+                                    <div className="flex items-center gap-1.5 shrink-0">
+                                      <button
+                                        type="button"
+                                        onClick={() => setConfirmDeleteSceneId(null)}
+                                        className="px-2 py-1 text-xs font-medium text-[#4B5563] dark:text-[#CBD5E1] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-md whitespace-nowrap cursor-pointer"
+                                      >
+                                        Cancel
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          const num = String(turn.turnNumber).padStart(2, '0');
+                                          setConfirmDeleteSceneId(null);
+                                          onDeleteScene(turn.id);
+                                          setSaveToast(`Deleted Scene ${num}`);
+                                          setTimeout(() => setSaveToast(null), 2600);
+                                        }}
+                                        className="px-2 py-1 text-xs font-medium text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-md whitespace-nowrap cursor-pointer"
+                                      >
+                                        Confirm Delete
+                                      </button>
+                                    </div>
+                                  </div>
+                                )}
+                              <p className="text-xs text-[#1D4ED8] dark:text-[#60A5FA] whitespace-pre-wrap">
                                 Prompt: {turn.userAction || project.premise}
                               </p>
                               {turn.illustration && (
@@ -994,7 +1171,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                                   }
                                 />
                               )}
-                              <p className="text-sm text-[#374151] leading-relaxed whitespace-pre-wrap">
+                              <p className="text-sm text-[#374151] dark:text-[#CBD5E1] leading-relaxed whitespace-pre-wrap">
                                 {turn.prose.join('\n\n')}
                               </p>
                               {turn.suffixNote && (
@@ -1037,23 +1214,23 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
       {/* Bottom Page Action & Download Bar */}
       <footer
         aria-label="Chapter Manuscript Downloads"
-        className="pt-6 border-t border-neutral-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+        className="pt-6 border-t border-neutral-200 dark:border-[#263042] flex flex-col lg:flex-row lg:items-center justify-between gap-4"
       >
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             disabled={isPersisting}
             onClick={() => void handlePersist('Story & Chapters')}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] bg-white border border-neutral-300 hover:bg-neutral-50 disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             {isPersisting ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-[#1D4ED8]" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#1D4ED8] dark:text-[#60A5FA]" />
                 Saving Story...
               </>
             ) : (
               <>
-                <Save className="w-4 h-4 text-[#1D4ED8]" />
+                <Save className="w-4 h-4 text-[#1D4ED8] dark:text-[#60A5FA]" />
                 Save Story
               </>
             )}
@@ -1061,18 +1238,18 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
           <button
             type="button"
             onClick={onShareStory}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] bg-white border border-neutral-300 hover:bg-neutral-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
-            <Share2 className="w-4 h-4 text-[#1D4ED8]" />
+            <Share2 className="w-4 h-4 text-[#1D4ED8] dark:text-[#60A5FA]" />
             Share Story
           </button>
           {onCollaborateStory && (
             <button
               type="button"
               onClick={onCollaborateStory}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] bg-white border border-neutral-300 hover:bg-neutral-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
-              <Users className="w-4 h-4 text-[#1D4ED8]" />
+              <Users className="w-4 h-4 text-[#1D4ED8] dark:text-[#60A5FA]" />
               Collaborate
             </button>
           )}
@@ -1091,7 +1268,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                 setIsExportingPdf(false);
               }
             }}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             {isExportingPdf ? (
               <>
@@ -1112,9 +1289,9 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               setSaveToast(`Saved ${filename}`);
               setTimeout(() => setSaveToast(null), 2600);
             }}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] bg-white border border-neutral-300 hover:bg-neutral-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
-            <Download className="w-4 h-4 text-[#1D4ED8]" />
+            <Download className="w-4 h-4 text-[#1D4ED8] dark:text-[#60A5FA]" />
             Download HTML
           </button>
           <button
@@ -1124,17 +1301,17 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               setSaveToast(`Saved ${filename}`);
               setTimeout(() => setSaveToast(null), 2600);
             }}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] bg-white border border-neutral-300 hover:bg-neutral-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
-            <Download className="w-4 h-4 text-[#4B5563]" />
+            <Download className="w-4 h-4 text-[#4B5563] dark:text-[#CBD5E1]" />
             Download JSON
           </button>
           <button
             type="button"
             onClick={() => onOpenHtmlExport()}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] bg-white border border-neutral-300 hover:bg-neutral-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
-            <SlidersHorizontal className="w-4 h-4 text-[#4B5563]" />
+            <SlidersHorizontal className="w-4 h-4 text-[#4B5563] dark:text-[#CBD5E1]" />
             Export Options
           </button>
         </div>
@@ -1143,30 +1320,30 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
       {/* Edit Chapter Metadata Modal */}
       {editingChapter && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 overflow-hidden overscroll-contain"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 dark:bg-black/70 p-4 overflow-hidden overscroll-contain"
           role="dialog"
           aria-modal="true"
           aria-labelledby="edit-chapter-heading"
         >
-          <div className="w-full max-w-md bg-white border border-neutral-200 rounded-xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="px-6 py-4 border-b border-neutral-200 flex items-center justify-between shrink-0">
+          <div className="w-full max-w-md bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="px-6 py-4 border-b border-neutral-200 dark:border-[#263042] flex items-center justify-between shrink-0">
               <h2
                 id="edit-chapter-heading"
-                className="font-editorial text-xl font-semibold text-[#111827]"
+                className="font-editorial text-xl font-semibold text-[#111827] dark:text-[#F1F5F9]"
               >
                 Edit Chapter {String(editingChapter.chapterNumber).padStart(2, '0')}
               </h2>
               <button
                 type="button"
                 onClick={() => setEditingChapter(null)}
-                className="p-1.5 text-[#6B7280] hover:text-[#111827] rounded-lg"
+                className="p-1.5 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] rounded-lg"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleSaveChapterEdit} className="p-6 space-y-4 overflow-y-auto overscroll-contain flex-1 min-h-0">
               <div>
-                <label className="block text-xs font-medium text-[#111827] mb-1">
+                <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1">
                   Chapter Title
                 </label>
                 <input
@@ -1176,11 +1353,11 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                   onChange={(e) =>
                     setEditingChapter({ ...editingChapter, title: e.target.value })
                   }
-                  className="w-full px-3.5 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                  className="w-full px-3.5 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#111827] mb-1">
+                <label className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1">
                   Chapter Summary / Epigraph
                 </label>
                 <textarea
@@ -1189,13 +1366,13 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                   onChange={(e) =>
                     setEditingChapter({ ...editingChapter, summary: e.target.value })
                   }
-                  className="w-full px-3.5 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                  className="w-full px-3.5 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                 />
               </div>
               <div>
                 <label
                   htmlFor="edit-chapter-prefix-note"
-                  className="block text-xs font-medium text-[#111827] mb-1"
+                  className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1"
                 >
                   Beginning Author&apos;s Note (Prefix, optional)
                 </label>
@@ -1208,13 +1385,13 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                     setEditingChapter({ ...editingChapter, prefixNote: e.target.value })
                   }
                   placeholder="Optional note shown at the beginning of this chapter..."
-                  className="w-full px-3.5 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                  className="w-full px-3.5 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                 />
               </div>
               <div>
                 <label
                   htmlFor="edit-chapter-suffix-note"
-                  className="block text-xs font-medium text-[#111827] mb-1"
+                  className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1"
                 >
                   Ending Author&apos;s Note (Suffix, optional)
                 </label>
@@ -1227,20 +1404,20 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                     setEditingChapter({ ...editingChapter, suffixNote: e.target.value })
                   }
                   placeholder="Optional note shown at the end of this chapter..."
-                  className="w-full px-3.5 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                  className="w-full px-3.5 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                 />
               </div>
-              <div className="pt-3 border-t border-neutral-200 flex justify-end gap-3">
+              <div className="pt-3 border-t border-neutral-200 dark:border-[#263042] flex justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setEditingChapter(null)}
-                  className="px-4 py-2 text-sm font-medium text-[#4B5563] hover:text-[#111827]"
+                  className="px-4 py-2 text-sm font-medium text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg"
+                  className="px-5 py-2 text-sm font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] rounded-lg"
                 >
                   Save Chapter
                 </button>

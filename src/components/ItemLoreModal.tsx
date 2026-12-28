@@ -242,7 +242,7 @@ export const ItemLoreModal: React.FC<ItemLoreModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 sm:p-6 overflow-hidden overscroll-contain"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 dark:bg-black/70 p-4 sm:p-6 overflow-hidden overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby="item-lore-heading"
@@ -250,18 +250,18 @@ export const ItemLoreModal: React.FC<ItemLoreModalProps> = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-3xl bg-white border border-neutral-200 rounded-xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div className="w-full max-w-3xl bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
         {/* Sticky Header */}
-        <div className="px-6 py-4 border-b border-neutral-200 flex items-start justify-between gap-4 shrink-0">
+        <div className="px-6 py-4 border-b border-neutral-200 dark:border-[#263042] flex items-start justify-between gap-4 shrink-0">
           <div className="flex items-start gap-3 min-w-0">
-            <BookOpen className="w-5 h-5 text-[#1D4ED8] shrink-0 mt-1" />
+            <BookOpen className="w-5 h-5 text-[#1D4ED8] dark:text-[#60A5FA] shrink-0 mt-1" />
             <div className="min-w-0">
-              <p className="text-xs text-[#6B7280] font-mono tabular-nums">
+              <p className="text-xs text-[#6B7280] dark:text-[#94A3B8] font-mono tabular-nums">
                 {project.universe} <span aria-hidden="true">·</span> {subMetadata}
               </p>
               <h2
                 id="item-lore-heading"
-                className="font-editorial text-xl sm:text-2xl font-semibold text-[#111827] mt-0.5 text-balance"
+                className="font-editorial text-xl sm:text-2xl font-semibold text-[#111827] dark:text-[#F1F5F9] mt-0.5 text-balance"
               >
                 {headingTitle}
               </h2>
@@ -271,7 +271,7 @@ export const ItemLoreModal: React.FC<ItemLoreModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close lore dialog"
-            className="p-2 text-[#6B7280] hover:text-[#111827] hover:bg-neutral-100 rounded-lg shrink-0 transition-colors"
+            className="p-2 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] hover:bg-neutral-100 dark:hover:bg-[#263042] rounded-lg shrink-0 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -281,9 +281,9 @@ export const ItemLoreModal: React.FC<ItemLoreModalProps> = ({
         <div className="p-6 space-y-8 overflow-y-auto overscroll-contain flex-1 min-h-0">
           {/* Chapter Summary if applicable */}
           {target.kind === 'chapter' && target.chapter.summary && (
-            <section className="pb-5 border-b border-neutral-100">
-              <p className="text-xs font-medium text-[#6B7280] mb-1">Chapter Epigraph</p>
-              <p className="text-sm text-[#374151] italic leading-relaxed">
+            <section className="pb-5 border-b border-neutral-100 dark:border-[#1E293B]">
+              <p className="text-xs font-medium text-[#6B7280] dark:text-[#94A3B8] mb-1">Chapter Epigraph</p>
+              <p className="text-sm text-[#374151] dark:text-[#CBD5E1] italic leading-relaxed">
                 {target.chapter.summary}
               </p>
             </section>
@@ -291,30 +291,30 @@ export const ItemLoreModal: React.FC<ItemLoreModalProps> = ({
 
           {/* Section 1: Matched Cross-Index Lore */}
           <section className="space-y-3">
-            <div className="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-2">
-              <h3 className="text-base font-semibold text-[#111827]">
+            <div className="flex items-baseline justify-between gap-4 border-b border-neutral-100 dark:border-[#1E293B] pb-2">
+              <h3 className="text-base font-semibold text-[#111827] dark:text-[#F1F5F9]">
                 Cross-Index Lore &amp; World Facts
               </h3>
-              <span className="text-xs font-mono tabular-nums text-[#6B7280]">
+              <span className="text-xs font-mono tabular-nums text-[#6B7280] dark:text-[#94A3B8]">
                 {analysis.matchedLore.length}{' '}
                 {analysis.matchedLore.length === 1 ? 'entry' : 'entries'}
               </span>
             </div>
 
             {analysis.matchedLore.length === 0 ? (
-              <p className="text-sm text-[#6B7280] py-2">
+              <p className="text-sm text-[#6B7280] dark:text-[#94A3B8] py-2">
                 No Cross-Index entries directly reference the characters, locations, or turn numbers of this{' '}
                 {target.kind === 'scene' ? 'scene' : 'chapter'} yet.
               </p>
             ) : (
-              <div className="divide-y divide-neutral-100 border border-neutral-200 rounded-xl bg-white">
+              <div className="divide-y divide-neutral-100 dark:divide-[#1E293B] border border-neutral-200 dark:border-[#263042] rounded-xl bg-white dark:bg-[#111827]">
                 {analysis.matchedLore.map(({ entry, reasons }) => (
                   <div key={entry.id} className="p-4 space-y-1.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B7280] font-mono tabular-nums">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B7280] dark:text-[#94A3B8] font-mono tabular-nums">
                       <span>
                         {CATEGORY_LABELS[entry.category]} <span aria-hidden="true">·</span>{' '}
                         {entry.status === 'conflict' ? (
-                          <span className="text-[#DC2626] font-semibold inline-flex items-center gap-1">
+                          <span className="text-[#DC2626] dark:text-[#F87171] font-semibold inline-flex items-center gap-1">
                             <AlertTriangle className="w-3 h-3" />
                             {STATUS_LABELS[entry.status]}
                           </span>
@@ -333,12 +333,12 @@ export const ItemLoreModal: React.FC<ItemLoreModalProps> = ({
                         {String(entry.lastVerifiedTurn).padStart(2, '0')}
                       </span>
                     </div>
-                    <h4 className="text-sm font-semibold text-[#111827]">{entry.title}</h4>
-                    <p className="text-sm text-[#374151] leading-relaxed">{entry.detail}</p>
-                    <p className="text-xs text-[#1D4ED8] pt-0.5">
+                    <h4 className="text-sm font-semibold text-[#111827] dark:text-[#F1F5F9]">{entry.title}</h4>
+                    <p className="text-sm text-[#374151] dark:text-[#CBD5E1] leading-relaxed">{entry.detail}</p>
+                    <p className="text-xs text-[#1D4ED8] dark:text-[#60A5FA] pt-0.5">
                       Relevance: {reasons.join(' · ')}
                       {entry.tags.length > 0 && (
-                        <span className="text-[#6B7280]">
+                        <span className="text-[#6B7280] dark:text-[#94A3B8]">
                           {' '}
                           · Tags: {entry.tags.join(', ')}
                         </span>
@@ -352,18 +352,18 @@ export const ItemLoreModal: React.FC<ItemLoreModalProps> = ({
 
           {/* Section 2: Characters Present */}
           <section className="space-y-3">
-            <div className="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-2">
-              <h3 className="text-base font-semibold text-[#111827]">
+            <div className="flex items-baseline justify-between gap-4 border-b border-neutral-100 dark:border-[#1E293B] pb-2">
+              <h3 className="text-base font-semibold text-[#111827] dark:text-[#F1F5F9]">
                 Cast Lore in This {target.kind === 'scene' ? 'Scene' : 'Chapter'}
               </h3>
-              <span className="text-xs font-mono tabular-nums text-[#6B7280]">
+              <span className="text-xs font-mono tabular-nums text-[#6B7280] dark:text-[#94A3B8]">
                 {analysis.matchedCharacters.length}{' '}
                 {analysis.matchedCharacters.length === 1 ? 'profile' : 'profiles'}
               </span>
             </div>
 
             {analysis.matchedCharacters.length === 0 ? (
-              <p className="text-sm text-[#6B7280] py-2">
+              <p className="text-sm text-[#6B7280] dark:text-[#94A3B8] py-2">
                 Active cast listed:{' '}
                 {analysis.activeCharacterNames.join(' · ') || 'Narrator only'}.
               </p>
@@ -372,39 +372,39 @@ export const ItemLoreModal: React.FC<ItemLoreModalProps> = ({
                 {analysis.matchedCharacters.map((char) => (
                   <div
                     key={char.id}
-                    className="border border-neutral-200 rounded-xl p-4 space-y-2.5 bg-white"
+                    className="border border-neutral-200 dark:border-[#263042] rounded-xl p-4 space-y-2.5 bg-white dark:bg-[#111827]"
                   >
                     <div>
-                      <p className="text-xs text-[#6B7280]">
+                      <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">
                         {char.role} <span aria-hidden="true">·</span>{' '}
                         {ORIGIN_LABELS[char.origin]} <span aria-hidden="true">·</span>{' '}
                         {char.status}
                       </p>
-                      <h4 className="font-editorial text-lg font-semibold text-[#111827] mt-0.5">
+                      <h4 className="font-editorial text-lg font-semibold text-[#111827] dark:text-[#F1F5F9] mt-0.5">
                         {char.name}
                       </h4>
                     </div>
-                    <p className="text-xs text-[#374151] leading-relaxed">{char.summary}</p>
-                    <div className="text-xs text-[#4B5563] space-y-1 pt-1 border-t border-neutral-100">
+                    <p className="text-xs text-[#374151] dark:text-[#CBD5E1] leading-relaxed">{char.summary}</p>
+                    <div className="text-xs text-[#4B5563] dark:text-[#CBD5E1] space-y-1 pt-1 border-t border-neutral-100 dark:border-[#1E293B]">
                       <p>
-                        <span className="font-semibold text-[#111827]">Motivation: </span>
+                        <span className="font-semibold text-[#111827] dark:text-[#F1F5F9]">Motivation: </span>
                         {char.motivation}
                       </p>
                       {char.pros.length > 0 && (
                         <p>
-                          <span className="font-semibold text-[#111827]">Strengths: </span>
+                          <span className="font-semibold text-[#111827] dark:text-[#F1F5F9]">Strengths: </span>
                           {char.pros.join('; ')}
                         </p>
                       )}
                       {char.flaws.length > 0 && (
                         <p>
-                          <span className="font-semibold text-[#111827]">Flaws: </span>
+                          <span className="font-semibold text-[#111827] dark:text-[#F1F5F9]">Flaws: </span>
                           {char.flaws.join('; ')}
                         </p>
                       )}
                       {char.inventory.length > 0 && (
                         <p>
-                          <span className="font-semibold text-[#111827]">Inventory: </span>
+                          <span className="font-semibold text-[#111827] dark:text-[#F1F5F9]">Inventory: </span>
                           {char.inventory.join(', ')}
                         </p>
                       )}
@@ -418,11 +418,11 @@ export const ItemLoreModal: React.FC<ItemLoreModalProps> = ({
           {/* Section 3: Scene Continuity Notes & Warnings */}
           {analysis.continuityItems.length > 0 && (
             <section className="space-y-3">
-              <div className="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-2">
-                <h3 className="text-base font-semibold text-[#111827]">
+              <div className="flex items-baseline justify-between gap-4 border-b border-neutral-100 dark:border-[#1E293B] pb-2">
+                <h3 className="text-base font-semibold text-[#111827] dark:text-[#F1F5F9]">
                   Continuity Notes &amp; Checks
                 </h3>
-                <span className="text-xs font-mono tabular-nums text-[#6B7280]">
+                <span className="text-xs font-mono tabular-nums text-[#6B7280] dark:text-[#94A3B8]">
                   {analysis.continuityItems.length} items
                 </span>
               </div>
@@ -431,9 +431,9 @@ export const ItemLoreModal: React.FC<ItemLoreModalProps> = ({
                   item.kind === 'warning' ? (
                     <div
                       key={idx}
-                      className="px-4 py-3 bg-[#FFFBEB] border border-[#FDE68A] rounded-lg flex items-start gap-2.5 text-sm text-[#92400E]"
+                      className="px-4 py-3 bg-[#FFFBEB] dark:bg-[#451A03]/45 border border-[#FDE68A] dark:border-[#78350F]/70 rounded-lg flex items-start gap-2.5 text-sm text-[#92400E] dark:text-[#FCD34D]"
                     >
-                      <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#D97706]" />
+                      <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#D97706] dark:text-[#FBBF24]" />
                       <div>
                         <span className="font-mono text-xs font-semibold mr-2">
                           Sc. {String(item.turnNumber).padStart(2, '0')}
@@ -444,9 +444,9 @@ export const ItemLoreModal: React.FC<ItemLoreModalProps> = ({
                   ) : (
                     <div
                       key={idx}
-                      className="px-4 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs text-[#374151] flex items-start gap-2"
+                      className="px-4 py-2.5 bg-neutral-50 dark:bg-[#161E2E] border border-neutral-200 dark:border-[#263042] rounded-lg text-xs text-[#374151] dark:text-[#CBD5E1] flex items-start gap-2"
                     >
-                      <span className="font-mono text-[#6B7280] shrink-0">
+                      <span className="font-mono text-[#6B7280] dark:text-[#94A3B8] shrink-0">
                         Sc. {String(item.turnNumber).padStart(2, '0')}
                       </span>
                       <span>{item.text}</span>
@@ -459,28 +459,28 @@ export const ItemLoreModal: React.FC<ItemLoreModalProps> = ({
 
           {/* Section 4: Governing Universe Rules (remaining pinned / world_rule entries) */}
           {analysis.governingLore.length > 0 && (
-            <section className="pt-2 border-t border-neutral-200">
+            <section className="pt-2 border-t border-neutral-200 dark:border-[#263042]">
               <button
                 type="button"
                 onClick={() => setShowGoverningRules((v) => !v)}
-                className="w-full flex items-center justify-between py-2 text-left text-sm font-medium text-[#111827] hover:text-[#1D4ED8] transition-colors"
+                className="w-full flex items-center justify-between py-2 text-left text-sm font-medium text-[#111827] dark:text-[#F1F5F9] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] transition-colors"
               >
                 <span>
                   Other Active Universe &amp; Pinned Rules (
                   <span className="font-mono tabular-nums">{analysis.governingLore.length}</span>)
                 </span>
                 {showGoverningRules ? (
-                  <ChevronUp className="w-4 h-4 text-[#6B7280]" />
+                  <ChevronUp className="w-4 h-4 text-[#6B7280] dark:text-[#94A3B8]" />
                 ) : (
-                  <ChevronDown className="w-4 h-4 text-[#6B7280]" />
+                  <ChevronDown className="w-4 h-4 text-[#6B7280] dark:text-[#94A3B8]" />
                 )}
               </button>
 
               {showGoverningRules && (
-                <div className="mt-3 divide-y divide-neutral-100 border border-neutral-200 rounded-xl bg-white">
+                <div className="mt-3 divide-y divide-neutral-100 dark:divide-[#1E293B] border border-neutral-200 dark:border-[#263042] rounded-xl bg-white dark:bg-[#111827]">
                   {analysis.governingLore.map((entry) => (
                     <div key={entry.id} className="p-4 space-y-1">
-                      <p className="text-xs font-mono tabular-nums text-[#6B7280]">
+                      <p className="text-xs font-mono tabular-nums text-[#6B7280] dark:text-[#94A3B8]">
                         {CATEGORY_LABELS[entry.category]} <span aria-hidden="true">·</span>{' '}
                         {STATUS_LABELS[entry.status]}
                         {entry.pinned && (
@@ -490,8 +490,8 @@ export const ItemLoreModal: React.FC<ItemLoreModalProps> = ({
                           </>
                         )}
                       </p>
-                      <h4 className="text-sm font-semibold text-[#111827]">{entry.title}</h4>
-                      <p className="text-sm text-[#374151] leading-relaxed">{entry.detail}</p>
+                      <h4 className="text-sm font-semibold text-[#111827] dark:text-[#F1F5F9]">{entry.title}</h4>
+                      <p className="text-sm text-[#374151] dark:text-[#CBD5E1] leading-relaxed">{entry.detail}</p>
                     </div>
                   ))}
                 </div>
@@ -501,7 +501,7 @@ export const ItemLoreModal: React.FC<ItemLoreModalProps> = ({
         </div>
 
         {/* Sticky Footer */}
-        <div className="px-6 py-3.5 border-t border-neutral-200 bg-neutral-50 flex items-center justify-between gap-3 shrink-0">
+        <div className="px-6 py-3.5 border-t border-neutral-200 dark:border-[#263042] bg-neutral-50 dark:bg-[#161E2E] flex items-center justify-between gap-3 shrink-0">
           {onOpenCrossIndex ? (
             <button
               type="button"
@@ -509,7 +509,7 @@ export const ItemLoreModal: React.FC<ItemLoreModalProps> = ({
                 onClose();
                 onOpenCrossIndex();
               }}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1D4ED8] hover:underline whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:underline whitespace-nowrap"
             >
               <ExternalLink className="w-4 h-4" />
               Open Full Cross-Index
@@ -521,7 +521,7 @@ export const ItemLoreModal: React.FC<ItemLoreModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-sm font-medium text-[#111827] bg-white border border-neutral-300 hover:bg-neutral-100 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="px-4 py-2 text-sm font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-100 dark:hover:bg-[#263042] rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             Close
           </button>

@@ -184,31 +184,31 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
         className={
           depth === 0
             ? 'py-4 space-y-2.5'
-            : 'pl-4 border-l-2 border-neutral-200 space-y-2 pt-2'
+            : 'pl-4 border-l-2 border-neutral-200 dark:border-[#263042] space-y-2 pt-2'
         }
       >
         <div className="space-y-1">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
               {depth > 0 && (
-                <CornerDownRight className="w-3.5 h-3.5 text-[#6B7280] shrink-0" />
+                <CornerDownRight className="w-3.5 h-3.5 text-[#6B7280] dark:text-[#94A3B8] shrink-0" />
               )}
-              <span className="font-semibold text-[#111827]">
+              <span className="font-semibold text-[#111827] dark:text-[#F1F5F9]">
                 {comment.authorName}
               </span>
               {badgeLabel && (
                 <>
-                  <span className="text-[#9CA3AF]">·</span>
-                  <span className="text-[#4B5563]">on {badgeLabel}</span>
+                  <span className="text-[#9CA3AF] dark:text-[#64748B]">·</span>
+                  <span className="text-[#4B5563] dark:text-[#CBD5E1]">on {badgeLabel}</span>
                 </>
               )}
             </div>
-            <span className="font-mono text-[11px] text-[#6B7280]">
+            <span className="font-mono text-[11px] text-[#6B7280] dark:text-[#94A3B8]">
               {new Date(comment.createdAtMs).toLocaleString()}
             </span>
           </div>
 
-          <p className="text-sm text-[#1F2937] leading-relaxed whitespace-pre-wrap">
+          <p className="text-sm text-[#1F2937] dark:text-[#E2E8F0] leading-relaxed whitespace-pre-wrap">
             {comment.body}
           </p>
 
@@ -221,7 +221,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
                 );
                 setReplyBody('');
               }}
-              className="font-medium text-[#1D4ED8] hover:underline cursor-pointer"
+              className="font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:underline cursor-pointer"
             >
               {replyingToId === comment.id ? 'Cancel Reply' : 'Reply'}
             </button>
@@ -230,7 +230,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
               <button
                 type="button"
                 onClick={() => void onDeleteComment(storyId, comment.id)}
-                className="inline-flex items-center gap-1 text-[#6B7280] hover:text-[#DC2626] cursor-pointer"
+                className="inline-flex items-center gap-1 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#DC2626] dark:hover:text-[#FCA5A5] cursor-pointer"
               >
                 <Trash2 className="w-3 h-3" />
                 Delete
@@ -242,19 +242,19 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
         {replyingToId === comment.id && (
           <form
             onSubmit={(e) => void handleSubmitReply(e, comment)}
-            className="pl-4 border-l-2 border-[#BFDBFE] space-y-2 pt-1"
+            className="pl-4 border-l-2 border-[#BFDBFE] dark:border-[#1E40AF]/70 space-y-2 pt-1"
           >
             <textarea
               rows={2}
               value={replyBody}
               onChange={(e) => setReplyBody(e.target.value)}
               placeholder={`Reply to ${comment.authorName}...`}
-              className="w-full px-3 py-2 text-xs text-[#111827] bg-white border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+              className="w-full px-3 py-2 text-xs text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
             />
             <button
               type="submit"
               disabled={!replyBody.trim() || submitting}
-              className="px-3 py-1.5 text-xs font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg disabled:opacity-40 cursor-pointer"
+              className="px-3 py-1.5 text-xs font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] rounded-lg disabled:opacity-40 cursor-pointer"
             >
               Post Reply
             </button>
@@ -273,23 +273,23 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
   return (
     <section
       aria-labelledby="story-comments-heading"
-      className={`bg-white border border-neutral-200 rounded-xl ${
+      className={`bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl ${
         compact ? 'p-5 space-y-5' : 'p-6 sm:p-8 space-y-6'
       }`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 dark:border-[#263042] pb-3">
         <div>
           <h2
             id="story-comments-heading"
-            className="font-editorial text-xl font-semibold text-[#111827] flex items-center gap-2"
+            className="font-editorial text-xl font-semibold text-[#111827] dark:text-[#F1F5F9] flex items-center gap-2"
           >
-            <MessageSquare className="w-5 h-5 text-[#1D4ED8]" />
+            <MessageSquare className="w-5 h-5 text-[#1D4ED8] dark:text-[#60A5FA]" />
             Comments ({scopedComments.length})
           </h2>
-          <p className="text-xs text-[#6B7280] mt-0.5">{scopeHint}</p>
+          <p className="text-xs text-[#6B7280] dark:text-[#94A3B8] mt-0.5">{scopeHint}</p>
         </div>
-        <p className="text-xs text-[#4B5563]">
-          Posting as <span className="font-semibold text-[#111827]">{currentReaderName}</span>
+        <p className="text-xs text-[#4B5563] dark:text-[#CBD5E1]">
+          Posting as <span className="font-semibold text-[#111827] dark:text-[#F1F5F9]">{currentReaderName}</span>
         </p>
       </div>
 
@@ -298,7 +298,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
           <div>
             <label
               htmlFor={`comment-anchor-${scope}`}
-              className="block text-xs font-medium text-[#4B5563] mb-1"
+              className="block text-xs font-medium text-[#4B5563] dark:text-[#CBD5E1] mb-1"
             >
               Comment Anchor (Optional)
             </label>
@@ -306,7 +306,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
               id={`comment-anchor-${scope}`}
               value={selectedTarget}
               onChange={(e) => setSelectedTarget(e.target.value)}
-              className="w-full px-3 py-2 text-xs text-[#111827] bg-white border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+              className="w-full px-3 py-2 text-xs text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
             >
               <option value="">
                 {targetLabel ? `Current View (${targetLabel})` : 'Full Story'}
@@ -335,7 +335,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
         <div>
           <label
             htmlFor={`comment-body-${scope}`}
-            className="block text-xs font-medium text-[#4B5563] mb-1"
+            className="block text-xs font-medium text-[#4B5563] dark:text-[#CBD5E1] mb-1"
           >
             Leave a Comment
           </label>
@@ -346,12 +346,12 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
             onChange={(e) => setCommentBody(e.target.value)}
             placeholder="Share thoughts, feedback, or continuity notes..."
             maxLength={4000}
-            className="w-full px-3 py-2.5 text-sm text-[#111827] bg-white border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+            className="w-full px-3 py-2.5 text-sm text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
           />
         </div>
 
         {commentError && (
-          <p className="text-xs text-[#B91C1C]" role="alert">
+          <p className="text-xs text-[#B91C1C] dark:text-[#FCA5A5]" role="alert">
             {commentError}
           </p>
         )}
@@ -360,7 +360,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
           <button
             type="submit"
             disabled={!commentBody.trim() || submitting}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg disabled:opacity-40 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] rounded-lg disabled:opacity-40 cursor-pointer"
           >
             <Send className="w-3.5 h-3.5" />
             Post Comment
@@ -369,11 +369,11 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
       </form>
 
       {commentTree.length === 0 ? (
-        <p className="text-sm text-[#6B7280] py-4 text-center border-t border-neutral-200">
+        <p className="text-sm text-[#6B7280] dark:text-[#94A3B8] py-4 text-center border-t border-neutral-200 dark:border-[#263042]">
           No comments in this view yet. Be the first to leave a note.
         </p>
       ) : (
-        <div className="divide-y divide-neutral-200 border-t border-neutral-200">
+        <div className="divide-y divide-neutral-200 dark:divide-[#263042] border-t border-neutral-200 dark:border-[#263042]">
           {commentTree.map((node) => renderNode(node, 0))}
         </div>
       )}

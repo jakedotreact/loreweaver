@@ -140,7 +140,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   ) => {
     if (items.length === 0) {
       return emptyFallback ? (
-        <span className="text-[#6B7280]">{emptyFallback}</span>
+        <span className="text-[#6B7280] dark:text-[#94A3B8]">{emptyFallback}</span>
       ) : null;
     }
     return (
@@ -149,14 +149,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           const isSelected = activeValue.toLowerCase() === item.toLowerCase();
           return (
             <React.Fragment key={`${item}-${idx}`}>
-              {idx > 0 && <span className="text-[#9CA3AF]">, </span>}
+              {idx > 0 && <span className="text-[#9CA3AF] dark:text-[#64748B]">, </span>}
               <button
                 type="button"
                 onClick={() => onPick(item)}
                 className={`text-left underline-offset-2 hover:underline cursor-pointer ${
                   isSelected
-                    ? 'font-semibold text-[#1D4ED8] underline'
-                    : 'text-[#1F2937] hover:text-[#1D4ED8]'
+                    ? 'font-semibold text-[#1D4ED8] dark:text-[#60A5FA] underline'
+                    : 'text-[#1F2937] dark:text-[#E2E8F0] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD]'
                 }`}
               >
                 {item}
@@ -171,17 +171,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   return (
     <main className="max-w-[1320px] mx-auto px-4 sm:px-8 py-8 sm:py-10 space-y-10">
       {/* Editorial Hero Showcase */}
-      <section className="bg-white border border-neutral-200 rounded-xl p-6 sm:p-10">
+      <section className="bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl p-6 sm:p-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8 space-y-4">
-            <p className="inline-flex items-center gap-2 text-xs font-medium tracking-wide uppercase text-[#1D4ED8]">
+            <p className="inline-flex items-center gap-2 text-xs font-medium tracking-wide uppercase text-[#1D4ED8] dark:text-[#60A5FA]">
               <Compass className="w-3.5 h-3.5" />
               Interactive Fiction Archive &amp; Continuity Studio
             </p>
-            <h1 className="font-editorial text-3xl sm:text-5xl font-semibold text-[#111827] tracking-tight leading-[1.12] text-balance">
+            <h1 className="font-editorial text-3xl sm:text-5xl font-semibold text-[#111827] dark:text-[#F1F5F9] tracking-tight leading-[1.12] text-balance">
               Canonical worldbuilding, indexed cleanly for curious readers.
             </h1>
-            <p className="text-sm sm:text-base text-[#4B5563] max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-[#4B5563] dark:text-[#CBD5E1] max-w-2xl leading-relaxed">
               Browse public interactive manuscripts tagged with full Archive-style metadata—rating,
               warnings, relationships, cast, and freeform tropes—leave kudos or chapter notes, or
               step into the Studio to co-author your own private or indexed work.
@@ -190,7 +190,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 type="button"
                 onClick={scrollToIndex}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <BookOpen className="w-4 h-4" />
                 Browse Story Index
@@ -198,15 +198,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 type="button"
                 onClick={onEnterStudio}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#111827] bg-white hover:bg-neutral-50 border border-neutral-300 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] hover:bg-neutral-50 dark:hover:bg-[#1E293B] border border-neutral-300 dark:border-[#334155] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Open Writing Studio
-                <ArrowRight className="w-4 h-4 text-[#4B5563]" />
+                <ArrowRight className="w-4 h-4 text-[#4B5563] dark:text-[#CBD5E1]" />
               </button>
               <button
                 type="button"
                 onClick={onOpenNewStory}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium text-[#1D4ED8] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 Start New Work
@@ -215,7 +215,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button
                   type="button"
                   onClick={onImportStory}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium text-[#374151] hover:text-[#1D4ED8] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium text-[#374151] dark:text-[#CBD5E1] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Upload className="w-4 h-4" />
                   Import URL / File
@@ -224,24 +224,24 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-4 border-t lg:border-t-0 lg:border-l border-neutral-200 pt-5 lg:pt-0 lg:pl-8">
+          <div className="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-4 border-t lg:border-t-0 lg:border-l border-neutral-200 dark:border-[#263042] pt-5 lg:pt-0 lg:pl-8">
             <div>
-              <p className="font-mono text-2xl font-semibold text-[#111827] tabular-nums">
+              <p className="font-mono text-2xl font-semibold text-[#111827] dark:text-[#F1F5F9] tabular-nums">
                 {publicOnlyStories.length}
               </p>
-              <p className="text-xs text-[#6B7280]">Public Works Indexed</p>
+              <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">Public Works Indexed</p>
             </div>
             <div>
-              <p className="font-mono text-2xl font-semibold text-[#111827] tabular-nums">
+              <p className="font-mono text-2xl font-semibold text-[#111827] dark:text-[#F1F5F9] tabular-nums">
                 {facets.fandoms.length}
               </p>
-              <p className="text-xs text-[#6B7280]">Fandoms &amp; Universes</p>
+              <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">Fandoms &amp; Universes</p>
             </div>
             <div>
-              <p className="font-mono text-2xl font-semibold text-[#111827] tabular-nums">
+              <p className="font-mono text-2xl font-semibold text-[#111827] dark:text-[#F1F5F9] tabular-nums">
                 {totalKudos}
               </p>
-              <p className="text-xs text-[#6B7280]">Reader Kudos Given</p>
+              <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">Reader Kudos Given</p>
             </div>
           </div>
         </div>
@@ -249,12 +249,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
       {/* Discover Sub-Navigation & Public Story Index */}
       <section id="public-story-index" className="space-y-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-200 pb-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-200 dark:border-[#263042] pb-4">
           <div className="space-y-3">
             <div
               role="tablist"
               aria-label="Discover Sections"
-              className="inline-flex items-center bg-neutral-100 border border-neutral-200 rounded-lg p-0.5"
+              className="inline-flex items-center bg-neutral-100 dark:bg-[#1E293B] border border-neutral-200 dark:border-[#263042] rounded-lg p-0.5"
             >
               {(
                 [
@@ -271,8 +271,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={() => setShelfTab(t.id)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                     shelfTab === t.id
-                      ? 'bg-white text-[#1D4ED8] shadow-xs'
-                      : 'text-[#4B5563] hover:text-[#111827]'
+                      ? 'bg-white dark:bg-[#111827] text-[#1D4ED8] dark:text-[#60A5FA] shadow-xs'
+                      : 'text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC]'
                   }`}
                 >
                   {t.label}
@@ -282,16 +282,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             {shelfTab === 'index' && (
               <div>
-                <h2 className="font-editorial text-2xl font-semibold text-[#111827]">
+                <h2 className="font-editorial text-2xl font-semibold text-[#111827] dark:text-[#F1F5F9]">
                   Public Story Index
                 </h2>
-                <p className="text-xs text-[#6B7280] mt-1">
+                <p className="text-xs text-[#6B7280] dark:text-[#94A3B8] mt-1">
                   Showing{' '}
-                  <span className="font-mono font-medium text-[#111827] tabular-nums">
+                  <span className="font-mono font-medium text-[#111827] dark:text-[#F1F5F9] tabular-nums">
                     {visibleStories.length}
                   </span>{' '}
                   of{' '}
-                  <span className="font-mono font-medium text-[#111827] tabular-nums">
+                  <span className="font-mono font-medium text-[#111827] dark:text-[#F1F5F9] tabular-nums">
                     {publicOnlyStories.length}
                   </span>{' '}
                   public works
@@ -299,7 +299,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     <>
                       {' '}
                       <span aria-hidden="true">·</span>{' '}
-                      <span className="inline-flex items-center gap-1 text-[#4B5563]">
+                      <span className="inline-flex items-center gap-1 text-[#4B5563] dark:text-[#CBD5E1]">
                         <Lock className="w-3 h-3" />
                         {privateDraftCount} private{' '}
                         {privateDraftCount === 1 ? 'manuscript' : 'manuscripts'} excluded
@@ -316,13 +316,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 type="button"
                 onClick={() => setShowMobileFilters((v) => !v)}
-                className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#111827] bg-white border border-neutral-300 rounded-lg cursor-pointer"
+                className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg cursor-pointer"
               >
                 <Filter className="w-3.5 h-3.5" />
                 {showMobileFilters ? 'Hide Tag Filters' : 'Filter by AO3 Tags'}
               </button>
 
-              <label className="inline-flex items-center gap-2 text-xs text-[#4B5563]">
+              <label className="inline-flex items-center gap-2 text-xs text-[#4B5563] dark:text-[#CBD5E1]">
                 <span className="whitespace-nowrap">Sort by</span>
                 <select
                   aria-label="Sort public stories"
@@ -333,7 +333,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       sortBy: e.target.value as IndexSortMode,
                     }))
                   }
-                  className="px-2.5 py-2 text-xs font-medium text-[#111827] bg-white border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                  className="px-2.5 py-2 text-xs font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                 >
                   <option value="updated">Date Updated</option>
                   <option value="kudos">Most Kudos</option>
@@ -401,19 +401,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           {/* Left Rail: AO3 Taxonomy Filters */}
           <aside
             aria-label="AO3 Story Index Filters"
-            className={`lg:col-span-4 xl:col-span-3 space-y-5 bg-white border border-neutral-200 rounded-xl p-5 ${
+            className={`lg:col-span-4 xl:col-span-3 space-y-5 bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl p-5 ${
               showMobileFilters ? 'block' : 'hidden lg:block'
             }`}
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] dark:text-[#CBD5E1]">
                 Filter Works
               </h3>
               {hasActiveFilters && (
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#1D4ED8] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:underline cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
                   Clear All
@@ -422,7 +422,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
 
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-[#6B7280] dark:text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 aria-label="Search public stories and tags"
@@ -431,7 +431,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   setFilter((prev) => ({ ...prev, query: e.target.value }))
                 }
                 placeholder="Search title, tag, ship, cast..."
-                className="w-full pl-8 pr-3 py-2 text-xs text-[#111827] bg-white border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                className="w-full pl-8 pr-3 py-2 text-xs text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
               />
             </div>
 
@@ -439,7 +439,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div>
                 <label
                   htmlFor="index-filter-rating"
-                  className="block text-xs font-medium text-[#111827] mb-1"
+                  className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1"
                 >
                   Rating
                 </label>
@@ -452,7 +452,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       rating: e.target.value as Ao3Rating | 'ALL',
                     }))
                   }
-                  className="w-full px-2.5 py-2 text-xs text-[#111827] bg-white border border-neutral-300 rounded-lg"
+                  className="w-full px-2.5 py-2 text-xs text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg"
                 >
                   <option value="ALL">All Ratings</option>
                   {AO3_RATINGS.map((r) => (
@@ -466,7 +466,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div>
                 <label
                   htmlFor="index-filter-warning"
-                  className="block text-xs font-medium text-[#111827] mb-1"
+                  className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1"
                 >
                   Archive Warnings
                 </label>
@@ -479,7 +479,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       warning: e.target.value as Ao3Warning | 'ALL',
                     }))
                   }
-                  className="w-full px-2.5 py-2 text-xs text-[#111827] bg-white border border-neutral-300 rounded-lg"
+                  className="w-full px-2.5 py-2 text-xs text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg"
                 >
                   <option value="ALL">All Warnings</option>
                   {AO3_WARNINGS.map((w) => (
@@ -493,7 +493,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div>
                 <label
                   htmlFor="index-filter-category"
-                  className="block text-xs font-medium text-[#111827] mb-1"
+                  className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1"
                 >
                   Category
                 </label>
@@ -506,7 +506,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       category: e.target.value as Ao3Category | 'ALL',
                     }))
                   }
-                  className="w-full px-2.5 py-2 text-xs text-[#111827] bg-white border border-neutral-300 rounded-lg"
+                  className="w-full px-2.5 py-2 text-xs text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg"
                 >
                   <option value="ALL">All Categories</option>
                   {AO3_CATEGORIES.map((c) => (
@@ -520,8 +520,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             {/* Fandom Facets */}
             {facets.fandoms.length > 0 && (
-              <div className="pt-3 border-t border-neutral-200 space-y-1.5">
-                <h4 className="text-xs font-semibold text-[#111827]">Fandoms</h4>
+              <div className="pt-3 border-t border-neutral-200 dark:border-[#263042] space-y-1.5">
+                <h4 className="text-xs font-semibold text-[#111827] dark:text-[#F1F5F9]">Fandoms</h4>
                 <ul className="space-y-1">
                   {facets.fandoms.map((item) => {
                     const active =
@@ -533,12 +533,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                           onClick={() => applyFacetFilter('fandom', item.label)}
                           className={`w-full flex items-center justify-between gap-2 text-left text-xs py-0.5 cursor-pointer ${
                             active
-                              ? 'font-semibold text-[#1D4ED8] underline'
-                              : 'text-[#4B5563] hover:text-[#111827]'
+                              ? 'font-semibold text-[#1D4ED8] dark:text-[#60A5FA] underline'
+                              : 'text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC]'
                           }`}
                         >
                           <span className="truncate">{item.label}</span>
-                          <span className="font-mono text-[11px] text-[#6B7280] tabular-nums shrink-0">
+                          <span className="font-mono text-[11px] text-[#6B7280] dark:text-[#94A3B8] tabular-nums shrink-0">
                             ({item.count})
                           </span>
                         </button>
@@ -551,8 +551,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             {/* Relationship Facets */}
             {facets.relationships.length > 0 && (
-              <div className="pt-3 border-t border-neutral-200 space-y-1.5">
-                <h4 className="text-xs font-semibold text-[#111827]">
+              <div className="pt-3 border-t border-neutral-200 dark:border-[#263042] space-y-1.5">
+                <h4 className="text-xs font-semibold text-[#111827] dark:text-[#F1F5F9]">
                   Relationships
                 </h4>
                 <ul className="space-y-1">
@@ -569,12 +569,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                           }
                           className={`w-full flex items-center justify-between gap-2 text-left text-xs py-0.5 cursor-pointer ${
                             active
-                              ? 'font-semibold text-[#1D4ED8] underline'
-                              : 'text-[#4B5563] hover:text-[#111827]'
+                              ? 'font-semibold text-[#1D4ED8] dark:text-[#60A5FA] underline'
+                              : 'text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC]'
                           }`}
                         >
                           <span className="truncate">{item.label}</span>
-                          <span className="font-mono text-[11px] text-[#6B7280] tabular-nums shrink-0">
+                          <span className="font-mono text-[11px] text-[#6B7280] dark:text-[#94A3B8] tabular-nums shrink-0">
                             ({item.count})
                           </span>
                         </button>
@@ -587,8 +587,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             {/* Additional Freeform Tag Facets */}
             {facets.freeforms.length > 0 && (
-              <div className="pt-3 border-t border-neutral-200 space-y-1.5">
-                <h4 className="text-xs font-semibold text-[#111827]">
+              <div className="pt-3 border-t border-neutral-200 dark:border-[#263042] space-y-1.5">
+                <h4 className="text-xs font-semibold text-[#111827] dark:text-[#F1F5F9]">
                   Additional Tags
                 </h4>
                 <ul className="space-y-1">
@@ -602,12 +602,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                           onClick={() => applyFacetFilter('freeform', item.label)}
                           className={`w-full flex items-center justify-between gap-2 text-left text-xs py-0.5 cursor-pointer ${
                             active
-                              ? 'font-semibold text-[#1D4ED8] underline'
-                              : 'text-[#4B5563] hover:text-[#111827]'
+                              ? 'font-semibold text-[#1D4ED8] dark:text-[#60A5FA] underline'
+                              : 'text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC]'
                           }`}
                         >
                           <span className="truncate">{item.label}</span>
-                          <span className="font-mono text-[11px] text-[#6B7280] tabular-nums shrink-0">
+                          <span className="font-mono text-[11px] text-[#6B7280] dark:text-[#94A3B8] tabular-nums shrink-0">
                             ({item.count})
                           </span>
                         </button>
@@ -622,9 +622,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           {/* Right Rail: Story Index Works */}
           <div className="lg:col-span-8 xl:col-span-9 space-y-4">
             {hasActiveFilters && (
-              <div className="px-4 py-2.5 bg-white border border-neutral-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[#4B5563]">
-                  <span className="font-semibold text-[#111827]">
+              <div className="px-4 py-2.5 bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[#4B5563] dark:text-[#CBD5E1]">
+                  <span className="font-semibold text-[#111827] dark:text-[#F1F5F9]">
                     Active filters:
                   </span>
                   {filter.query && <span>Query: “{filter.query}”</span>}
@@ -649,7 +649,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="font-medium text-[#1D4ED8] hover:underline cursor-pointer"
+                  className="font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:underline cursor-pointer"
                 >
                   Reset
                 </button>
@@ -657,11 +657,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             )}
 
             {visibleStories.length === 0 ? (
-              <div className="bg-white border border-neutral-200 rounded-xl p-10 text-center space-y-3">
-                <p className="font-editorial text-lg font-semibold text-[#111827]">
+              <div className="bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl p-10 text-center space-y-3">
+                <p className="font-editorial text-lg font-semibold text-[#111827] dark:text-[#F1F5F9]">
                   No public works match the active tag filters
                 </p>
-                <p className="text-xs text-[#6B7280] max-w-md mx-auto">
+                <p className="text-xs text-[#6B7280] dark:text-[#94A3B8] max-w-md mx-auto">
                   Try clearing one or more AO3 tag filters, or mark one of your Studio stories as
                   Public to list it in the archive.
                 </p>
@@ -669,7 +669,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="px-4 py-2 text-xs font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg cursor-pointer"
+                    className="px-4 py-2 text-xs font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] rounded-lg cursor-pointer"
                   >
                     Clear All Filters
                   </button>
@@ -683,27 +683,27 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     <article
                       key={story.id}
                       data-testid={`story-index-card-${story.id}`}
-                      className="bg-white border border-neutral-200 rounded-xl p-6 space-y-4 hover:border-neutral-300 transition-colors"
+                      className="bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl p-6 space-y-4 hover:border-neutral-300 dark:hover:border-[#475569] transition-colors"
                     >
                       {/* AO3 Work Title Header */}
-                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-3 border-b border-neutral-200">
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-3 border-b border-neutral-200 dark:border-[#263042]">
                         <div className="min-w-0">
-                          <h3 className="font-editorial text-xl font-semibold text-[#111827] leading-snug">
+                          <h3 className="font-editorial text-xl font-semibold text-[#111827] dark:text-[#F1F5F9] leading-snug">
                             <button
                               type="button"
                               onClick={() => onOpenStory(story.id)}
-                              className="text-left hover:text-[#1D4ED8] hover:underline underline-offset-4 cursor-pointer"
+                              className="text-left hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] hover:underline underline-offset-4 cursor-pointer"
                             >
                               {story.title}
                             </button>{' '}
-                            <span className="font-sans text-sm font-normal text-[#6B7280]">
+                            <span className="font-sans text-sm font-normal text-[#6B7280] dark:text-[#94A3B8]">
                               by{' '}
-                              <span className="text-[#111827] font-medium">
+                              <span className="text-[#111827] dark:text-[#F1F5F9] font-medium">
                                 {story.authorName}
                               </span>
                             </span>
                           </h3>
-                          <p className="text-xs text-[#6B7280] mt-1">
+                          <p className="text-xs text-[#6B7280] dark:text-[#94A3B8] mt-1">
                             {renderCommaLinks(
                               story.tags.fandoms,
                               (val) => applyFacetFilter('fandom', val),
@@ -713,13 +713,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                           </p>
                         </div>
 
-                        <div className="text-xs text-[#4B5563] sm:text-right shrink-0 space-y-0.5">
-                          <p className="font-medium text-[#111827]">
+                        <div className="text-xs text-[#4B5563] dark:text-[#CBD5E1] sm:text-right shrink-0 space-y-0.5">
+                          <p className="font-medium text-[#111827] dark:text-[#F1F5F9]">
                             {story.tags.rating}{' '}
                             <span aria-hidden="true">·</span>{' '}
                             {story.tags.categories.join(', ')}
                           </p>
-                          <p className="font-mono text-[11px] text-[#6B7280] tabular-nums">
+                          <p className="font-mono text-[11px] text-[#6B7280] dark:text-[#94A3B8] tabular-nums">
                             {new Date(story.updatedAtMs).toLocaleDateString()}
                           </p>
                         </div>
@@ -727,16 +727,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
                       {/* AO3 Tag Lineup (Zero-pill typographic links) */}
                       <dl className="grid grid-cols-1 sm:grid-cols-[135px_1fr] gap-y-1.5 gap-x-4 text-xs leading-relaxed">
-                        <dt className="font-semibold text-[#4B5563]">
+                        <dt className="font-semibold text-[#4B5563] dark:text-[#CBD5E1]">
                           Archive Warnings
                         </dt>
-                        <dd className="font-medium text-[#111827]">
+                        <dd className="font-medium text-[#111827] dark:text-[#F1F5F9]">
                           {story.tags.warnings.join(', ')}
                         </dd>
 
                         {story.tags.relationships.length > 0 && (
                           <>
-                            <dt className="font-semibold text-[#4B5563]">
+                            <dt className="font-semibold text-[#4B5563] dark:text-[#CBD5E1]">
                               Relationships
                             </dt>
                             <dd>
@@ -751,7 +751,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
                         {story.tags.characters.length > 0 && (
                           <>
-                            <dt className="font-semibold text-[#4B5563]">
+                            <dt className="font-semibold text-[#4B5563] dark:text-[#CBD5E1]">
                               Characters
                             </dt>
                             <dd>
@@ -766,7 +766,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
                         {story.tags.freeforms.length > 0 && (
                           <>
-                            <dt className="font-semibold text-[#4B5563]">
+                            <dt className="font-semibold text-[#4B5563] dark:text-[#CBD5E1]">
                               Additional Tags
                             </dt>
                             <dd>
@@ -781,12 +781,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       </dl>
 
                       {/* Premise Summary */}
-                      <p className="text-sm text-[#374151] leading-relaxed line-clamp-3">
+                      <p className="text-sm text-[#374151] dark:text-[#CBD5E1] leading-relaxed line-clamp-3">
                         {story.premise}
                       </p>
 
                       {/* Stats & Actions Footer */}
-                      <div className="pt-3 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-3 text-xs text-[#6B7280]">
+                      <div className="pt-3 border-t border-neutral-200 dark:border-[#263042] flex flex-wrap items-center justify-between gap-3 text-xs text-[#6B7280] dark:text-[#94A3B8]">
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono tabular-nums">
                           <span>Words: {story.wordCount.toLocaleString()}</span>
                           <span>
@@ -794,22 +794,22 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                             {story.chapters.length > 0 ? story.chapters.length : 1}
                           </span>
                           <span>Scenes: {story.turns.length}</span>
-                          <span className="inline-flex items-center gap-1 text-[#111827]">
-                            <MessageSquare className="w-3.5 h-3.5 text-[#6B7280]" />
+                          <span className="inline-flex items-center gap-1 text-[#111827] dark:text-[#F1F5F9]">
+                            <MessageSquare className="w-3.5 h-3.5 text-[#6B7280] dark:text-[#94A3B8]" />
                             Comments: {story.commentCount}
                           </span>
                           <span
                             className={`inline-flex items-center gap-1 ${
                               hasKudoed
-                                ? 'text-[#B91C1C] font-semibold'
-                                : 'text-[#111827]'
+                                ? 'text-[#B91C1C] dark:text-[#FCA5A5] font-semibold'
+                                : 'text-[#111827] dark:text-[#F1F5F9]'
                             }`}
                           >
                             <Heart
                               className={`w-3.5 h-3.5 ${
                                 hasKudoed
-                                  ? 'fill-[#DC2626] text-[#DC2626]'
-                                  : 'text-[#6B7280]'
+                                  ? 'fill-[#DC2626] dark:fill-[#F87171] text-[#DC2626] dark:text-[#F87171]'
+                                  : 'text-[#6B7280] dark:text-[#94A3B8]'
                               }`}
                             />
                             Kudos: {story.kudosCount}
@@ -822,8 +822,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                             onClick={() => onToggleSubscribe(story)}
                             className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-md border cursor-pointer ${
                               subscribedIds.has(story.id)
-                                ? 'bg-[#EFF6FF] border-[#BFDBFE] text-[#1D4ED8] font-medium'
-                                : 'bg-white border-neutral-200 text-[#4B5563] hover:text-[#111827]'
+                                ? 'bg-[#EFF6FF] dark:bg-[#172554]/55 border-[#BFDBFE] dark:border-[#1E40AF]/70 text-[#1D4ED8] dark:text-[#60A5FA] font-medium'
+                                : 'bg-white dark:bg-[#111827] border-neutral-200 dark:border-[#263042] text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC]'
                             }`}
                           >
                             <Bell className="w-3 h-3" />
@@ -837,7 +837,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                                 prev === story.id ? null : story.id,
                               )
                             }
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-white border border-neutral-200 text-[#4B5563] hover:text-[#111827] rounded-md cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC] rounded-md cursor-pointer"
                           >
                             <FolderPlus className="w-3 h-3" />
                             Collect
@@ -846,7 +846,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                           <button
                             type="button"
                             onClick={() => onOpenStory(story.id)}
-                            className="inline-flex items-center gap-1.5 font-medium text-[#1D4ED8] hover:underline whitespace-nowrap cursor-pointer"
+                            className="inline-flex items-center gap-1.5 font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:underline whitespace-nowrap cursor-pointer"
                           >
                             Read Story, Comments &amp; Kudos
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -855,15 +855,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       </div>
 
                       {openCollectCardId === story.id && (
-                        <div className="pt-2 border-t border-neutral-100 flex flex-wrap items-center gap-2 text-xs">
-                          <span className="font-medium text-[#4B5563]">
+                        <div className="pt-2 border-t border-neutral-100 dark:border-[#1E293B] flex flex-wrap items-center gap-2 text-xs">
+                          <span className="font-medium text-[#4B5563] dark:text-[#CBD5E1]">
                             Collections:
                           </span>
                           {collections.length === 0 ? (
                             <button
                               type="button"
                               onClick={() => setShelfTab('collections')}
-                              className="text-[#1D4ED8] hover:underline cursor-pointer"
+                              className="text-[#1D4ED8] dark:text-[#60A5FA] hover:underline cursor-pointer"
                             >
                               Create a collection first →
                             </button>
@@ -879,8 +879,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                                   }
                                   className={`px-2 py-0.5 rounded border cursor-pointer ${
                                     included
-                                      ? 'bg-[#EFF6FF] border-[#BFDBFE] text-[#1D4ED8] font-medium'
-                                      : 'bg-white border-neutral-300 text-[#374151]'
+                                      ? 'bg-[#EFF6FF] dark:bg-[#172554]/55 border-[#BFDBFE] dark:border-[#1E40AF]/70 text-[#1D4ED8] dark:text-[#60A5FA] font-medium'
+                                      : 'bg-white dark:bg-[#111827] border-neutral-300 dark:border-[#334155] text-[#374151] dark:text-[#CBD5E1]'
                                   }`}
                                 >
                                   {included ? '✓ ' : '+ '}

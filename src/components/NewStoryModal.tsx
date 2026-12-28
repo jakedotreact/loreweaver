@@ -3,6 +3,7 @@ import {
   BookOpen,
   Check,
   Lock,
+  Pencil,
   Plus,
   Search,
   Share2,
@@ -39,6 +40,7 @@ interface NewStoryModalProps {
   activeStoryId: string;
   onSelectStory: (storyId: string) => void;
   onDeleteStory: (storyId: string) => void;
+  onRenameStory?: (storyId: string, nextTitle: string) => void;
   onShareStory?: (story: StoryProject) => void;
   onCollaborateStory?: (story: StoryProject) => void;
   onEditStoryTags?: (story: StoryProject) => void;
@@ -55,6 +57,7 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
   activeStoryId,
   onSelectStory,
   onDeleteStory,
+  onRenameStory,
   onShareStory,
   onCollaborateStory,
   onEditStoryTags,
@@ -65,12 +68,16 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [libraryQuery, setLibraryQuery] = useState('');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [renamingId, setRenamingId] = useState<string | null>(null);
+  const [renameDraft, setRenameDraft] = useState('');
   const [createPrivate, setCreatePrivate] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
       setMode(initialMode);
       setConfirmDeleteId(null);
+      setRenamingId(null);
+      setRenameDraft('');
       setLibraryQuery('');
     }
   }, [isOpen, initialMode]);
@@ -188,22 +195,22 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 sm:p-6 overflow-hidden overscroll-contain"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 dark:bg-black/70 p-4 sm:p-6 overflow-hidden overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby="new-story-heading"
     >
-      <div className="w-full max-w-4xl bg-white border border-neutral-200 rounded-xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div className="w-full max-w-4xl bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
         {/* Modal Header */}
-        <div className="px-6 py-5 border-b border-neutral-200 flex items-center justify-between gap-4 shrink-0">
+        <div className="px-6 py-5 border-b border-neutral-200 dark:border-[#263042] flex items-center justify-between gap-4 shrink-0">
           <div>
             <h2
               id="new-story-heading"
-              className="font-editorial text-2xl font-semibold text-[#111827]"
+              className="font-editorial text-2xl font-semibold text-[#111827] dark:text-[#F1F5F9]"
             >
               Start a Story Universe
             </h2>
-            <p className="text-sm text-[#4B5563] mt-0.5">
+            <p className="text-sm text-[#4B5563] dark:text-[#CBD5E1] mt-0.5">
               Begin from a curated canon premise or build any fictional or original setting.
             </p>
           </div>
@@ -211,22 +218,22 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-2 text-[#6B7280] hover:text-[#111827] hover:bg-neutral-100 rounded-lg transition-colors"
+            className="p-2 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] hover:bg-neutral-100 dark:hover:bg-[#263042] rounded-lg transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Mode Segmented Bar */}
-        <div className="px-6 pt-4 pb-3 border-b border-neutral-100 flex flex-wrap items-center justify-between gap-3 shrink-0">
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-neutral-100 rounded-lg">
+        <div className="px-6 pt-4 pb-3 border-b border-neutral-100 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-neutral-100 dark:bg-[#1E293B] rounded-lg">
             <button
               type="button"
               onClick={() => setMode('presets')}
               className={`px-3.5 py-1.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 mode === 'presets'
-                  ? 'bg-white text-[#111827] shadow-sm'
-                  : 'text-[#6B7280] hover:text-[#111827]'
+                  ? 'bg-white dark:bg-[#111827] text-[#111827] dark:text-[#F1F5F9] shadow-sm'
+                  : 'text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC]'
               }`}
             >
               Curated Worlds
@@ -236,8 +243,8 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
               onClick={() => setMode('custom')}
               className={`px-3.5 py-1.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 mode === 'custom'
-                  ? 'bg-white text-[#111827] shadow-sm'
-                  : 'text-[#6B7280] hover:text-[#111827]'
+                  ? 'bg-white dark:bg-[#111827] text-[#111827] dark:text-[#F1F5F9] shadow-sm'
+                  : 'text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC]'
               }`}
             >
               Custom Universe &amp; Canon Builder
@@ -247,8 +254,8 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
               onClick={() => setMode('import')}
               className={`px-3.5 py-1.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 mode === 'import'
-                  ? 'bg-white text-[#111827] shadow-sm'
-                  : 'text-[#6B7280] hover:text-[#111827]'
+                  ? 'bg-white dark:bg-[#111827] text-[#111827] dark:text-[#F1F5F9] shadow-sm'
+                  : 'text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC]'
               }`}
             >
               Import URL / File
@@ -258,8 +265,8 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
               onClick={() => setMode('library')}
               className={`px-3.5 py-1.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 mode === 'library'
-                  ? 'bg-white text-[#111827] shadow-sm'
-                  : 'text-[#6B7280] hover:text-[#111827]'
+                  ? 'bg-white dark:bg-[#111827] text-[#111827] dark:text-[#F1F5F9] shadow-sm'
+                  : 'text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC]'
               }`}
             >
               My Stories (<span className="font-mono tabular-nums">{stories.length}</span>)
@@ -270,15 +277,15 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
         {/* Body */}
         <div className="p-6 overflow-y-auto overscroll-contain flex-1 min-h-0 space-y-5">
           {mode !== 'library' && activeStory && (
-            <div className="px-4 py-2.5 bg-[#F8FAFC] border border-neutral-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs text-[#4B5563]">
+            <div className="px-4 py-2.5 bg-[#F8FAFC] dark:bg-[#161E2E] border border-neutral-200 dark:border-[#263042] rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs text-[#4B5563] dark:text-[#CBD5E1]">
               <span>
-                Your current story <strong className="text-[#111827] font-semibold">“{activeStory.title}”</strong> is automatically saved in{' '}
-                <strong className="text-[#111827] font-medium">My Stories</strong> and won&apos;t be lost when you start another.
+                Your current story <strong className="text-[#111827] dark:text-[#F1F5F9] font-semibold">“{activeStory.title}”</strong> is automatically saved in{' '}
+                <strong className="text-[#111827] dark:text-[#F1F5F9] font-medium">My Stories</strong> and won&apos;t be lost when you start another.
               </span>
               <button
                 type="button"
                 onClick={() => setMode('library')}
-                className="font-medium text-[#1D4ED8] hover:underline whitespace-nowrap shrink-0"
+                className="font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:underline whitespace-nowrap shrink-0"
               >
                 View My Stories ({stories.length})
               </button>
@@ -289,32 +296,32 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
             <div className="space-y-4">
               {stories.length > 3 && (
                 <div className="relative">
-                  <Search className="w-4 h-4 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-4 h-4 text-[#9CA3AF] dark:text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={libraryQuery}
                     onChange={(e) => setLibraryQuery(e.target.value)}
                     placeholder="Filter saved stories by title, universe, setting, or premise..."
-                    className="w-full pl-9 pr-3.5 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                    className="w-full pl-9 pr-3.5 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                   />
                 </div>
               )}
 
               {sortedFilteredStories.length === 0 ? (
-                <div className="py-10 text-center border border-neutral-200 rounded-xl bg-neutral-50/50">
-                  <p className="text-sm font-medium text-[#111827]">
+                <div className="py-10 text-center border border-neutral-200 dark:border-[#263042] rounded-xl bg-neutral-50/50 dark:bg-[#161E2E]/60">
+                  <p className="text-sm font-medium text-[#111827] dark:text-[#F1F5F9]">
                     No saved stories match “{libraryQuery}”
                   </p>
                   <button
                     type="button"
                     onClick={() => setLibraryQuery('')}
-                    className="mt-2 text-xs font-medium text-[#1D4ED8] hover:underline"
+                    className="mt-2 text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:underline"
                   >
                     Clear search
                   </button>
                 </div>
               ) : (
-                <div className="divide-y divide-neutral-200 border border-neutral-200 rounded-xl bg-white">
+                <div className="divide-y divide-neutral-200 dark:divide-[#263042] border border-neutral-200 dark:border-[#263042] rounded-xl bg-white dark:bg-[#111827]">
                   {sortedFilteredStories.map((story) => {
                     const isActive = story.id === activeStoryId;
                     const isConfirmingDelete = confirmDeleteId === story.id;
@@ -323,14 +330,14 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                       <div
                         key={story.id}
                         className={`p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-                          isActive ? 'bg-[#F8FAFC]' : ''
+                          isActive ? 'bg-[#F8FAFC] dark:bg-[#161E2E]' : ''
                         }`}
                       >
                         <div className="min-w-0 space-y-1">
-                          <p className="text-xs text-[#6B7280]">
+                          <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">
                             {isActive && (
                               <>
-                                <span className="font-semibold text-[#1D4ED8]">
+                                <span className="font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">
                                   Currently Open
                                 </span>{' '}
                                 <span aria-hidden="true">·</span>{' '}
@@ -357,16 +364,80 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                             <span aria-hidden="true">·</span> Updated{' '}
                             {new Date(story.updatedAt).toLocaleString()}
                           </p>
-                          <h3 className="font-editorial text-lg font-semibold text-[#111827] truncate">
-                            {story.title}
-                          </h3>
-                          <p className="text-xs text-[#4B5563] line-clamp-2 leading-relaxed">
+                          {renamingId === story.id && onRenameStory ? (
+                            <form
+                              onSubmit={(e) => {
+                                e.preventDefault();
+                                const cleaned = renameDraft.trim().slice(0, 200);
+                                if (!cleaned) return;
+                                onRenameStory(story.id, cleaned);
+                                setRenamingId(null);
+                                setRenameDraft('');
+                              }}
+                              className="flex flex-wrap items-center gap-2 pt-0.5"
+                            >
+                              <input
+                                type="text"
+                                aria-label={`New name for ${story.title}`}
+                                maxLength={200}
+                                required
+                                autoFocus
+                                value={renameDraft}
+                                onChange={(e) => setRenameDraft(e.target.value)}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Escape') {
+                                    setRenamingId(null);
+                                    setRenameDraft('');
+                                  }
+                                }}
+                                className="font-editorial text-base font-semibold text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg px-2.5 py-1 min-w-[180px] flex-1 max-w-md focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
+                              />
+                              <button
+                                type="submit"
+                                disabled={!renameDraft.trim()}
+                                className="px-2.5 py-1 text-xs font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] disabled:opacity-50 rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+                              >
+                                Save
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setRenamingId(null);
+                                  setRenameDraft('');
+                                }}
+                                className="px-2.5 py-1 text-xs font-medium text-[#4B5563] dark:text-[#CBD5E1] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+                              >
+                                Cancel
+                              </button>
+                            </form>
+                          ) : (
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <h3 className="font-editorial text-lg font-semibold text-[#111827] dark:text-[#F1F5F9] truncate">
+                                {story.title}
+                              </h3>
+                              {onRenameStory && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setRenamingId(story.id);
+                                    setRenameDraft(story.title);
+                                  }}
+                                  aria-label={`Rename story ${story.title}`}
+                                  title="Edit story name"
+                                  className="p-1 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] hover:bg-neutral-100 dark:hover:bg-[#263042] rounded-md transition-colors shrink-0 cursor-pointer"
+                                >
+                                  <Pencil className="w-3.5 h-3.5" />
+                                </button>
+                              )}
+                            </div>
+                          )}
+                          <p className="text-xs text-[#4B5563] dark:text-[#CBD5E1] line-clamp-2 leading-relaxed">
                             {story.setting} <span aria-hidden="true">·</span> {story.premise}
                           </p>
                           {(story.shareId || story.collabId || story.isPrivate) && (
-                            <p className="text-[11px] font-mono text-[#1D4ED8] pt-0.5 flex flex-wrap items-center gap-2">
+                            <p className="text-[11px] font-mono text-[#1D4ED8] dark:text-[#60A5FA] pt-0.5 flex flex-wrap items-center gap-2">
                               {story.isPrivate && (
-                                <span className="inline-flex items-center gap-1 text-[#92400E]">
+                                <span className="inline-flex items-center gap-1 text-[#92400E] dark:text-[#FCD34D]">
                                   <Lock className="w-3 h-3" />
                                   Private (excluded from Story Index)
                                 </span>
@@ -394,7 +465,7 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setConfirmDeleteId(null)}
-                                className="px-2.5 py-1.5 text-xs font-medium text-[#4B5563] hover:text-[#111827] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                                className="px-2.5 py-1.5 text-xs font-medium text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC] rounded-lg transition-colors whitespace-nowrap shrink-0"
                               >
                                 Cancel
                               </button>
@@ -405,9 +476,9 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => onEditStoryTags(story)}
-                                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#111827] bg-white border border-neutral-300 hover:bg-neutral-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-lg transition-colors whitespace-nowrap shrink-0"
                                 >
-                                  <Tag className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                                  <Tag className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
                                   Tags &amp; Privacy
                                 </button>
                               )}
@@ -418,11 +489,11 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                                   aria-label={`Share link for ${story.title}`}
                                   className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium border rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                                     story.shareId
-                                      ? 'text-[#1D4ED8] bg-[#EFF6FF] border-[#BFDBFE] hover:bg-[#DBEAFE]'
-                                      : 'text-[#111827] bg-white border-neutral-300 hover:bg-neutral-50'
+                                      ? 'text-[#1D4ED8] dark:text-[#60A5FA] bg-[#EFF6FF] dark:bg-[#172554]/55 border-[#BFDBFE] dark:border-[#1E40AF]/70 hover:bg-[#DBEAFE] dark:hover:bg-[#1E3A8A]/60'
+                                      : 'text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B]'
                                   }`}
                                 >
-                                  <Share2 className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                                  <Share2 className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
                                   Share Link
                                 </button>
                               )}
@@ -433,11 +504,11 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                                   aria-label={`Collaboration link for ${story.title}`}
                                   className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium border rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                                     story.collabId
-                                      ? 'text-[#1D4ED8] bg-[#EFF6FF] border-[#BFDBFE] hover:bg-[#DBEAFE]'
-                                      : 'text-[#111827] bg-white border-neutral-300 hover:bg-neutral-50'
+                                      ? 'text-[#1D4ED8] dark:text-[#60A5FA] bg-[#EFF6FF] dark:bg-[#172554]/55 border-[#BFDBFE] dark:border-[#1E40AF]/70 hover:bg-[#DBEAFE] dark:hover:bg-[#1E3A8A]/60'
+                                      : 'text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B]'
                                   }`}
                                 >
-                                  <Users className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                                  <Users className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
                                   Collab Link
                                 </button>
                               )}
@@ -449,8 +520,8 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                                 }}
                                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                                   isActive
-                                    ? 'text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] hover:bg-[#DBEAFE]'
-                                    : 'text-white bg-[#1D4ED8] hover:bg-[#1E40AF]'
+                                    ? 'text-[#1D4ED8] dark:text-[#60A5FA] bg-[#EFF6FF] dark:bg-[#172554]/55 border border-[#BFDBFE] dark:border-[#1E40AF]/70 hover:bg-[#DBEAFE] dark:hover:bg-[#1E3A8A]/60'
+                                    : 'text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8]'
                                 }`}
                               >
                                 {isActive && <Check className="w-3.5 h-3.5" />}
@@ -462,7 +533,7 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                                   onClick={() => setConfirmDeleteId(story.id)}
                                   aria-label={`Delete story ${story.title}`}
                                   title="Delete story from library"
-                                  className="p-2 text-[#6B7280] hover:text-[#DC2626] hover:bg-neutral-100 rounded-lg transition-colors shrink-0"
+                                  className="p-2 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#DC2626] dark:hover:text-[#FCA5A5] hover:bg-neutral-100 dark:hover:bg-[#263042] rounded-lg transition-colors shrink-0"
                                 >
                                   <Trash2 className="w-4 h-4" />
                                 </button>
@@ -492,9 +563,9 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                 return (
                   <article
                     key={tpl.id}
-                    className="flex flex-col border border-neutral-200 rounded-xl overflow-hidden bg-white hover:border-neutral-300 transition-colors"
+                    className="flex flex-col border border-neutral-200 dark:border-[#263042] rounded-xl overflow-hidden bg-white dark:bg-[#111827] hover:border-neutral-300 dark:hover:border-[#475569] transition-colors"
                   >
-                    <div className="aspect-video w-full bg-neutral-100 overflow-hidden relative">
+                    <div className="aspect-video w-full bg-neutral-100 dark:bg-[#1E293B] overflow-hidden relative">
                       {!imgBroken ? (
                         <img
                           src={tpl.coverImage}
@@ -506,25 +577,25 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-neutral-200 to-neutral-100 flex flex-col items-center justify-center p-4 text-center">
-                          <BookOpen className="w-6 h-6 text-neutral-500 mb-2" />
-                          <span className="font-editorial text-sm font-semibold text-neutral-700">
+                        <div className="w-full h-full bg-gradient-to-br from-neutral-200 dark:from-[#1E293B] to-neutral-100 dark:to-[#161E2E] flex flex-col items-center justify-center p-4 text-center">
+                          <BookOpen className="w-6 h-6 text-neutral-500 dark:text-[#94A3B8] mb-2" />
+                          <span className="font-editorial text-sm font-semibold text-neutral-700 dark:text-[#CBD5E1]">
                             {tpl.title}
                           </span>
                         </div>
                       )}
                     </div>
                     <div className="p-5 flex-1 flex flex-col">
-                      <p className="text-xs text-[#6B7280]">
+                      <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">
                         {tpl.universe} <span aria-hidden="true">·</span> {tpl.tone}
                       </p>
-                      <h3 className="font-editorial text-lg font-semibold text-[#111827] mt-1">
+                      <h3 className="font-editorial text-lg font-semibold text-[#111827] dark:text-[#F1F5F9] mt-1">
                         {tpl.title}
                       </h3>
-                      <p className="text-sm text-[#4B5563] mt-2 leading-relaxed flex-1">
+                      <p className="text-sm text-[#4B5563] dark:text-[#CBD5E1] mt-2 leading-relaxed flex-1">
                         {tpl.summary}
                       </p>
-                      <div className="mt-5 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs text-[#6B7280]">
+                      <div className="mt-5 pt-4 border-t border-neutral-100 dark:border-[#1E293B] flex items-center justify-between text-xs text-[#6B7280] dark:text-[#94A3B8]">
                         <span className="font-mono tabular-nums">
                           {tpl.starterProject.characters.length} characters ·{' '}
                           {tpl.starterProject.crossIndex.length} lore rules
@@ -533,7 +604,7 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleSelectPreset(tpl)}
-                        className="mt-4 w-full py-2 px-4 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap"
+                        className="mt-4 w-full py-2 px-4 text-sm font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] rounded-lg transition-colors whitespace-nowrap"
                       >
                         Open Story
                       </button>
@@ -545,14 +616,14 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
           ) : (
             <form onSubmit={handleCreateCustom} className="space-y-6">
               {error && (
-                <div className="p-3.5 text-sm text-[#991B1B] bg-[#FEF2F2] border border-[#FECACA] rounded-lg">
+                <div className="p-3.5 text-sm text-[#991B1B] dark:text-[#FCA5A5] bg-[#FEF2F2] dark:bg-[#450A0A]/45 border border-[#FECACA] dark:border-[#7F1D1D]/70 rounded-lg">
                   {error}
                 </div>
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-[#111827] mb-1.5">
+                  <label className="block text-sm font-medium text-[#111827] dark:text-[#F1F5F9] mb-1.5">
                     Fictional Universe or Original World
                   </label>
                   <input
@@ -560,11 +631,11 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                     value={universe}
                     onChange={(e) => setUniverse(e.target.value)}
                     placeholder="e.g., Harry Potter, Star Wars, Sherlock Holmes, or Original Steampunk"
-                    className="w-full px-3.5 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:border-[#1D4ED8]"
+                    className="w-full px-3.5 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA] focus:border-[#1D4ED8] dark:focus:border-[#60A5FA]"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#111827] mb-1.5">
+                  <label className="block text-sm font-medium text-[#111827] dark:text-[#F1F5F9] mb-1.5">
                     Story Title (Optional)
                   </label>
                   <input
@@ -572,11 +643,11 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="Leave blank to generate automatically"
-                    className="w-full px-3.5 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:border-[#1D4ED8]"
+                    className="w-full px-3.5 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA] focus:border-[#1D4ED8] dark:focus:border-[#60A5FA]"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#111827] mb-1.5">
+                  <label className="block text-sm font-medium text-[#111827] dark:text-[#F1F5F9] mb-1.5">
                     Setting &amp; Era
                   </label>
                   <input
@@ -584,11 +655,11 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                     value={setting}
                     onChange={(e) => setSetting(e.target.value)}
                     placeholder="e.g., 221B Baker Street, November 1894"
-                    className="w-full px-3.5 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:border-[#1D4ED8]"
+                    className="w-full px-3.5 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA] focus:border-[#1D4ED8] dark:focus:border-[#60A5FA]"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#111827] mb-1.5">
+                  <label className="block text-sm font-medium text-[#111827] dark:text-[#F1F5F9] mb-1.5">
                     Tone &amp; Genre
                   </label>
                   <input
@@ -596,14 +667,14 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                     value={tone}
                     onChange={(e) => setTone(e.target.value)}
                     placeholder="e.g., Political Intrigue, Cozy Mystery, Dark Fantasy"
-                    className="w-full px-3.5 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:border-[#1D4ED8]"
+                    className="w-full px-3.5 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA] focus:border-[#1D4ED8] dark:focus:border-[#60A5FA]"
                   />
                 </div>
               </div>
 
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                  <label className="block text-sm font-medium text-[#111827]">
+                  <label className="block text-sm font-medium text-[#111827] dark:text-[#F1F5F9]">
                     Opening Premise
                   </label>
                   <DictaquillButton
@@ -622,25 +693,25 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                   value={premise}
                   onChange={(e) => setPremise(e.target.value)}
                   placeholder="Describe or dictate the inciting situation or conflict..."
-                  className="w-full px-3.5 py-2.5 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:border-[#1D4ED8]"
+                  className="w-full px-3.5 py-2.5 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA] focus:border-[#1D4ED8] dark:focus:border-[#60A5FA]"
                 />
               </div>
 
               {/* Seed Characters */}
-              <div className="pt-2 border-t border-neutral-200">
+              <div className="pt-2 border-t border-neutral-200 dark:border-[#263042]">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div>
-                    <h3 className="text-sm font-semibold text-[#111827]">
+                    <h3 className="text-sm font-semibold text-[#111827] dark:text-[#F1F5F9]">
                       Cast Seeds
                     </h3>
-                    <p className="text-xs text-[#6B7280]">
+                    <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">
                       Provide names only to deduce canon pros, flaws, and voice automatically—or add custom notes. Leave empty to auto-populate the cast.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={handleAddSeed}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111827] border border-neutral-300 hover:bg-neutral-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111827] dark:text-[#F1F5F9] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-lg transition-colors whitespace-nowrap shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Add Character
@@ -658,7 +729,7 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                         value={seed.name}
                         onChange={(e) => handleUpdateSeed(seed.id, { name: e.target.value })}
                         placeholder="Character name (e.g., Hermione Granger)"
-                        className="px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                        className="px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                       />
                       <select
                         value={seed.role}
@@ -667,7 +738,7 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                             role: e.target.value as SeedRow['role'],
                           })
                         }
-                        className="px-2.5 py-2 text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                        className="px-2.5 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg bg-white dark:bg-[#111827] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                       >
                         <option value="Protagonist">Protagonist</option>
                         <option value="Companion">Companion</option>
@@ -679,13 +750,13 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                         value={seed.notes}
                         onChange={(e) => handleUpdateSeed(seed.id, { notes: e.target.value })}
                         placeholder="Optional custom traits/notes (blank = deduce from canon)"
-                        className="px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                        className="px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                       />
                       <button
                         type="button"
                         onClick={() => handleRemoveSeed(seed.id)}
                         aria-label="Remove seed character"
-                        className="p-2 text-[#6B7280] hover:text-[#DC2626] rounded-lg transition-colors"
+                        className="p-2 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#DC2626] dark:hover:text-[#FCA5A5] rounded-lg transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -694,16 +765,16 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-neutral-200 space-y-4">
-                <label className="flex items-start gap-2.5 p-3 border border-neutral-200 rounded-lg bg-[#F8FAFC] cursor-pointer">
+              <div className="pt-4 border-t border-neutral-200 dark:border-[#263042] space-y-4">
+                <label className="flex items-start gap-2.5 p-3 border border-neutral-200 dark:border-[#263042] rounded-lg bg-[#F8FAFC] dark:bg-[#161E2E] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={createPrivate}
                     onChange={(e) => setCreatePrivate(e.target.checked)}
                     className="mt-0.5 accent-[#1D4ED8]"
                   />
-                  <span className="text-xs text-[#374151]">
-                    <span className="font-semibold text-[#111827] block">
+                  <span className="text-xs text-[#374151] dark:text-[#CBD5E1]">
+                    <span className="font-semibold text-[#111827] dark:text-[#F1F5F9] block">
                       Keep this story Private
                     </span>
                     Private manuscripts are strictly excluded from the public Landing Page Story Index. You can change visibility or add AO3 tags anytime.
@@ -711,7 +782,7 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                 </label>
 
                 <div>
-                  <h3 className="text-sm font-semibold text-[#111827] mb-3">
+                  <h3 className="text-sm font-semibold text-[#111827] dark:text-[#F1F5F9] mb-3">
                     Model Configuration
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -726,19 +797,19 @@ export const NewStoryModal: React.FC<NewStoryModalProps> = ({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-neutral-200 flex items-center justify-end gap-3">
+              <div className="pt-4 border-t border-neutral-200 dark:border-[#263042] flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={onClose}
                   disabled={isGenerating}
-                  className="px-4 py-2 text-sm font-medium text-[#4B5563] hover:text-[#111827] rounded-lg transition-colors"
+                  className="px-4 py-2 text-sm font-medium text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC] rounded-lg transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isGenerating}
-                  className="inline-flex items-center gap-2 px-5 py-2 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-5 py-2 text-sm font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap"
                 >
                   <Sparkles className="w-4 h-4" />
                   {isGenerating ? 'Building Universe & Cast...' : 'Create Story & Deduce Cast'}

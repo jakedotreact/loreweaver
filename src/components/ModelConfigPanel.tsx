@@ -57,7 +57,7 @@ export const ModelConfigPanel: React.FC<ModelConfigPanelProps> = ({
         <div className="flex items-center justify-between gap-2 mb-1">
           <label
             htmlFor={compact ? 'compact-model-select' : 'rail-model-select'}
-            className="block text-xs font-medium text-[#111827]"
+            className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9]"
           >
             Model
           </label>
@@ -66,7 +66,7 @@ export const ModelConfigPanel: React.FC<ModelConfigPanelProps> = ({
             onClick={() => void refreshModels()}
             disabled={isRefreshing}
             title="Extract available Gemini models from the server API key"
-            className="inline-flex items-center gap-1 text-[11px] font-medium text-[#1D4ED8] hover:underline disabled:opacity-50 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 text-[11px] font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:underline disabled:opacity-50 whitespace-nowrap shrink-0"
           >
             <RefreshCw
               className={`w-3 h-3 ${isRefreshing ? 'animate-spin' : ''}`}
@@ -78,7 +78,7 @@ export const ModelConfigPanel: React.FC<ModelConfigPanelProps> = ({
           id={compact ? 'compact-model-select' : 'rail-model-select'}
           value={activeOption.id}
           onChange={(e) => handleModelChange(e.target.value as SupportedModelId)}
-          className="w-full px-3 py-2 text-xs bg-white border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+          className="w-full px-3 py-2 text-xs bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
         >
           {options.map((opt) => (
             <option key={opt.id} value={opt.id}>
@@ -87,12 +87,12 @@ export const ModelConfigPanel: React.FC<ModelConfigPanelProps> = ({
           ))}
         </select>
         {!compact && (
-          <p className="text-xs text-[#6B7280] mt-1.5 leading-relaxed">
+          <p className="text-xs text-[#6B7280] dark:text-[#94A3B8] mt-1.5 leading-relaxed">
             {activeOption.description}
           </p>
         )}
         {error && (
-          <p className="text-[11px] text-[#991B1B] mt-1">{error}</p>
+          <p className="text-[11px] text-[#991B1B] dark:text-[#FCA5A5] mt-1">{error}</p>
         )}
       </div>
 
@@ -100,7 +100,7 @@ export const ModelConfigPanel: React.FC<ModelConfigPanelProps> = ({
         <div>
           <label
             htmlFor={compact ? 'compact-thinking-select' : 'rail-thinking-select'}
-            className="block text-xs font-medium text-[#111827] mb-1"
+            className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1"
           >
             Reasoning Depth
           </label>
@@ -117,7 +117,7 @@ export const ModelConfigPanel: React.FC<ModelConfigPanelProps> = ({
                 thinkingLevel: e.target.value as ModelThinkingLevel,
               })
             }
-            className="w-full px-3 py-2 text-xs bg-white border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+            className="w-full px-3 py-2 text-xs bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
           >
             {activeOption.allowedThinkingLevels.map((lvl) => (
               <option key={lvl} value={lvl}>

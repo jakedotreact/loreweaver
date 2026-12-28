@@ -192,21 +192,21 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
     const openingTurn = project.turns[0];
     return (
       <div className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-neutral-200">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-neutral-200 dark:border-[#263042]">
           <div>
-            <p className="text-xs text-[#6B7280]">
+            <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">
               Import Ready <span aria-hidden="true">·</span>{' '}
               <span className="uppercase font-mono">{stats.format}</span>{' '}
               <span aria-hidden="true">·</span> {stats.sourceName}
             </p>
-            <h3 className="font-editorial text-xl font-semibold text-[#111827] mt-0.5">
+            <h3 className="font-editorial text-xl font-semibold text-[#111827] dark:text-[#F1F5F9] mt-0.5">
               Review Imported Manuscript
             </h3>
           </div>
           <button
             type="button"
             onClick={() => setPreview(null)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#374151] bg-white border border-neutral-300 hover:bg-neutral-50 rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#374151] dark:text-[#CBD5E1] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Choose Another Source
@@ -214,7 +214,7 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
         </div>
 
         {warnings.length > 0 && (
-          <div className="p-3.5 text-xs text-[#92400E] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg flex items-start gap-2.5">
+          <div className="p-3.5 text-xs text-[#92400E] dark:text-[#FCD34D] bg-[#FFFBEB] dark:bg-[#451A03]/45 border border-[#FDE68A] dark:border-[#78350F]/70 rounded-lg flex items-start gap-2.5">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
             <div className="space-y-1">
               {warnings.map((w, idx) => (
@@ -225,36 +225,36 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
         )}
 
         {/* Metrics Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 bg-[#F8FAFC] border border-neutral-200 rounded-xl p-4">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 bg-[#F8FAFC] dark:bg-[#161E2E] border border-neutral-200 dark:border-[#263042] rounded-xl p-4">
           <div>
-            <p className="font-mono text-lg font-semibold text-[#111827] tabular-nums">
+            <p className="font-mono text-lg font-semibold text-[#111827] dark:text-[#F1F5F9] tabular-nums">
               {stats.wordCount.toLocaleString()}
             </p>
-            <p className="text-xs text-[#6B7280]">Words</p>
+            <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">Words</p>
           </div>
           <div>
-            <p className="font-mono text-lg font-semibold text-[#111827] tabular-nums">
+            <p className="font-mono text-lg font-semibold text-[#111827] dark:text-[#F1F5F9] tabular-nums">
               {stats.chapterCount}
             </p>
-            <p className="text-xs text-[#6B7280]">Chapters</p>
+            <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">Chapters</p>
           </div>
           <div>
-            <p className="font-mono text-lg font-semibold text-[#111827] tabular-nums">
+            <p className="font-mono text-lg font-semibold text-[#111827] dark:text-[#F1F5F9] tabular-nums">
               {stats.sceneCount}
             </p>
-            <p className="text-xs text-[#6B7280]">Scenes</p>
+            <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">Scenes</p>
           </div>
           <div>
-            <p className="font-mono text-lg font-semibold text-[#111827] tabular-nums">
+            <p className="font-mono text-lg font-semibold text-[#111827] dark:text-[#F1F5F9] tabular-nums">
               {project.characters.length}
             </p>
-            <p className="text-xs text-[#6B7280]">Cast Profiles</p>
+            <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">Cast Profiles</p>
           </div>
           <div>
-            <p className="font-mono text-lg font-semibold text-[#111827] tabular-nums">
+            <p className="font-mono text-lg font-semibold text-[#111827] dark:text-[#F1F5F9] tabular-nums">
               {project.crossIndex.length}
             </p>
-            <p className="text-xs text-[#6B7280]">Cross-Index</p>
+            <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">Cross-Index</p>
           </div>
         </div>
 
@@ -263,7 +263,7 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
           <div>
             <label
               htmlFor="import-preview-title"
-              className="block text-xs font-medium text-[#111827] mb-1"
+              className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1"
             >
               Story Title
             </label>
@@ -272,13 +272,13 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
               type="text"
               value={project.title}
               onChange={(e) => updatePreviewProject({ title: e.target.value })}
-              className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+              className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
             />
           </div>
           <div>
             <label
               htmlFor="import-preview-universe"
-              className="block text-xs font-medium text-[#111827] mb-1"
+              className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1"
             >
               Universe / Fandom
             </label>
@@ -287,13 +287,13 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
               type="text"
               value={project.universe}
               onChange={(e) => updatePreviewProject({ universe: e.target.value })}
-              className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+              className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
             />
           </div>
           <div>
             <label
               htmlFor="import-preview-setting"
-              className="block text-xs font-medium text-[#111827] mb-1"
+              className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1"
             >
               Setting &amp; Era
             </label>
@@ -302,13 +302,13 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
               type="text"
               value={project.setting}
               onChange={(e) => updatePreviewProject({ setting: e.target.value })}
-              className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+              className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
             />
           </div>
           <div>
             <label
               htmlFor="import-preview-tone"
-              className="block text-xs font-medium text-[#111827] mb-1"
+              className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1"
             >
               Tone &amp; Genre
             </label>
@@ -317,18 +317,18 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
               type="text"
               value={project.tone}
               onChange={(e) => updatePreviewProject({ tone: e.target.value })}
-              className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+              className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
             />
           </div>
         </div>
 
         {/* Cast & Outline Preview */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="border border-neutral-200 rounded-xl p-4 space-y-2 bg-white">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+          <div className="border border-neutral-200 dark:border-[#263042] rounded-xl p-4 space-y-2 bg-white dark:bg-[#111827]">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] dark:text-[#CBD5E1]">
               Structure Preview ({project.chapters && project.chapters.length > 0 ? `${project.chapters.length} chapters` : `${project.turns.length} scenes`})
             </h4>
-            <ul className="space-y-1.5 text-xs text-[#374151] max-h-40 overflow-y-auto pr-1">
+            <ul className="space-y-1.5 text-xs text-[#374151] dark:text-[#CBD5E1] max-h-40 overflow-y-auto pr-1">
               {(project.chapters && project.chapters.length > 0
                 ? project.chapters.map((ch) => ({
                     key: ch.id,
@@ -345,12 +345,12 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
                 .map((row) => (
                   <li
                     key={row.key}
-                    className="flex items-center justify-between gap-2 py-1 border-b border-neutral-100 last:border-b-0"
+                    className="flex items-center justify-between gap-2 py-1 border-b border-neutral-100 dark:border-[#1E293B] last:border-b-0"
                   >
-                    <span className="truncate font-medium text-[#111827]">
+                    <span className="truncate font-medium text-[#111827] dark:text-[#F1F5F9]">
                       {row.label}
                     </span>
-                    <span className="font-mono text-[11px] text-[#6B7280] tabular-nums shrink-0">
+                    <span className="font-mono text-[11px] text-[#6B7280] dark:text-[#94A3B8] tabular-nums shrink-0">
                       {row.meta}
                     </span>
                   </li>
@@ -358,33 +358,33 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
             </ul>
           </div>
 
-          <div className="border border-neutral-200 rounded-xl p-4 space-y-2 bg-white">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+          <div className="border border-neutral-200 dark:border-[#263042] rounded-xl p-4 space-y-2 bg-white dark:bg-[#111827]">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] dark:text-[#CBD5E1]">
               Opening Prose &amp; Cast ({stats.aiEnriched ? 'AI-analyzed' : 'Structural'})
             </h4>
-            <p className="text-xs text-[#6B7280]">
+            <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">
               Cast:{' '}
-              <span className="text-[#111827] font-medium">
+              <span className="text-[#111827] dark:text-[#F1F5F9] font-medium">
                 {project.characters.map((c) => c.name).join(', ')}
               </span>
             </p>
             {openingTurn && (
-              <p className="text-xs text-[#374151] leading-relaxed line-clamp-5 border-t border-neutral-100 pt-2">
+              <p className="text-xs text-[#374151] dark:text-[#CBD5E1] leading-relaxed line-clamp-5 border-t border-neutral-100 dark:border-[#1E293B] pt-2">
                 {openingTurn.prose.slice(0, 2).join(' ')}
               </p>
             )}
           </div>
         </div>
 
-        <label className="flex items-start gap-2.5 p-3 border border-neutral-200 rounded-lg bg-[#F8FAFC] cursor-pointer">
+        <label className="flex items-start gap-2.5 p-3 border border-neutral-200 dark:border-[#263042] rounded-lg bg-[#F8FAFC] dark:bg-[#161E2E] cursor-pointer">
           <input
             type="checkbox"
             checked={project.isPrivate === true}
             onChange={(e) => updatePreviewProject({ isPrivate: e.target.checked })}
             className="mt-0.5 accent-[#1D4ED8]"
           />
-          <span className="text-xs text-[#374151]">
-            <span className="font-semibold text-[#111827] inline-flex items-center gap-1">
+          <span className="text-xs text-[#374151] dark:text-[#CBD5E1]">
+            <span className="font-semibold text-[#111827] dark:text-[#F1F5F9] inline-flex items-center gap-1">
               <Lock className="w-3 h-3" />
               Keep imported manuscript Private
             </span>
@@ -394,18 +394,18 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
           </span>
         </label>
 
-        <div className="pt-4 border-t border-neutral-200 flex items-center justify-end gap-3">
+        <div className="pt-4 border-t border-neutral-200 dark:border-[#263042] flex items-center justify-end gap-3">
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 text-sm font-medium text-[#4B5563] hover:text-[#111827] rounded-lg transition-colors whitespace-nowrap"
+            className="px-4 py-2 text-sm font-medium text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC] rounded-lg transition-colors whitespace-nowrap"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={() => onImportComplete(project)}
-            className="inline-flex items-center gap-2 px-5 py-2 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2 text-sm font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
           >
             <Check className="w-4 h-4" />
             Open Imported Story in Studio
@@ -420,7 +420,7 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
       {error && (
         <div
           role="alert"
-          className="p-3.5 text-sm text-[#991B1B] bg-[#FEF2F2] border border-[#FECACA] rounded-lg"
+          className="p-3.5 text-sm text-[#991B1B] dark:text-[#FCA5A5] bg-[#FEF2F2] dark:bg-[#450A0A]/45 border border-[#FECACA] dark:border-[#7F1D1D]/70 rounded-lg"
         >
           {error}
         </div>
@@ -431,7 +431,7 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
         <div
           role="tablist"
           aria-label="Import source type"
-          className="inline-flex items-center gap-1 p-1 bg-neutral-100 rounded-lg"
+          className="inline-flex items-center gap-1 p-1 bg-neutral-100 dark:bg-[#1E293B] rounded-lg"
         >
           <button
             type="button"
@@ -443,8 +443,8 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
             }}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               sourceTab === 'file'
-                ? 'bg-white text-[#111827] shadow-sm'
-                : 'text-[#6B7280] hover:text-[#111827]'
+                ? 'bg-white dark:bg-[#111827] text-[#111827] dark:text-[#F1F5F9] shadow-sm'
+                : 'text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC]'
             }`}
           >
             <Upload className="w-3.5 h-3.5" />
@@ -460,8 +460,8 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
             }}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               sourceTab === 'url'
-                ? 'bg-white text-[#111827] shadow-sm'
-                : 'text-[#6B7280] hover:text-[#111827]'
+                ? 'bg-white dark:bg-[#111827] text-[#111827] dark:text-[#F1F5F9] shadow-sm'
+                : 'text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC]'
             }`}
           >
             <Globe className="w-3.5 h-3.5" />
@@ -480,8 +480,8 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
           onDrop={handleDrop}
           className={`border-2 border-dashed rounded-xl p-6 text-center transition-colors ${
             isDragging
-              ? 'border-[#1D4ED8] bg-[#EFF6FF]/60'
-              : 'border-neutral-300 bg-[#F8FAFC] hover:border-neutral-400'
+              ? 'border-[#1D4ED8] dark:border-[#60A5FA] bg-[#EFF6FF]/60 dark:bg-[#172554]/40'
+              : 'border-neutral-300 dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#161E2E] hover:border-neutral-400 dark:hover:border-[#64748B]'
           }`}
         >
           <input
@@ -495,14 +495,14 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
 
           {selectedFile ? (
             <div className="space-y-3">
-              <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#EFF6FF] text-[#1D4ED8]">
+              <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#EFF6FF] dark:bg-[#172554]/55 text-[#1D4ED8] dark:text-[#60A5FA]">
                 <FileText className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#111827]">
+                <p className="text-sm font-semibold text-[#111827] dark:text-[#F1F5F9]">
                   {selectedFile.name}
                 </p>
-                <p className="text-xs font-mono text-[#6B7280] tabular-nums mt-0.5">
+                <p className="text-xs font-mono text-[#6B7280] dark:text-[#94A3B8] tabular-nums mt-0.5">
                   {formatBytes(selectedFile.size)}
                 </p>
               </div>
@@ -510,7 +510,7 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-3 py-1.5 text-xs font-medium text-[#1D4ED8] bg-white border border-[#BFDBFE] hover:bg-[#EFF6FF] rounded-lg whitespace-nowrap cursor-pointer"
+                  className="px-3 py-1.5 text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] bg-white dark:bg-[#111827] border border-[#BFDBFE] dark:border-[#1E40AF]/70 hover:bg-[#EFF6FF] dark:hover:bg-[#172554]/60 rounded-lg whitespace-nowrap cursor-pointer"
                 >
                   Replace File
                 </button>
@@ -520,7 +520,7 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
                     setSelectedFile(null);
                     if (fileInputRef.current) fileInputRef.current.value = '';
                   }}
-                  className="px-3 py-1.5 text-xs font-medium text-[#4B5563] hover:text-[#111827] rounded-lg whitespace-nowrap cursor-pointer"
+                  className="px-3 py-1.5 text-xs font-medium text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC] rounded-lg whitespace-nowrap cursor-pointer"
                 >
                   Clear
                 </button>
@@ -528,24 +528,24 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
             </div>
           ) : (
             <div className="space-y-3">
-              <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white border border-neutral-200 text-[#4B5563]">
+              <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] text-[#4B5563] dark:text-[#CBD5E1]">
                 <Upload className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm font-medium text-[#111827]">
+                <p className="text-sm font-medium text-[#111827] dark:text-[#F1F5F9]">
                   Drop a manuscript file here, or{' '}
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="text-[#1D4ED8] hover:underline font-semibold cursor-pointer"
+                    className="text-[#1D4ED8] dark:text-[#60A5FA] hover:underline font-semibold cursor-pointer"
                   >
                     browse your device
                   </button>
                 </p>
-                <p className="text-xs text-[#6B7280] mt-1">
+                <p className="text-xs text-[#6B7280] dark:text-[#94A3B8] mt-1">
                   Supports Plain Text (.txt) · Markdown (.md) · Microsoft Word (.docx) · OpenDocument (.odt) up to 10 MB
                 </p>
-                <p className="text-[11px] font-mono text-[#6B7280] mt-1">
+                <p className="text-[11px] font-mono text-[#6B7280] dark:text-[#94A3B8] mt-1">
                   .txt &amp; .md headings: # Story Title · ## Chapter Title · ### Scene Title
                 </p>
               </div>
@@ -553,10 +553,10 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
           )}
         </div>
       ) : (
-        <div className="space-y-2 bg-[#F8FAFC] border border-neutral-200 rounded-xl p-5">
+        <div className="space-y-2 bg-[#F8FAFC] dark:bg-[#161E2E] border border-neutral-200 dark:border-[#263042] rounded-xl p-5">
           <label
             htmlFor="story-import-url"
-            className="block text-sm font-medium text-[#111827]"
+            className="block text-sm font-medium text-[#111827] dark:text-[#F1F5F9]"
           >
             Story Web Page or Document URL
           </label>
@@ -566,9 +566,9 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
             value={importUrl}
             onChange={(e) => setImportUrl(e.target.value)}
             placeholder="https://example.com/stories/chapter-one or direct .txt / .md / .docx / .odt link"
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+            className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
           />
-          <p className="text-xs text-[#6B7280] leading-relaxed">
+          <p className="text-xs text-[#6B7280] dark:text-[#94A3B8] leading-relaxed">
             Extracts chapters, scenes, paragraphs, and metadata from HTML story pages (including AO3 work pages) or direct `.txt`, `.md`, `.docx`, and `.odt` links.
           </p>
         </div>
@@ -579,7 +579,7 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
         <div>
           <label
             htmlFor="import-title-override"
-            className="block text-xs font-medium text-[#111827] mb-1"
+            className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1"
           >
             Title Override (Optional)
           </label>
@@ -589,13 +589,13 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
             value={titleOverride}
             onChange={(e) => setTitleOverride(e.target.value)}
             placeholder="Auto-detected from document if blank"
-            className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+            className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
           />
         </div>
         <div>
           <label
             htmlFor="import-universe-override"
-            className="block text-xs font-medium text-[#111827] mb-1"
+            className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9] mb-1"
           >
             Universe / Fandom (Optional)
           </label>
@@ -605,23 +605,23 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
             value={universeOverride}
             onChange={(e) => setUniverseOverride(e.target.value)}
             placeholder="e.g., Original Fiction, Harry Potter, Dune"
-            className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+            className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
           />
         </div>
       </div>
 
       {/* Options */}
       <div className="space-y-2.5">
-        <label className="flex items-start gap-2.5 p-3 border border-neutral-200 rounded-lg bg-[#F8FAFC] cursor-pointer">
+        <label className="flex items-start gap-2.5 p-3 border border-neutral-200 dark:border-[#263042] rounded-lg bg-[#F8FAFC] dark:bg-[#161E2E] cursor-pointer">
           <input
             type="checkbox"
             checked={enrichWithAi}
             onChange={(e) => setEnrichWithAi(e.target.checked)}
             className="mt-0.5 accent-[#1D4ED8]"
           />
-          <span className="text-xs text-[#374151]">
-            <span className="font-semibold text-[#111827] inline-flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-[#1D4ED8]" />
+          <span className="text-xs text-[#374151] dark:text-[#CBD5E1]">
+            <span className="font-semibold text-[#111827] dark:text-[#F1F5F9] inline-flex items-center gap-1">
+              <Sparkles className="w-3 h-3 text-[#1D4ED8] dark:text-[#60A5FA]" />
               Deduce Cast, Cross-Index &amp; AO3 Tags with AI
             </span>
             <span className="block mt-0.5">
@@ -630,15 +630,15 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
           </span>
         </label>
 
-        <label className="flex items-start gap-2.5 p-3 border border-neutral-200 rounded-lg bg-[#F8FAFC] cursor-pointer">
+        <label className="flex items-start gap-2.5 p-3 border border-neutral-200 dark:border-[#263042] rounded-lg bg-[#F8FAFC] dark:bg-[#161E2E] cursor-pointer">
           <input
             type="checkbox"
             checked={isPrivate}
             onChange={(e) => setIsPrivate(e.target.checked)}
             className="mt-0.5 accent-[#1D4ED8]"
           />
-          <span className="text-xs text-[#374151]">
-            <span className="font-semibold text-[#111827] inline-flex items-center gap-1">
+          <span className="text-xs text-[#374151] dark:text-[#CBD5E1]">
+            <span className="font-semibold text-[#111827] dark:text-[#F1F5F9] inline-flex items-center gap-1">
               <Lock className="w-3 h-3" />
               Keep imported story Private
             </span>
@@ -649,19 +649,19 @@ export const ImportStoryPanel: React.FC<ImportStoryPanelProps> = ({
         </label>
       </div>
 
-      <div className="pt-4 border-t border-neutral-200 flex items-center justify-end gap-3">
+      <div className="pt-4 border-t border-neutral-200 dark:border-[#263042] flex items-center justify-end gap-3">
         <button
           type="button"
           onClick={onCancel}
           disabled={isParsing}
-          className="px-4 py-2 text-sm font-medium text-[#4B5563] hover:text-[#111827] rounded-lg transition-colors whitespace-nowrap"
+          className="px-4 py-2 text-sm font-medium text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC] rounded-lg transition-colors whitespace-nowrap"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={isParsing}
-          className="inline-flex items-center gap-2 px-5 py-2 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-2 text-sm font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
         >
           {isParsing ? (
             <>

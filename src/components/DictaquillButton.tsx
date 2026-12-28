@@ -220,7 +220,7 @@ export const DictaquillButton: React.FC<DictaquillButtonProps> = ({
               onClick={handleStartRecording}
               aria-label="Start Dictaquill speech-to-text recording"
               title="Dictaquill: speak to dictate text"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[#1D4ED8] bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] disabled:opacity-50 rounded-md transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] bg-[#EFF6FF] dark:bg-[#172554]/55 hover:bg-[#DBEAFE] dark:hover:bg-[#1E3A8A]/60 border border-[#BFDBFE] dark:border-[#1E40AF]/70 disabled:opacity-50 rounded-md transition-colors whitespace-nowrap shrink-0"
             >
               <Feather className="w-3.5 h-3.5" />
               <Mic className="w-3 h-3" />
@@ -239,7 +239,7 @@ export const DictaquillButton: React.FC<DictaquillButtonProps> = ({
               onClick={() => fileInputRef.current?.click()}
               aria-label="Transcribe audio file with Dictaquill"
               title="Upload an audio clip to transcribe"
-              className="p-1 text-[#6B7280] hover:text-[#1D4ED8] hover:bg-[#F8FAFC] border border-neutral-200 hover:border-[#BFDBFE] disabled:opacity-50 rounded-md transition-colors shrink-0"
+              className="p-1 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B] border border-neutral-200 dark:border-[#263042] hover:border-[#BFDBFE] dark:hover:border-[#3B82F6]/70 disabled:opacity-50 rounded-md transition-colors shrink-0"
             >
               <Upload className="w-3.5 h-3.5" />
             </button>
@@ -248,7 +248,7 @@ export const DictaquillButton: React.FC<DictaquillButtonProps> = ({
 
         {status === 'recording' && (
           <div className="inline-flex items-center gap-1.5">
-            <span className="text-xs font-mono tabular-nums text-[#B91C1C] font-medium px-1.5">
+            <span className="text-xs font-mono tabular-nums text-[#B91C1C] dark:text-[#FCA5A5] font-medium px-1.5">
               Recording {formatDuration(elapsedSec)}
             </span>
             <button
@@ -265,7 +265,7 @@ export const DictaquillButton: React.FC<DictaquillButtonProps> = ({
               onClick={handleCancelRecording}
               aria-label="Cancel recording"
               title="Discard recording"
-              className="p-1 text-[#6B7280] hover:text-[#111827] border border-neutral-200 hover:bg-neutral-50 rounded-md transition-colors shrink-0"
+              className="p-1 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] border border-neutral-200 dark:border-[#263042] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-md transition-colors shrink-0"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -273,7 +273,7 @@ export const DictaquillButton: React.FC<DictaquillButtonProps> = ({
         )}
 
         {status === 'transcribing' && (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] rounded-md whitespace-nowrap shrink-0">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] bg-[#EFF6FF] dark:bg-[#172554]/55 border border-[#BFDBFE] dark:border-[#1E40AF]/70 rounded-md whitespace-nowrap shrink-0">
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
             Transcribing...
           </span>
@@ -281,7 +281,7 @@ export const DictaquillButton: React.FC<DictaquillButtonProps> = ({
       </div>
 
       {error && (
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] px-2.5 py-1.5 rounded-md">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#B91C1C] dark:text-[#FCA5A5] bg-[#FEF2F2] dark:bg-[#450A0A]/45 border border-[#FECACA] dark:border-[#7F1D1D]/70 px-2.5 py-1.5 rounded-md">
           <span>{error}</span>
           {canRetry && lastAudioRef.current && (
             <button
@@ -307,7 +307,7 @@ export const DictaquillButton: React.FC<DictaquillButtonProps> = ({
               lastAudioRef.current = null;
             }}
             aria-label="Dismiss dictation error"
-            className="text-[#991B1B] hover:text-[#7F1D1D]"
+            className="text-[#991B1B] dark:text-[#FCA5A5] hover:text-[#7F1D1D] dark:hover:text-[#FEE2E2]"
           >
             <X className="w-3 h-3" />
           </button>

@@ -192,7 +192,7 @@ export const CollaborationModal: React.FC<CollaborationModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 sm:p-6 overflow-hidden overscroll-contain"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 dark:bg-black/70 p-4 sm:p-6 overflow-hidden overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby="collab-work-heading"
@@ -200,12 +200,12 @@ export const CollaborationModal: React.FC<CollaborationModalProps> = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-xl bg-white border border-neutral-200 rounded-xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
-        <div className="px-6 py-4 border-b border-neutral-200 flex items-start justify-between gap-4 shrink-0">
+      <div className="w-full max-w-xl bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+        <div className="px-6 py-4 border-b border-neutral-200 dark:border-[#263042] flex items-start justify-between gap-4 shrink-0">
           <div className="flex items-start gap-3 min-w-0">
-            <Users className="w-5 h-5 text-[#1D4ED8] shrink-0 mt-1" />
+            <Users className="w-5 h-5 text-[#1D4ED8] dark:text-[#60A5FA] shrink-0 mt-1" />
             <div className="min-w-0">
-              <p className="text-xs text-[#6B7280]">
+              <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">
                 Collaborate Live <span aria-hidden="true">·</span> {story.universe}{' '}
                 <span aria-hidden="true">·</span>{' '}
                 <span className="font-mono tabular-nums">
@@ -214,7 +214,7 @@ export const CollaborationModal: React.FC<CollaborationModalProps> = ({
               </p>
               <h2
                 id="collab-work-heading"
-                className="font-editorial text-xl font-semibold text-[#111827] mt-0.5 truncate"
+                className="font-editorial text-xl font-semibold text-[#111827] dark:text-[#F1F5F9] mt-0.5 truncate"
               >
                 {story.title}
               </h2>
@@ -224,7 +224,7 @@ export const CollaborationModal: React.FC<CollaborationModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close collaboration dialog"
-            className="p-2 text-[#6B7280] hover:text-[#111827] hover:bg-neutral-100 rounded-lg transition-colors shrink-0"
+            className="p-2 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] hover:bg-neutral-100 dark:hover:bg-[#263042] rounded-lg transition-colors shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -234,31 +234,31 @@ export const CollaborationModal: React.FC<CollaborationModalProps> = ({
           {(error || authError || syncError) && (
             <div
               role="alert"
-              className="px-4 py-3 bg-[#FEF2F2] border border-[#FECACA] rounded-lg flex items-start gap-2.5 text-xs text-[#991B1B]"
+              className="px-4 py-3 bg-[#FEF2F2] dark:bg-[#450A0A]/45 border border-[#FECACA] dark:border-[#7F1D1D]/70 rounded-lg flex items-start gap-2.5 text-xs text-[#991B1B] dark:text-[#FCA5A5]"
             >
-              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#DC2626]" />
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#DC2626] dark:text-[#F87171]" />
               <span className="break-words">{error || authError || syncError}</span>
             </div>
           )}
 
           {notice && (
-            <div className="px-4 py-2.5 bg-[#F0FDF4] border border-[#BBF7D0] rounded-lg flex items-center gap-2 text-xs text-[#15803D]">
+            <div className="px-4 py-2.5 bg-[#F0FDF4] dark:bg-[#052E16]/45 border border-[#BBF7D0] dark:border-[#14532D]/70 rounded-lg flex items-center gap-2 text-xs text-[#15803D] dark:text-[#4ADE80]">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{notice}</span>
             </div>
           )}
 
           {!firebaseConfigured ? (
-            <div className="border border-neutral-200 rounded-xl p-5 bg-[#F8FAFC] space-y-3">
+            <div className="border border-neutral-200 dark:border-[#263042] rounded-xl p-5 bg-[#F8FAFC] dark:bg-[#161E2E] space-y-3">
               <div className="flex items-start gap-3">
-                <Cloud className="w-5 h-5 text-[#1D4ED8] shrink-0 mt-0.5" />
+                <Cloud className="w-5 h-5 text-[#1D4ED8] dark:text-[#60A5FA] shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="text-sm font-semibold text-[#111827]">
+                  <h3 className="text-sm font-semibold text-[#111827] dark:text-[#F1F5F9]">
                     Configure a rotated Firebase API key to enable live cloud links
                   </h3>
-                  <p className="text-xs text-[#4B5563] mt-1 leading-relaxed">
+                  <p className="text-xs text-[#4B5563] dark:text-[#CBD5E1] mt-1 leading-relaxed">
                     The previous client key was scrubbed from configuration files for security. Add your referrer-restricted{' '}
-                    <code className="font-mono text-[11px] bg-white px-1 py-0.5 border border-neutral-200 rounded">
+                    <code className="font-mono text-[11px] bg-white dark:bg-[#111827] px-1 py-0.5 border border-neutral-200 dark:border-[#263042] rounded">
                       VITE_FIREBASE_API_KEY
                     </code>{' '}
                     in <code className="font-mono text-[11px]">.env.local</code> to activate live Firestore collaboration and link sharing.
@@ -267,14 +267,14 @@ export const CollaborationModal: React.FC<CollaborationModalProps> = ({
               </div>
             </div>
           ) : !user ? (
-            <div className="border border-neutral-200 rounded-xl p-5 bg-[#F8FAFC] space-y-4">
+            <div className="border border-neutral-200 dark:border-[#263042] rounded-xl p-5 bg-[#F8FAFC] dark:bg-[#161E2E] space-y-4">
               <div className="flex items-start gap-3">
-                <Users className="w-5 h-5 text-[#1D4ED8] shrink-0 mt-0.5" />
+                <Users className="w-5 h-5 text-[#1D4ED8] dark:text-[#60A5FA] shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="text-sm font-semibold text-[#111827]">
+                  <h3 className="text-sm font-semibold text-[#111827] dark:text-[#F1F5F9]">
                     Sign in to create a live collaboration link
                   </h3>
-                  <p className="text-xs text-[#4B5563] mt-1 leading-relaxed">
+                  <p className="text-xs text-[#4B5563] dark:text-[#CBD5E1] mt-1 leading-relaxed">
                     Collaboration links invite signed-in co-authors to write scenes, edit characters, organize chapters, and audit continuity together in real time via Firestore and WebSockets.
                   </p>
                 </div>
@@ -286,16 +286,16 @@ export const CollaborationModal: React.FC<CollaborationModalProps> = ({
                     onClose();
                     onOpenShareStory(story);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#111827] bg-white border border-neutral-300 hover:bg-neutral-50 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-lg transition-colors whitespace-nowrap"
                 >
-                  <Share2 className="w-3.5 h-3.5 text-[#4B5563]" />
+                  <Share2 className="w-3.5 h-3.5 text-[#4B5563] dark:text-[#CBD5E1]" />
                   Open Read-Only Share
                 </button>
                 <button
                   type="button"
                   disabled={isSigningIn}
                   onClick={() => void signInWithGoogle()}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
                 >
                   {isSigningIn ? (
                     <>
@@ -312,8 +312,8 @@ export const CollaborationModal: React.FC<CollaborationModalProps> = ({
               </div>
             </div>
           ) : isLookingUp ? (
-            <div className="py-6 flex items-center justify-center gap-2 text-xs text-[#6B7280]">
-              <Loader2 className="w-4 h-4 animate-spin text-[#1D4ED8]" />
+            <div className="py-6 flex items-center justify-center gap-2 text-xs text-[#6B7280] dark:text-[#94A3B8]">
+              <Loader2 className="w-4 h-4 animate-spin text-[#1D4ED8] dark:text-[#60A5FA]" />
               Checking Firestore for an active collaboration room...
             </div>
           ) : session || activeCollabId ? (
@@ -321,7 +321,7 @@ export const CollaborationModal: React.FC<CollaborationModalProps> = ({
               <div className="space-y-2">
                 <label
                   htmlFor="collab-link-url"
-                  className="block text-xs font-medium text-[#111827]"
+                  className="block text-xs font-medium text-[#111827] dark:text-[#F1F5F9]"
                 >
                   Live Collaboration Link (Co-Authoring Room)
                 </label>
@@ -332,12 +332,12 @@ export const CollaborationModal: React.FC<CollaborationModalProps> = ({
                     readOnly
                     value={collabUrl}
                     onFocus={(e) => e.target.select()}
-                    className="flex-1 min-w-0 px-3 py-2 text-xs font-mono text-[#111827] bg-[#F8FAFC] border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                    className="flex-1 min-w-0 px-3 py-2 text-xs font-mono text-[#111827] dark:text-[#F1F5F9] bg-[#F8FAFC] dark:bg-[#161E2E] border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                   />
                   <button
                     type="button"
                     onClick={handleCopyCollab}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] rounded-lg transition-colors whitespace-nowrap shrink-0"
                   >
                     {copiedCollab ? (
                       <>
@@ -352,16 +352,16 @@ export const CollaborationModal: React.FC<CollaborationModalProps> = ({
                     )}
                   </button>
                 </div>
-                <p className="text-[11px] text-[#6B7280]">
+                <p className="text-[11px] text-[#6B7280] dark:text-[#94A3B8]">
                   Signed-in co-authors with this link can edit scenes, cast, and chapters together live. Last edited by{' '}
-                  <span className="font-medium text-[#111827]">
+                  <span className="font-medium text-[#111827] dark:text-[#F1F5F9]">
                     {session?.lastEditedByName || user.displayName || 'You'}
                   </span>
                   .
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-neutral-100">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-neutral-100 dark:border-[#1E293B]">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
@@ -371,16 +371,16 @@ export const CollaborationModal: React.FC<CollaborationModalProps> = ({
                         onClose();
                       }
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111827] bg-white border border-neutral-300 hover:bg-neutral-50 rounded-lg transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-lg transition-colors whitespace-nowrap"
                   >
-                    <Users className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                    <Users className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
                     Enter Live Room
                   </button>
                   <button
                     type="button"
                     disabled={isPublishing || isRevoking}
                     onClick={handlePublishCollab}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] hover:bg-[#DBEAFE] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] bg-[#EFF6FF] dark:bg-[#172554]/55 border border-[#BFDBFE] dark:border-[#1E40AF]/70 hover:bg-[#DBEAFE] dark:hover:bg-[#1E3A8A]/60 disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
                   >
                     {isPublishing ? (
                       <>
@@ -400,7 +400,7 @@ export const CollaborationModal: React.FC<CollaborationModalProps> = ({
                   type="button"
                   disabled={isRevoking || isPublishing}
                   onClick={handleRevoke}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#B91C1C] hover:bg-[#FEF2F2] border border-[#FECACA] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5] hover:bg-[#FEF2F2] dark:hover:bg-[#450A0A]/60 border border-[#FECACA] dark:border-[#7F1D1D]/70 disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
                 >
                   {isRevoking ? (
                     <>
@@ -418,28 +418,28 @@ export const CollaborationModal: React.FC<CollaborationModalProps> = ({
             </div>
           ) : (
             <div className="space-y-4">
-              <p className="text-sm text-[#4B5563] leading-relaxed">
+              <p className="text-sm text-[#4B5563] dark:text-[#CBD5E1] leading-relaxed">
                 Create an invite-only collaboration room for{' '}
-                <strong className="font-semibold text-[#111827]">{story.title}</strong>.
+                <strong className="font-semibold text-[#111827] dark:text-[#F1F5F9]">{story.title}</strong>.
                 Co-authors who open the link and sign in can steer scenes, update the Cross-Index, and organize chapters with you in real time.
               </p>
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-neutral-100">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-neutral-100 dark:border-[#1E293B]">
                 <button
                   type="button"
                   onClick={() => {
                     onClose();
                     onOpenShareStory(story);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#111827] bg-white border border-neutral-300 hover:bg-neutral-50 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-lg transition-colors whitespace-nowrap"
                 >
-                  <Share2 className="w-3.5 h-3.5 text-[#4B5563]" />
+                  <Share2 className="w-3.5 h-3.5 text-[#4B5563] dark:text-[#CBD5E1]" />
                   Share Read-Only Instead
                 </button>
                 <button
                   type="button"
                   disabled={isPublishing}
                   onClick={handlePublishCollab}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
                 >
                   {isPublishing ? (
                     <>
@@ -458,12 +458,12 @@ export const CollaborationModal: React.FC<CollaborationModalProps> = ({
           )}
 
           {/* Companion Read-Only Share Link Summary */}
-          <div className="pt-4 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-2">
+          <div className="pt-4 border-t border-neutral-200 dark:border-[#263042] flex flex-wrap items-center justify-between gap-2">
             <div className="min-w-0">
-              <p className="text-xs font-medium text-[#111827]">
+              <p className="text-xs font-medium text-[#111827] dark:text-[#F1F5F9]">
                 Read-Only Share Link
               </p>
-              <p className="text-[11px] text-[#6B7280] truncate">
+              <p className="text-[11px] text-[#6B7280] dark:text-[#94A3B8] truncate">
                 {shareUrl || 'Publish a read-only reader snapshot link separately.'}
               </p>
             </div>
@@ -472,16 +472,16 @@ export const CollaborationModal: React.FC<CollaborationModalProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyShare}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[#111827] bg-white border border-neutral-300 hover:bg-neutral-50 rounded-lg whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-lg whitespace-nowrap"
                 >
                   {copiedShare ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-[#15803D]" />
+                      <Check className="w-3.5 h-3.5 text-[#15803D] dark:text-[#4ADE80]" />
                       Copied Share
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5 text-[#4B5563]" />
+                      <Copy className="w-3.5 h-3.5 text-[#4B5563] dark:text-[#CBD5E1]" />
                       Copy Share Link
                     </>
                   )}
@@ -493,7 +493,7 @@ export const CollaborationModal: React.FC<CollaborationModalProps> = ({
                   onClose();
                   onOpenShareStory(story);
                 }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[#1D4ED8] hover:underline whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:underline whitespace-nowrap"
               >
                 <Share2 className="w-3.5 h-3.5" />
                 {shareUrl ? 'Manage Share Link' : 'Publish Share Link'}

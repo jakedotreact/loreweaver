@@ -109,22 +109,22 @@ export const HtmlExportModal: React.FC<HtmlExportModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 sm:p-6 overflow-hidden overscroll-contain"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 dark:bg-black/70 p-4 sm:p-6 overflow-hidden overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby="html-export-heading"
     >
-      <div className="w-full max-w-5xl bg-white border border-neutral-200 rounded-xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div className="w-full max-w-5xl bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-neutral-200 flex items-center justify-between gap-4 shrink-0">
+        <div className="px-6 py-4 border-b border-neutral-200 dark:border-[#263042] flex items-center justify-between gap-4 shrink-0">
           <div>
             <h2
               id="html-export-heading"
-              className="font-editorial text-xl font-semibold text-[#111827]"
+              className="font-editorial text-xl font-semibold text-[#111827] dark:text-[#F1F5F9]"
             >
               Export Manuscript
             </h2>
-            <p className="text-xs text-[#6B7280] mt-0.5">
+            <p className="text-xs text-[#6B7280] dark:text-[#94A3B8] mt-0.5">
               Preview your manuscript with merged chapters and prompts, then download as PDF or HTML.
             </p>
           </div>
@@ -132,7 +132,7 @@ export const HtmlExportModal: React.FC<HtmlExportModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close HTML export modal"
-            className="p-2 text-[#6B7280] hover:text-[#111827] hover:bg-neutral-100 rounded-lg"
+            className="p-2 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] hover:bg-neutral-100 dark:hover:bg-[#263042] rounded-lg"
           >
             <X className="w-5 h-5" />
           </button>
@@ -141,11 +141,11 @@ export const HtmlExportModal: React.FC<HtmlExportModalProps> = ({
         {/* Body */}
         <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] flex-1 min-h-0 overflow-y-auto overscroll-contain lg:overflow-hidden">
           {/* Options Sidebar */}
-          <div className="p-5 border-b lg:border-b-0 lg:border-r border-neutral-200 space-y-5 lg:overflow-y-auto overscroll-contain bg-neutral-50/50">
+          <div className="p-5 border-b lg:border-b-0 lg:border-r border-neutral-200 dark:border-[#263042] space-y-5 lg:overflow-y-auto overscroll-contain bg-neutral-50/50 dark:bg-[#161E2E]/60">
             <div>
               <label
                 htmlFor="export-scope-select"
-                className="block text-xs font-semibold text-[#111827] mb-1.5"
+                className="block text-xs font-semibold text-[#111827] dark:text-[#F1F5F9] mb-1.5"
               >
                 Export Scope
               </label>
@@ -153,7 +153,7 @@ export const HtmlExportModal: React.FC<HtmlExportModalProps> = ({
                 id="export-scope-select"
                 value={selectedChapterId}
                 onChange={(e) => setSelectedChapterId(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                className="w-full px-3 py-2 text-sm bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
               >
                 <option value="">Entire Manuscript ({project.turns.length} blurbs)</option>
                 {chapters.map((ch) => (
@@ -164,72 +164,72 @@ export const HtmlExportModal: React.FC<HtmlExportModalProps> = ({
               </select>
             </div>
 
-            <div className="space-y-3 pt-2 border-t border-neutral-200">
-              <p className="text-xs font-semibold text-[#111827]">Included Sections</p>
+            <div className="space-y-3 pt-2 border-t border-neutral-200 dark:border-[#263042]">
+              <p className="text-xs font-semibold text-[#111827] dark:text-[#F1F5F9]">Included Sections</p>
 
-              <label className="flex items-start gap-2.5 text-sm text-[#374151] cursor-pointer">
+              <label className="flex items-start gap-2.5 text-sm text-[#374151] dark:text-[#CBD5E1] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={includePrompts}
                   onChange={(e) => setIncludePrompts(e.target.checked)}
-                  className="mt-1 rounded border-neutral-300 text-[#1D4ED8] focus:ring-[#1D4ED8]"
+                  className="mt-1 rounded border-neutral-300 dark:border-[#334155] text-[#1D4ED8] dark:text-[#60A5FA] focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                 />
                 <span>
-                  <span className="font-medium text-[#111827] block">
+                  <span className="font-medium text-[#111827] dark:text-[#F1F5F9] block">
                     User Prompts &amp; Premise
                   </span>
-                  <span className="text-xs text-[#6B7280]">
+                  <span className="text-xs text-[#6B7280] dark:text-[#94A3B8]">
                     Includes the initial premise and every scene action or custom prompt.
                   </span>
                 </span>
               </label>
 
-              <label className="flex items-start gap-2.5 text-sm text-[#374151] cursor-pointer">
+              <label className="flex items-start gap-2.5 text-sm text-[#374151] dark:text-[#CBD5E1] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={includeChoices}
                   onChange={(e) => setIncludeChoices(e.target.checked)}
-                  className="mt-1 rounded border-neutral-300 text-[#1D4ED8] focus:ring-[#1D4ED8]"
+                  className="mt-1 rounded border-neutral-300 dark:border-[#334155] text-[#1D4ED8] dark:text-[#60A5FA] focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                 />
                 <span>
-                  <span className="font-medium text-[#111827] block">
+                  <span className="font-medium text-[#111827] dark:text-[#F1F5F9] block">
                     Branching Choices Offered
                   </span>
-                  <span className="text-xs text-[#6B7280]">
+                  <span className="text-xs text-[#6B7280] dark:text-[#94A3B8]">
                     Lists options presented after each blurb and marks the chosen path.
                   </span>
                 </span>
               </label>
 
-              <label className="flex items-start gap-2.5 text-sm text-[#374151] cursor-pointer">
+              <label className="flex items-start gap-2.5 text-sm text-[#374151] dark:text-[#CBD5E1] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={includeContinuityNotes}
                   onChange={(e) => setIncludeContinuityNotes(e.target.checked)}
-                  className="mt-1 rounded border-neutral-300 text-[#1D4ED8] focus:ring-[#1D4ED8]"
+                  className="mt-1 rounded border-neutral-300 dark:border-[#334155] text-[#1D4ED8] dark:text-[#60A5FA] focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                 />
                 <span>
-                  <span className="font-medium text-[#111827] block">
+                  <span className="font-medium text-[#111827] dark:text-[#F1F5F9] block">
                     Continuity Verification Notes
                   </span>
-                  <span className="text-xs text-[#6B7280]">
+                  <span className="text-xs text-[#6B7280] dark:text-[#94A3B8]">
                     Logs Cross-Index checks recorded per scene.
                   </span>
                 </span>
               </label>
 
-              <label className="flex items-start gap-2.5 text-sm text-[#374151] cursor-pointer">
+              <label className="flex items-start gap-2.5 text-sm text-[#374151] dark:text-[#CBD5E1] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={includeCastAndLore}
                   onChange={(e) => setIncludeCastAndLore(e.target.checked)}
-                  className="mt-1 rounded border-neutral-300 text-[#1D4ED8] focus:ring-[#1D4ED8]"
+                  className="mt-1 rounded border-neutral-300 dark:border-[#334155] text-[#1D4ED8] dark:text-[#60A5FA] focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
                 />
                 <span>
-                  <span className="font-medium text-[#111827] block">
+                  <span className="font-medium text-[#111827] dark:text-[#F1F5F9] block">
                     Cast &amp; Cross-Index Appendix
                   </span>
-                  <span className="text-xs text-[#6B7280]">
+                  <span className="text-xs text-[#6B7280] dark:text-[#94A3B8]">
                     Appends full character profiles and lore rules at the end.
                   </span>
                 </span>
@@ -238,16 +238,16 @@ export const HtmlExportModal: React.FC<HtmlExportModalProps> = ({
           </div>
 
           {/* Preview Pane */}
-          <div className="flex flex-col min-h-[340px] lg:min-h-0 overflow-hidden bg-white">
-            <div className="px-5 py-2.5 border-b border-neutral-200 flex items-center justify-between gap-4 shrink-0">
-              <div className="inline-flex items-center gap-1 p-1 bg-neutral-100 rounded-lg">
+          <div className="flex flex-col min-h-[340px] lg:min-h-0 overflow-hidden bg-white dark:bg-[#111827]">
+            <div className="px-5 py-2.5 border-b border-neutral-200 dark:border-[#263042] flex items-center justify-between gap-4 shrink-0">
+              <div className="inline-flex items-center gap-1 p-1 bg-neutral-100 dark:bg-[#1E293B] rounded-lg">
                 <button
                   type="button"
                   onClick={() => setPreviewMode('rendered')}
                   className={`px-3 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                     previewMode === 'rendered'
-                      ? 'bg-white text-[#111827] shadow-sm'
-                      : 'text-[#6B7280] hover:text-[#111827]'
+                      ? 'bg-white dark:bg-[#111827] text-[#111827] dark:text-[#F1F5F9] shadow-sm'
+                      : 'text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC]'
                   }`}
                 >
                   Document Preview
@@ -257,14 +257,14 @@ export const HtmlExportModal: React.FC<HtmlExportModalProps> = ({
                   onClick={() => setPreviewMode('source')}
                   className={`px-3 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                     previewMode === 'source'
-                      ? 'bg-white text-[#111827] shadow-sm'
-                      : 'text-[#6B7280] hover:text-[#111827]'
+                      ? 'bg-white dark:bg-[#111827] text-[#111827] dark:text-[#F1F5F9] shadow-sm'
+                      : 'text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC]'
                   }`}
                 >
                   HTML Source
                 </button>
               </div>
-              <span className="text-xs font-mono tabular-nums text-[#6B7280]">
+              <span className="text-xs font-mono tabular-nums text-[#6B7280] dark:text-[#94A3B8]">
                 {(htmlOutput.length / 1024).toFixed(1)} KB
               </span>
             </div>
@@ -274,10 +274,10 @@ export const HtmlExportModal: React.FC<HtmlExportModalProps> = ({
                 title="HTML Export Preview"
                 srcDoc={htmlOutput}
                 sandbox="allow-same-origin"
-                className="w-full flex-1 min-h-[300px] lg:min-h-0 border-0 bg-[#F8F9FA]"
+                className="w-full flex-1 min-h-[300px] lg:min-h-0 border-0 bg-[#F8F9FA] dark:bg-[#0B0F17]"
               />
             ) : (
-              <pre className="flex-1 min-h-[300px] lg:min-h-0 p-5 text-xs font-mono text-[#1F2937] bg-neutral-50 overflow-auto overscroll-contain whitespace-pre-wrap break-words">
+              <pre className="flex-1 min-h-[300px] lg:min-h-0 p-5 text-xs font-mono text-[#1F2937] dark:text-[#E2E8F0] bg-neutral-50 dark:bg-[#161E2E] overflow-auto overscroll-contain whitespace-pre-wrap break-words">
                 {htmlOutput}
               </pre>
             )}
@@ -285,10 +285,10 @@ export const HtmlExportModal: React.FC<HtmlExportModalProps> = ({
         </div>
 
         {/* Always-Visible Footer Action Bar */}
-        <div className="px-6 py-4 border-t border-neutral-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
-          <div className="text-xs text-[#6B7280] font-mono truncate">
+        <div className="px-6 py-4 border-t border-neutral-200 dark:border-[#263042] bg-white dark:bg-[#111827] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+          <div className="text-xs text-[#6B7280] dark:text-[#94A3B8] font-mono truncate">
             {savedToast ? (
-              <span className="text-[#15803D] font-sans font-medium">{savedToast}</span>
+              <span className="text-[#15803D] dark:text-[#4ADE80] font-sans font-medium">{savedToast}</span>
             ) : (
               <span>Output: {baseFilename}.html / .pdf</span>
             )}
@@ -298,16 +298,16 @@ export const HtmlExportModal: React.FC<HtmlExportModalProps> = ({
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] bg-white border border-neutral-300 hover:bg-neutral-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               {copied ? (
                 <>
-                  <Check className="w-4 h-4 text-[#16A34A]" />
+                  <Check className="w-4 h-4 text-[#16A34A] dark:text-[#4ADE80]" />
                   Copied HTML
                 </>
               ) : (
                 <>
-                  <Copy className="w-4 h-4 text-[#4B5563]" />
+                  <Copy className="w-4 h-4 text-[#4B5563] dark:text-[#CBD5E1]" />
                   Copy HTML
                 </>
               )}
@@ -315,16 +315,16 @@ export const HtmlExportModal: React.FC<HtmlExportModalProps> = ({
             <button
               type="button"
               onClick={handleSaveAsFile}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] bg-white border border-neutral-300 hover:bg-neutral-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
-              <Download className="w-4 h-4 text-[#4B5563]" />
+              <Download className="w-4 h-4 text-[#4B5563] dark:text-[#CBD5E1]" />
               Download HTML
             </button>
             <button
               type="button"
               disabled={isGeneratingPdf}
               onClick={() => void handleDownloadPdf()}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2 text-sm font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               {isGeneratingPdf ? (
                 <>

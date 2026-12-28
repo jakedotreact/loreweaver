@@ -83,13 +83,13 @@ export const SharedWorkView: React.FC<SharedWorkViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] text-[#111827]">
-      <header className="sticky top-0 z-30 bg-white border-b border-neutral-200">
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#0B0F17] text-[#111827] dark:text-[#F1F5F9]">
+      <header className="sticky top-0 z-30 bg-white dark:bg-[#111827] border-b border-neutral-200 dark:border-[#263042]">
         <div className="max-w-[960px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={onExit}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#4B5563] hover:text-[#111827] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Studio
@@ -99,7 +99,7 @@ export const SharedWorkView: React.FC<SharedWorkViewProps> = ({
             <button
               type="button"
               onClick={handleImportCopy}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               <BookCopy className="w-3.5 h-3.5" />
               Import Copy to My Stories
@@ -110,50 +110,50 @@ export const SharedWorkView: React.FC<SharedWorkViewProps> = ({
 
       <main className="max-w-[960px] mx-auto px-4 sm:px-8 py-10">
         {isLoading ? (
-          <div className="bg-white border border-neutral-200 rounded-xl p-12 flex flex-col items-center justify-center gap-3 text-sm text-[#4B5563]">
-            <Loader2 className="w-6 h-6 animate-spin text-[#1D4ED8]" />
+          <div className="bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl p-12 flex flex-col items-center justify-center gap-3 text-sm text-[#4B5563] dark:text-[#CBD5E1]">
+            <Loader2 className="w-6 h-6 animate-spin text-[#1D4ED8] dark:text-[#60A5FA]" />
             <span>Loading shared manuscript from Firestore...</span>
           </div>
         ) : error ? (
-          <div className="bg-white border border-[#FECACA] rounded-xl p-8 space-y-4">
+          <div className="bg-white dark:bg-[#111827] border border-[#FECACA] dark:border-[#7F1D1D]/70 rounded-xl p-8 space-y-4">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="w-5 h-5 text-[#DC2626] shrink-0 mt-0.5" />
+              <AlertTriangle className="w-5 h-5 text-[#DC2626] dark:text-[#F87171] shrink-0 mt-0.5" />
               <div>
-                <h1 className="font-editorial text-xl font-semibold text-[#111827]">
+                <h1 className="font-editorial text-xl font-semibold text-[#111827] dark:text-[#F1F5F9]">
                   Unable to load shared link
                 </h1>
-                <p className="text-sm text-[#4B5563] mt-1">{error}</p>
+                <p className="text-sm text-[#4B5563] dark:text-[#CBD5E1] mt-1">{error}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={onExit}
-              className="px-4 py-2 text-xs font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors"
+              className="px-4 py-2 text-xs font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] rounded-lg transition-colors"
             >
               Return to Studio
             </button>
           </div>
         ) : !work ? (
-          <div className="bg-white border border-neutral-200 rounded-xl p-10 text-center space-y-3">
-            <BookOpen className="w-6 h-6 text-[#6B7280] mx-auto" />
-            <h1 className="font-editorial text-2xl font-semibold text-[#111827]">
+          <div className="bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl p-10 text-center space-y-3">
+            <BookOpen className="w-6 h-6 text-[#6B7280] dark:text-[#94A3B8] mx-auto" />
+            <h1 className="font-editorial text-2xl font-semibold text-[#111827] dark:text-[#F1F5F9]">
               Shared work not found
             </h1>
-            <p className="text-sm text-[#4B5563] max-w-md mx-auto">
+            <p className="text-sm text-[#4B5563] dark:text-[#CBD5E1] max-w-md mx-auto">
               This share link may have expired or been revoked by its author.
             </p>
             <button
               type="button"
               onClick={onExit}
-              className="mt-2 px-4 py-2 text-xs font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors"
+              className="mt-2 px-4 py-2 text-xs font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] rounded-lg transition-colors"
             >
               Open Folio &amp; Canon Studio
             </button>
           </div>
         ) : (
           <article className="space-y-8">
-            <header className="pb-6 border-b border-neutral-200 space-y-2">
-              <p className="text-xs text-[#6B7280]">
+            <header className="pb-6 border-b border-neutral-200 dark:border-[#263042] space-y-2">
+              <p className="text-xs text-[#6B7280] dark:text-[#94A3B8]">
                 Shared{' '}
                 {work.scope === 'story'
                   ? 'Full Story'
@@ -168,14 +168,14 @@ export const SharedWorkView: React.FC<SharedWorkViewProps> = ({
                 ) : null}{' '}
                 <span aria-hidden="true">·</span> By {work.authorName}
               </p>
-              <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#111827] text-balance">
+              <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#111827] dark:text-[#F1F5F9] text-balance">
                 {work.workTitle}
               </h1>
               {work.scope !== 'story' && (
-                <p className="text-sm text-[#4B5563]">From {work.storyTitle}</p>
+                <p className="text-sm text-[#4B5563] dark:text-[#CBD5E1]">From {work.storyTitle}</p>
               )}
               {work.summary && (
-                <p className="text-base italic text-[#4B5563] pt-1">
+                <p className="text-base italic text-[#4B5563] dark:text-[#CBD5E1] pt-1">
                   {work.summary}
                 </p>
               )}
@@ -202,22 +202,22 @@ export const SharedWorkView: React.FC<SharedWorkViewProps> = ({
                 return (
                   <section
                     key={turn.id}
-                    className="bg-white border border-neutral-200 rounded-xl p-6 sm:p-8 space-y-4"
+                    className="bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl p-6 sm:p-8 space-y-4"
                   >
-                    <div className="pb-3 border-b border-neutral-100">
-                      <p className="text-xs font-mono tabular-nums text-[#6B7280]">
+                    <div className="pb-3 border-b border-neutral-100 dark:border-[#1E293B]">
+                      <p className="text-xs font-mono tabular-nums text-[#6B7280] dark:text-[#94A3B8]">
                         Scene {String(turn.turnNumber).padStart(2, '0')}{' '}
                         <span aria-hidden="true">·</span> {turn.location}{' '}
                         <span aria-hidden="true">·</span> {turn.inStoryTime}
                       </p>
-                      <h2 className="font-editorial text-2xl font-semibold text-[#111827] mt-1">
+                      <h2 className="font-editorial text-2xl font-semibold text-[#111827] dark:text-[#F1F5F9] mt-1">
                         {turn.sceneTitle}
                       </h2>
                     </div>
 
                     {turn.userAction && (
-                      <div className="px-4 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-sm text-[#374151] whitespace-pre-wrap">
-                        <span className="font-semibold text-[#111827]">Prompt: </span>
+                      <div className="px-4 py-2.5 bg-neutral-50 dark:bg-[#161E2E] border border-neutral-200 dark:border-[#263042] rounded-lg text-sm text-[#374151] dark:text-[#CBD5E1] whitespace-pre-wrap">
+                        <span className="font-semibold text-[#111827] dark:text-[#F1F5F9]">Prompt: </span>
                         {turn.userAction}
                       </div>
                     )}
@@ -231,7 +231,7 @@ export const SharedWorkView: React.FC<SharedWorkViewProps> = ({
                       />
                     )}
 
-                    <div className="space-y-4 max-w-[68ch] text-[15.5px] leading-[1.75] text-[#111827]">
+                    <div className="space-y-4 max-w-[68ch] text-[15.5px] leading-[1.75] text-[#111827] dark:text-[#F1F5F9]">
                       {turn.prose.map((p, pIdx) => (
                         <p key={pIdx}>{p}</p>
                       ))}
@@ -247,7 +247,7 @@ export const SharedWorkView: React.FC<SharedWorkViewProps> = ({
                     )}
 
                     {turn.activeCharacters.length > 0 && (
-                      <p className="pt-3 border-t border-neutral-100 text-xs text-[#6B7280]">
+                      <p className="pt-3 border-t border-neutral-100 dark:border-[#1E293B] text-xs text-[#6B7280] dark:text-[#94A3B8]">
                         Present: {turn.activeCharacters.join(' · ')}
                       </p>
                     )}
@@ -273,13 +273,13 @@ export const SharedWorkView: React.FC<SharedWorkViewProps> = ({
                   <div className="space-y-10">
                     {chapterSections.map(({ chapter, turns }) => (
                       <div key={chapter.id} className="space-y-5">
-                        <div className="border-b border-neutral-200 pb-2">
-                          <h2 className="font-editorial text-2xl font-semibold text-[#111827]">
+                        <div className="border-b border-neutral-200 dark:border-[#263042] pb-2">
+                          <h2 className="font-editorial text-2xl font-semibold text-[#111827] dark:text-[#F1F5F9]">
                             Chapter {String(chapter.chapterNumber).padStart(2, '0')} —{' '}
                             {chapter.title}
                           </h2>
                           {chapter.summary && (
-                            <p className="text-sm text-[#4B5563] mt-1">
+                            <p className="text-sm text-[#4B5563] dark:text-[#CBD5E1] mt-1">
                               {chapter.summary}
                             </p>
                           )}

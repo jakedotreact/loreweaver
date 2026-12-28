@@ -95,34 +95,34 @@ const TagTokenInput: React.FC<TagTokenInputProps> = ({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2">
-        <label htmlFor={id} className="text-xs font-semibold text-[#111827]">
+        <label htmlFor={id} className="text-xs font-semibold text-[#111827] dark:text-[#F1F5F9]">
           {label}
         </label>
         {quickAction && (
           <button
             type="button"
             onClick={quickAction.onClick}
-            className="text-xs font-medium text-[#1D4ED8] hover:underline whitespace-nowrap cursor-pointer"
+            className="text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:underline whitespace-nowrap cursor-pointer"
           >
             {quickAction.label}
           </button>
         )}
       </div>
-      {helper && <p className="text-[11px] text-[#6B7280]">{helper}</p>}
+      {helper && <p className="text-[11px] text-[#6B7280] dark:text-[#94A3B8]">{helper}</p>}
 
       {values.length > 0 && (
         <div className="flex flex-wrap gap-1.5 pb-1">
           {values.map((item, idx) => (
             <span
               key={`${item}-${idx}`}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-[#111827] bg-neutral-100 border border-neutral-200 rounded-md"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-[#111827] dark:text-[#F1F5F9] bg-neutral-100 dark:bg-[#1E293B] border border-neutral-200 dark:border-[#263042] rounded-md"
             >
               <span>{item}</span>
               <button
                 type="button"
                 aria-label={`Remove ${item}`}
                 onClick={() => removeAt(idx)}
-                className="text-[#6B7280] hover:text-[#DC2626] cursor-pointer"
+                className="text-[#6B7280] dark:text-[#94A3B8] hover:text-[#DC2626] dark:hover:text-[#FCA5A5] cursor-pointer"
               >
                 <X className="w-3 h-3" />
               </button>
@@ -139,13 +139,13 @@ const TagTokenInput: React.FC<TagTokenInputProps> = ({
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className="flex-1 px-3 py-2 text-xs text-[#111827] bg-white border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+          className="flex-1 px-3 py-2 text-xs text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
         />
         <button
           type="button"
           onClick={() => commitDraft(draft)}
           disabled={!draft.trim()}
-          className="inline-flex items-center gap-1 px-3 py-2 text-xs font-medium text-[#111827] bg-white hover:bg-neutral-50 border border-neutral-300 rounded-lg disabled:opacity-40 cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1 px-3 py-2 text-xs font-medium text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] hover:bg-neutral-50 dark:hover:bg-[#1E293B] border border-neutral-300 dark:border-[#334155] rounded-lg disabled:opacity-40 cursor-pointer whitespace-nowrap"
         >
           <Plus className="w-3.5 h-3.5" />
           Add
@@ -153,8 +153,8 @@ const TagTokenInput: React.FC<TagTokenInputProps> = ({
       </div>
 
       {suggestions && suggestions.length > 0 && (
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-1 text-[11px] text-[#6B7280]">
-          <span className="font-medium text-[#4B5563]">Suggestions:</span>
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-1 text-[11px] text-[#6B7280] dark:text-[#94A3B8]">
+          <span className="font-medium text-[#4B5563] dark:text-[#CBD5E1]">Suggestions:</span>
           {suggestions
             .filter((s) => !values.some((v) => v.toLowerCase() === s.toLowerCase()))
             .slice(0, 7)
@@ -163,7 +163,7 @@ const TagTokenInput: React.FC<TagTokenInputProps> = ({
                 key={sug}
                 type="button"
                 onClick={() => commitDraft(sug)}
-                className="text-[#1D4ED8] hover:underline cursor-pointer"
+                className="text-[#1D4ED8] dark:text-[#60A5FA] hover:underline cursor-pointer"
               >
                 + {sug}
               </button>
@@ -252,30 +252,30 @@ export const StoryTagsModal: React.FC<StoryTagsModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[2px] p-4 overflow-hidden overscroll-contain"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 dark:bg-black/70 backdrop-blur-[2px] p-4 overflow-hidden overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby="story-tags-modal-title"
     >
-      <div className="bg-white border border-neutral-200 rounded-xl shadow-xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
-        <div className="px-6 py-4 border-b border-neutral-200 flex items-center justify-between gap-4 shrink-0">
+      <div className="bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] rounded-xl shadow-xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+        <div className="px-6 py-4 border-b border-neutral-200 dark:border-[#263042] flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <Tag className="w-4 h-4 text-[#1D4ED8] shrink-0" />
+            <Tag className="w-4 h-4 text-[#1D4ED8] dark:text-[#60A5FA] shrink-0" />
             <div className="min-w-0">
               <h2
                 id="story-tags-modal-title"
-                className="font-editorial text-lg font-semibold text-[#111827] truncate"
+                className="font-editorial text-lg font-semibold text-[#111827] dark:text-[#F1F5F9] truncate"
               >
                 AO3 Tags &amp; Story Visibility
               </h2>
-              <p className="text-xs text-[#6B7280] truncate">{story.title}</p>
+              <p className="text-xs text-[#6B7280] dark:text-[#94A3B8] truncate">{story.title}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close tags and visibility modal"
-            className="p-1.5 text-[#6B7280] hover:text-[#111827] rounded-lg hover:bg-neutral-100 cursor-pointer"
+            className="p-1.5 text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] rounded-lg hover:bg-neutral-100 dark:hover:bg-[#263042] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -283,8 +283,8 @@ export const StoryTagsModal: React.FC<StoryTagsModalProps> = ({
 
         <form onSubmit={handleSubmit} className="overflow-y-auto overscroll-contain flex-1 min-h-0 px-6 py-5 space-y-6">
           {/* Visibility Toggle: Public Story Index vs Private */}
-          <fieldset className="p-4 border border-neutral-200 rounded-xl bg-[#F8FAFC] space-y-3">
-            <legend className="text-xs font-semibold text-[#111827] px-1">
+          <fieldset className="p-4 border border-neutral-200 dark:border-[#263042] rounded-xl bg-[#F8FAFC] dark:bg-[#161E2E] space-y-3">
+            <legend className="text-xs font-semibold text-[#111827] dark:text-[#F1F5F9] px-1">
               Index Visibility
             </legend>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -293,15 +293,15 @@ export const StoryTagsModal: React.FC<StoryTagsModalProps> = ({
                 onClick={() => setIsPrivate(false)}
                 className={`p-3.5 text-left border rounded-lg transition-colors cursor-pointer ${
                   !isPrivate
-                    ? 'bg-white border-[#1D4ED8] ring-1 ring-[#1D4ED8]'
-                    : 'bg-white/60 border-neutral-200 hover:border-neutral-300'
+                    ? 'bg-white dark:bg-[#111827] border-[#1D4ED8] dark:border-[#60A5FA] ring-1 ring-[#1D4ED8] dark:ring-[#60A5FA]'
+                    : 'bg-white/60 dark:bg-[#111827]/60 border-neutral-200 dark:border-[#263042] hover:border-neutral-300 dark:hover:border-[#475569]'
                 }`}
               >
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#111827]">
-                  <Eye className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#111827] dark:text-[#F1F5F9]">
+                  <Eye className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
                   Public · Listed in Story Index
                 </div>
-                <p className="text-[11px] text-[#4B5563] mt-1 leading-relaxed">
+                <p className="text-[11px] text-[#4B5563] dark:text-[#CBD5E1] mt-1 leading-relaxed">
                   Appears on the Landing Page Story Index and accepts reader kudos and comments.
                 </p>
               </button>
@@ -311,21 +311,21 @@ export const StoryTagsModal: React.FC<StoryTagsModalProps> = ({
                 onClick={() => setIsPrivate(true)}
                 className={`p-3.5 text-left border rounded-lg transition-colors cursor-pointer ${
                   isPrivate
-                    ? 'bg-white border-[#B45309] ring-1 ring-[#B45309]'
-                    : 'bg-white/60 border-neutral-200 hover:border-neutral-300'
+                    ? 'bg-white dark:bg-[#111827] border-[#B45309] dark:border-[#D97706] ring-1 ring-[#B45309] dark:ring-[#F59E0B]'
+                    : 'bg-white/60 dark:bg-[#111827]/60 border-neutral-200 dark:border-[#263042] hover:border-neutral-300 dark:hover:border-[#475569]'
                 }`}
               >
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#111827]">
-                  <EyeOff className="w-3.5 h-3.5 text-[#B45309]" />
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#111827] dark:text-[#F1F5F9]">
+                  <EyeOff className="w-3.5 h-3.5 text-[#B45309] dark:text-[#FBBF24]" />
                   Private · Hidden from Index
                 </div>
-                <p className="text-[11px] text-[#4B5563] mt-1 leading-relaxed">
+                <p className="text-[11px] text-[#4B5563] dark:text-[#CBD5E1] mt-1 leading-relaxed">
                   Strictly excluded from the public Story Index and only visible in your library.
                 </p>
               </button>
             </div>
             {isPrivate && (
-              <p className="flex items-center gap-1.5 text-[11px] font-medium text-[#92400E]">
+              <p className="flex items-center gap-1.5 text-[11px] font-medium text-[#92400E] dark:text-[#FCD34D]">
                 <Lock className="w-3.5 h-3.5 shrink-0" />
                 This story will be hidden from the Landing Page Story Index immediately upon saving.
               </p>
@@ -337,7 +337,7 @@ export const StoryTagsModal: React.FC<StoryTagsModalProps> = ({
             <div className="space-y-1.5">
               <label
                 htmlFor="ao3-rating-select"
-                className="block text-xs font-semibold text-[#111827]"
+                className="block text-xs font-semibold text-[#111827] dark:text-[#F1F5F9]"
               >
                 Rating
               </label>
@@ -350,7 +350,7 @@ export const StoryTagsModal: React.FC<StoryTagsModalProps> = ({
                     rating: e.target.value as Ao3Rating,
                   }))
                 }
-                className="w-full px-3 py-2 text-xs text-[#111827] bg-white border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                className="w-full px-3 py-2 text-xs text-[#111827] dark:text-[#F1F5F9] bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA]"
               >
                 {AO3_RATINGS.map((r) => (
                   <option key={r} value={r}>
@@ -361,7 +361,7 @@ export const StoryTagsModal: React.FC<StoryTagsModalProps> = ({
             </div>
 
             <div className="space-y-1.5">
-              <span className="block text-xs font-semibold text-[#111827]">
+              <span className="block text-xs font-semibold text-[#111827] dark:text-[#F1F5F9]">
                 Category
               </span>
               <div className="flex flex-wrap gap-2 pt-0.5">
@@ -372,8 +372,8 @@ export const StoryTagsModal: React.FC<StoryTagsModalProps> = ({
                       key={cat}
                       className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs border rounded-md cursor-pointer transition-colors ${
                         checked
-                          ? 'bg-[#EFF6FF] border-[#93C5FD] text-[#1E3A8A] font-medium'
-                          : 'bg-white border-neutral-300 text-[#4B5563] hover:bg-neutral-50'
+                          ? 'bg-[#EFF6FF] dark:bg-[#172554]/55 border-[#93C5FD] dark:border-[#2563EB]/70 text-[#1E3A8A] dark:text-[#93C5FD] font-medium'
+                          : 'bg-white dark:bg-[#111827] border-neutral-300 dark:border-[#334155] text-[#4B5563] dark:text-[#CBD5E1] hover:bg-neutral-50 dark:hover:bg-[#1E293B]'
                       }`}
                     >
                       <input
@@ -392,7 +392,7 @@ export const StoryTagsModal: React.FC<StoryTagsModalProps> = ({
 
           {/* Archive Warnings */}
           <div className="space-y-2">
-            <span className="block text-xs font-semibold text-[#111827]">
+            <span className="block text-xs font-semibold text-[#111827] dark:text-[#F1F5F9]">
               Archive Warnings
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -403,8 +403,8 @@ export const StoryTagsModal: React.FC<StoryTagsModalProps> = ({
                     key={warning}
                     className={`flex items-center gap-2 px-3 py-2 text-xs border rounded-lg cursor-pointer transition-colors ${
                       checked
-                        ? 'bg-[#F8FAFC] border-[#93C5FD] text-[#111827] font-medium'
-                        : 'bg-white border-neutral-200 text-[#4B5563] hover:bg-neutral-50'
+                        ? 'bg-[#F8FAFC] dark:bg-[#161E2E] border-[#93C5FD] dark:border-[#2563EB]/70 text-[#111827] dark:text-[#F1F5F9] font-medium'
+                        : 'bg-white dark:bg-[#111827] border-neutral-200 dark:border-[#263042] text-[#4B5563] dark:text-[#CBD5E1] hover:bg-neutral-50 dark:hover:bg-[#1E293B]'
                     }`}
                   >
                     <input
@@ -471,8 +471,8 @@ export const StoryTagsModal: React.FC<StoryTagsModalProps> = ({
             suggestions={AO3_SUGGESTED_FREEFORMS}
           />
 
-          <div className="pt-4 border-t border-neutral-200 flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-1.5 text-xs text-[#6B7280]">
+          <div className="pt-4 border-t border-neutral-200 dark:border-[#263042] flex items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-1.5 text-xs text-[#6B7280] dark:text-[#94A3B8]">
               <Users className="w-3.5 h-3.5" />
               {isPrivate ? 'Private manuscript' : 'Public index work'}
             </span>
@@ -480,13 +480,13 @@ export const StoryTagsModal: React.FC<StoryTagsModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-medium text-[#374151] bg-white hover:bg-neutral-50 border border-neutral-300 rounded-lg cursor-pointer"
+                className="px-4 py-2 text-xs font-medium text-[#374151] dark:text-[#CBD5E1] bg-white dark:bg-[#111827] hover:bg-neutral-50 dark:hover:bg-[#1E293B] border border-neutral-300 dark:border-[#334155] rounded-lg cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 text-xs font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg cursor-pointer"
+                className="px-4 py-2 text-xs font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] rounded-lg cursor-pointer"
               >
                 Save Tags &amp; Visibility
               </button>

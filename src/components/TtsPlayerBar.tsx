@@ -49,9 +49,9 @@ export const TtsPlayerBar: React.FC<TtsPlayerBarProps> = ({
   }
 
   return (
-    <div className="mt-4 px-4 py-3 bg-[#F8FAFC] border border-neutral-200 rounded-lg space-y-2">
+    <div className="mt-4 px-4 py-3 bg-[#F8FAFC] dark:bg-[#161E2E] border border-neutral-200 dark:border-[#263042] rounded-lg space-y-2">
       {hasThisError ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#B91C1C]">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">
           <div className="flex items-center gap-2 min-w-0">
             <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>{speech.error}</span>
@@ -68,7 +68,7 @@ export const TtsPlayerBar: React.FC<TtsPlayerBarProps> = ({
             <button
               type="button"
               onClick={speech.clearError}
-              className="text-xs font-medium text-[#4B5563] hover:text-[#111827] whitespace-nowrap shrink-0"
+              className="text-xs font-medium text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC] whitespace-nowrap shrink-0"
             >
               Dismiss
             </button>
@@ -78,7 +78,7 @@ export const TtsPlayerBar: React.FC<TtsPlayerBarProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             {isThisLoading ? (
-              <span className="inline-flex items-center gap-2 text-xs font-medium text-[#1D4ED8]">
+              <span className="inline-flex items-center gap-2 text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA]">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 Synthesizing narration ({speech.voice})...
               </span>
@@ -88,7 +88,7 @@ export const TtsPlayerBar: React.FC<TtsPlayerBarProps> = ({
                   type="button"
                   onClick={onReplay}
                   aria-label={speech.isPlaying ? 'Pause narration' : 'Play narration'}
-                  className="p-1.5 text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-md transition-colors shrink-0"
+                  className="p-1.5 text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] rounded-md transition-colors shrink-0"
                 >
                   {speech.isPlaying ? (
                     <Pause className="w-3.5 h-3.5" />
@@ -100,12 +100,12 @@ export const TtsPlayerBar: React.FC<TtsPlayerBarProps> = ({
                   type="button"
                   onClick={speech.stop}
                   aria-label="Stop narration"
-                  className="p-1.5 text-[#4B5563] hover:text-[#111827] bg-white border border-neutral-200 hover:bg-neutral-50 rounded-md transition-colors shrink-0"
+                  className="p-1.5 text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-[#F8FAFC] bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] hover:bg-neutral-50 dark:hover:bg-[#1E293B] rounded-md transition-colors shrink-0"
                 >
                   <Square className="w-3.5 h-3.5" />
                 </button>
                 <div className="flex items-center gap-2 min-w-[160px] sm:min-w-[220px]">
-                  <Volume2 className="w-3.5 h-3.5 text-[#6B7280] shrink-0" />
+                  <Volume2 className="w-3.5 h-3.5 text-[#6B7280] dark:text-[#94A3B8] shrink-0" />
                   <input
                     type="range"
                     min={0}
@@ -116,7 +116,7 @@ export const TtsPlayerBar: React.FC<TtsPlayerBarProps> = ({
                     aria-label="Audio playback position"
                     className="w-full accent-[#1D4ED8] cursor-pointer"
                   />
-                  <span className="text-[11px] font-mono tabular-nums text-[#6B7280] whitespace-nowrap shrink-0">
+                  <span className="text-[11px] font-mono tabular-nums text-[#6B7280] dark:text-[#94A3B8] whitespace-nowrap shrink-0">
                     {formatAudioTime(speech.currentTime)} / {formatAudioTime(speech.duration)}
                   </span>
                 </div>
@@ -133,7 +133,7 @@ export const TtsPlayerBar: React.FC<TtsPlayerBarProps> = ({
               disabled={isThisLoading}
               value={speech.voice}
               onChange={(e) => speech.changeVoice(e.target.value as TtsVoiceName)}
-              className="px-2.5 py-1 text-xs bg-white border border-neutral-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] disabled:opacity-50"
+              className="px-2.5 py-1 text-xs bg-white dark:bg-[#111827] border border-neutral-300 dark:border-[#334155] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] dark:focus:ring-[#60A5FA] disabled:opacity-50"
             >
               {VOICE_OPTIONS.map((v) => (
                 <option key={v.id} value={v.id}>
@@ -148,7 +148,7 @@ export const TtsPlayerBar: React.FC<TtsPlayerBarProps> = ({
                 download={`${downloadName}.wav`}
                 aria-label="Download WAV audio"
                 title="Download narration WAV"
-                className="p-1.5 text-[#4B5563] hover:text-[#1D4ED8] bg-white border border-neutral-200 hover:border-[#BFDBFE] rounded-md transition-colors"
+                className="p-1.5 text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] bg-white dark:bg-[#111827] border border-neutral-200 dark:border-[#263042] hover:border-[#BFDBFE] dark:hover:border-[#3B82F6]/70 rounded-md transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
               </a>
