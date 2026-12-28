@@ -5,6 +5,7 @@ import { useModalScrollLock } from '../hooks/useModalScrollLock';
 import type { ResolvedTheme, ThemeMode } from '../hooks/useTheme';
 import { ModelConfig, TtsVoiceName } from '../types/story';
 import { ModelConfigPanel } from './ModelConfigPanel';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface StudioSettingsModalProps {
   isOpen: boolean;
@@ -251,6 +252,8 @@ export const StudioSettingsModal: React.FC<StudioSettingsModalProps> = ({
               {user ? 'Account & Models' : 'Sign In to Sync'}
             </button>
           </section>
+
+          <PWAInstallButton variant="settings" />
         </div>
 
         {/* Footer */}

@@ -44,6 +44,10 @@ export function applyResolvedTheme(resolved: ResolvedTheme): void {
   const root = document.documentElement;
   root.classList.toggle('dark', resolved === 'dark');
   root.style.colorScheme = resolved;
+  const themeColor = resolved === 'dark' ? '#0B0F17' : '#F8F9FA';
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    meta.setAttribute('content', themeColor);
+  });
 }
 
 export function getNextThemeMode(current: ThemeMode): ThemeMode {

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="96" fill="#0D1526" />
+  <g transform="translate(86, 118)">
+    <!-- Outer cover -->
+    <path d="M22 44H58V232H154V250H22V44Z" fill="#FFFFFF" />
+    <path d="M318 44H282V232H186V250H318V44Z" fill="#FFFFFF" />
+    <!-- Back pages -->
+    <path d="M40 54L68 38V218L148 228L40 218V54Z" fill="#F2EFE4" />
+    <path d="M300 54L272 38V218L192 228L300 218V54Z" fill="#F2EFE4" />
+    <!-- Open left page -->
+    <path d="M68 18L168 58V232L68 194V18Z" fill="#FFFFFF" />
+    <path d="M84 42L152 68V208L84 182V42Z" fill="#F4F1E8" />
+    <path d="M84 88L152 114V126L84 100V88Z" fill="#FFFFFF" />
+    <path d="M84 128L152 154V166L84 140V128Z" fill="#FFFFFF" />
+    <!-- Open right page -->
+    <path d="M272 18L172 58V232L272 194V18Z" fill="#FFFFFF" />
+    <path d="M256 42L188 68V208L256 182V42Z" fill="#F4F1E8" />
+    <path d="M256 88L188 114V126L256 100V88Z" fill="#FFFFFF" />
+    <path d="M256 128L188 154V166L256 140V128Z" fill="#FFFFFF" />
+    <!-- Cobalt bookmark ribbon -->
+    <path d="M148 50L170 60L192 50V296L170 280L148 296V50Z" fill="#1D4ED8" />
+  </g>
+</svg>

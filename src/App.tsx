@@ -19,7 +19,9 @@ import { ImpressumModal } from './components/ImpressumModal';
 import { CommentAddPayload } from './components/CommentsSection';
 import { LandingPage } from './components/LandingPage';
 import { NewStoryModal, NewStoryModalMode } from './components/NewStoryModal';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { PublicStoryView } from './components/PublicStoryView';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { SavePointsView } from './components/SavePointsView';
 import { RewriteCorrectionPayload } from './components/SceneCorrectionModal';
 import { ShareModal, ShareTarget } from './components/ShareModal';
@@ -2472,21 +2474,26 @@ export default function App() {
       >
         <div className="max-w-[1320px] mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-[#6B7280] dark:text-[#94A3B8]">
           <span>Folio &amp; Canon · Jakob Mayer, BSc</span>
-          <a
-            href="#impressum"
-            onClick={(e) => {
-              e.preventDefault();
-              setIsImpressumOpen(true);
-              if (window.location.hash !== '#impressum') {
-                window.history.replaceState(null, '', '#impressum');
-              }
-            }}
-            className="font-medium text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] hover:underline underline-offset-4 transition-colors cursor-pointer"
-          >
-            Impressum
-          </a>
+          <div className="flex items-center gap-4">
+            <PWAInstallButton variant="footer" />
+            <a
+              href="#impressum"
+              onClick={(e) => {
+                e.preventDefault();
+                setIsImpressumOpen(true);
+                if (window.location.hash !== '#impressum') {
+                  window.history.replaceState(null, '', '#impressum');
+                }
+              }}
+              className="font-medium text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] hover:underline underline-offset-4 transition-colors cursor-pointer"
+            >
+              Impressum
+            </a>
+          </div>
         </div>
       </footer>
+
+      <OfflineIndicator raised={activeTab === 'story'} />
 
       <NewStoryModal
         isOpen={isNewStoryOpen}
